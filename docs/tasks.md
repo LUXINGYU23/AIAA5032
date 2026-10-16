@@ -109,8 +109,8 @@ change every Python source file; there is no fixed TabuCol parameter contract.
 # Linux evaluator: separate from the Gondolin researcher image.
 docker build -t research-coloring-evaluator:local tasks/coloring/resources/harness/image
 .venv/bin/python scripts/doctor.py --config configs/coloring/full.json
-.venv/bin/python -m research_loop.cli run --config configs/coloring/full.json --output runs/coloring-full
-.venv/bin/python -m research_loop.cli run --config configs/coloring/pure-harness.json --output runs/coloring-pure
+.venv/bin/python -m research_loop.cli run --config configs/coloring/full.json --output runs/coloring/full
+.venv/bin/python -m research_loop.cli run --config configs/coloring/pure-harness.json --output runs/coloring/pure-harness
 ```
 
 Build the coloring Gondolin image using the common image instructions above before launching
@@ -129,6 +129,23 @@ outputs contribute zero; an entirely failed method or infrastructure failure con
 slot but cannot become a GP target. Containers are forcibly removed, including descendants.
 The host never imports candidate code. Container startup is inside the conservative wall cap.
 
+Both groups use DeepSeek Flash, thinking off, and seed 7. Equal sealed-evaluation budgets
+do not equalize Pi/API or public-development compute. The campaigns may run concurrently
+if the server has sufficient spare CPU and memory; GPUs are not used by this task.
+
+After **both** campaigns complete, export only curated measurements and costs:
+
+```sh
+.venv/bin/python scripts/report_coloring.py --runs runs/coloring --output reports/coloring
+```
+
+The exporter rejects partial runs and verifies the 320-entry ledgers, shared starting
+methods and resources, batch decisions, and valid-only GP training history before and
+after every batch. It writes CSV tables, a report and PNG/PDF curves whose horizontal
+axis counts charged sealed evaluations, including initialization and failures. Raw run
+directories, model transcripts, candidate workspaces, data and credentials remain ignored.
+To regenerate figures from an existing curated export, omit `--runs`.
+
 Full uses three persistent Pi instances; Pure Harness uses one, basic tools, and no project
 instructions, skills, specialized tools or BO. It receives all score summaries plus exact
 source for the measured best and two most recent successful methods; guided Pi can page
@@ -136,10 +153,11 @@ any measured method through its task tool. Both submit snapshotted `.tar` method
 and use **320 sealed evaluations in 20 batches**: four initializations + twelve in batch one,
 then nineteen batches of sixteen. The same four source methods initialize both runs. Public
 selfchecks are development work, not sealed evaluator calls; their costs are in Pi traces.
-One sealed evaluation covers seven graphs (320 evaluations = 2,240 graph executions).
+One sealed evaluation covers seven graphs (up to 2,240 graph executions per campaign;
+infrastructure failures can stop a charged evaluation before all seven execute).
 
-BO uses a frozen 256-dimensional signed AST source representation and the shared GP/qNEI
-selector. This source-only feature map is a documented course adaptation, not the original
+BO selects from 48 admitted proposals using a frozen 256-dimensional signed AST source
+representation and the shared fixed GP/qNEI selector. This source-only feature map is a documented course adaptation, not the original
 runtime's model-based multi-view representation. No hidden labels, rationale text or runtime
 outcomes enter features. Pure BO/offline sampling is explicitly a reference-engine seed
 family; Pi can perform unrestricted source edits within the method contract.
