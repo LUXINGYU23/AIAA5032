@@ -1,0 +1,41 @@
+{
+  "task": {
+    "kind": "sequence",
+    "oracle": "official",
+    "prepared_dir": "data/sequence/enformer_muscle_not_liver",
+    "source_dir": "data/nucleobench",
+    "start_index": 0,
+    "evaluator_image": "research-sequence-evaluator:fresh",
+    "process_timeout": 600,
+    "device": "cuda",
+    "gpu_device": "GPU-REPLACE-WITH-ALLOCATED-UUID",
+    "persistent_evaluator": true
+  },
+  "method": "bo",
+  "seed": 7,
+  "budget": 320,
+  "pool_size": 48,
+  "gp": {
+    "fit_mode": "grid_mll",
+    "length_scale": 0.05,
+    "length_scale_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "noise": 0.0001,
+    "beta": 1.0,
+    "max_observations": 256,
+    "best_observations": 64
+  },
+  "agent": {
+    "backend": "heuristic"
+  },
+  "wall_seconds": 21600,
+  "batch_size": 16,
+  "bo_proposal": "incumbent",
+  "bo_wide_probability": 0.25,
+  "batch_acquisition": "marginal_ucb"
+}

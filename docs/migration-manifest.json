@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "note": "Source hashes identify upstream bytes; destination files may be adapted. Run manifests bind executed source.",
+  "files": [
+    {
+      "destination": "harnesses/pi/Dockerfile",
+      "source_sha256": "9750b985c7ecd9527aa5b9f1cb50d4ba6a10a5a1c5c55237bb1654b1b97b0398",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/README.md",
+      "source_sha256": "1b2c85e51276d19451bd3416dcfb0a73f26d5505384210ce4e3547416d7be273",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/.dockerignore",
+      "source_sha256": "17f0180ccdc0588398c6455335fd32af8a9cb80a6f8f390a356504857d9d8a84",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/package.json",
+      "source_sha256": "f73eab9139cac8aba93f07c04720699883e9e00a67746c07874c6e773b4ca729",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/tsconfig.json",
+      "source_sha256": "a19cbaccad7c8705eca1266991cb33e3d9e8650705724baaa9ef080cc21faef8",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/fixtures/turn-payload-golden.json",
+      "source_sha256": "fa584ce2e9234ab9aef7691c07288524e49e76d855bb85087a2ebcf35c07fab0",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/fixtures/turn-golden.json",
+      "source_sha256": "13eed850d5526ce37cecfbb4dce2a35c98695a3799b559bcbbcbaff820941ab1",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/protocol.test.ts",
+      "source_sha256": "60ab8319dcbeb356fa5a9495d6461c29c44c597a2ab232a082cf740d331cdfc8",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/history.ts",
+      "source_sha256": "245b0b022f1759099a8748626246752f4c5f3e72e81fcd82510e9f5cdae0479f",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/provider-proxy.ts",
+      "source_sha256": "e7033629dbe412a206a30bd5b15daad836c0d6dfcfe92f2ecef584a681951014",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/build-task-guest.ts",
+      "source_sha256": "0d121d9a60e2601d0315c12e6e75ef0e83e32e7849792d9a0adde182b28ff89c",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/main.ts",
+      "source_sha256": "271a167fb991f2404437afe4397dccaee5a4c58a32eab88f7dd0e173d488175a",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/history.test.ts",
+      "source_sha256": "9c96df36a8de4ad73a1cf74c0ae02dcd4fff4ebe3065414b652a98a7a47197e8",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/submission.test.ts",
+      "source_sha256": "95a90dbc7841d6611f903b551b82246b4967251a331af7ccd9460aa3101f990d",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/provider-proxy.test.ts",
+      "source_sha256": "13620e0c61cdd42942858c01d43aa58c5410786b0b37ff2abc5efafe1d05949b",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/guest-image.ts",
+      "source_sha256": "bad3420ea9f373ba8aedfe043b7e73c09b28e5cd5a8845fe416c3b817780db7c",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/strict-json.ts",
+      "source_sha256": "21c672b2c000d552b4b3b223a6e3a10a2553a5fd6a7024dc96d004fe367f9031",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/task-guest-recipe.ts",
+      "source_sha256": "c518d5563b3ed8a742964f690400bd4b95dfd7933c37704ca870343fa8597b4c",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/session.ts",
+      "source_sha256": "d47a4b754e594d1acdd420413ddc1ab9d030fe9bd49b7675645b3e67601b5da0",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/submission.ts",
+      "source_sha256": "23ddd9302785c055ce6cc2bba30fe1dfca52dede20bd664a267a659cf9f3065f",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/protocol.ts",
+      "source_sha256": "f1d3aeeb136074f29a2fbb6bbe50d862acb3f2b05c2ce8e61290a0dc378faa5e",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/session.test.ts",
+      "source_sha256": "31171ce6bf5e8c4b88b29f9f19b36cfc89fd9f84b536551dd4fadcb1e1dfe29b",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/gondolin.test.ts",
+      "source_sha256": "8d4dfb80ca1fb063dad728dc96cd2775051bf1238e173e82ca4e6d21269554ea",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/strict-json.test.ts",
+      "source_sha256": "23e58be7429f7a82fa34df75783cbdfe86f6d9d190ced67a1420c0dc751e53aa",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/gondolin.ts",
+      "source_sha256": "2510aa33911417ee001f775787d10ecf4bb5df5039ae7bdfd7480d5de92cbe47",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/trace.ts",
+      "source_sha256": "ca8eb0348346a598fe0e231cc9b0b05986d581985960d13ac7e05eed33948908",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/smoke-task-guest.ts",
+      "source_sha256": "b756c045d5561f013cb826f415c65f69165ec4f2221da01612fbb16a9138338d",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "harnesses/pi/src/main.test.ts",
+      "source_sha256": "2cc52d58abf9a33aabc150e69e70235da29b9a7fff54f09a29f4b13b089aa84d",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "research_loop/harness/client.py",
+      "source_sha256": "1e189e3f5368abf976f04f19ba35853cfd4343b7a8e12925786b6fde4a247f81",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "research_loop/harness/protocol.py",
+      "source_sha256": "b0f9211fd3ec917dd64b37d02e0239567414410ee788bb1e65be4c3a8ccc1873",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "research_loop/harness/pi.py",
+      "source_sha256": "a712929ee8df1aec83f78184007464d1e954ddaf8b6fe859a5f7e747f941f9fd",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "research_loop/harness/pi_guest.py",
+      "source_sha256": "f44ec8fbc69132eb3fbb44125a12881a046f0980c778d2c7ef6f2adebf373fb2",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "research_loop/harness/strict_json.py",
+      "source_sha256": "009d4ae923925e29f1e4c3991141439abb05065f35c2660107b61510849dbf99",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime"
+    },
+    {
+      "destination": "research_loop/preparation/cases.py",
+      "source_group": "discovery-models",
+      "source_commit": "8e9c1fa12b9092cd764481ee88cab8a7c7e864b3",
+      "source_path": "tasks/nucleobench/core/cases.py",
+      "source_sha256": "7cef877d1cbe59101504c0edff623bb7db50c39a05551d08b3eded4474e9763c"
+    },
+    {
+      "destination": "research_loop/preparation/constants.py",
+      "source_group": "discovery-models",
+      "source_commit": "8e9c1fa12b9092cd764481ee88cab8a7c7e864b3",
+      "source_path": "tasks/nucleobench/core/constants.py",
+      "source_sha256": "a3299c9130987594cd988d66f8eebff64ed941e62a50394d9a888e5aa2e3c96a"
+    },
+    {
+      "destination": "research_loop/preparation/digests.py",
+      "source_group": "discovery-models",
+      "source_commit": "8e9c1fa12b9092cd764481ee88cab8a7c7e864b3",
+      "source_path": "tasks/nucleobench/core/digests.py",
+      "source_sha256": "ba7429b4944435f8e6b8069513b2569e913d45e8e08cc2437b9c911f18fd778b"
+    },
+    {
+      "destination": "research_loop/preparation/source.py",
+      "source_group": "discovery-models",
+      "source_commit": "8e9c1fa12b9092cd764481ee88cab8a7c7e864b3",
+      "source_path": "tasks/nucleobench/core/source.py",
+      "source_sha256": "b4d23b27bd31142dad42caaf121c8b9e277946de31479fcc45acf7ad238ac524"
+    },
+    {
+      "destination": "tasks/training/reference/real_train.py",
+      "source_group": "research-runtime",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_sha256": "cc8dbc99859245142866840052a3438ac0683293cd065e2b765ec5f110aa4997"
+    },
+    {
+      "destination": "tasks/training/reference/prepare.py",
+      "source_group": "research-runtime",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_sha256": "a865f4e87c129cdb836d80091100f9966b9376fe582e47642144d79a30ae581e"
+    },
+    {
+      "destination": "tasks/training/reference/score.py",
+      "source_group": "research-runtime",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_sha256": "f855c97d93bcd16ce96f26b0d2365027eb04fa463a9fe172d7a03980d8789e16"
+    },
+    {
+      "destination": "harnesses/pi/src/tool-budget.ts",
+      "source_sha256": "3adb91c1be014a13c084cd0289c6eeacbb55eb8eb937038e9830df225580e35d",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime",
+      "adaptation": "Retained execution limits and network access checks only."
+    },
+    {
+      "destination": "harnesses/pi/src/network.ts",
+      "source_sha256": "3adb91c1be014a13c084cd0289c6eeacbb55eb8eb937038e9830df225580e35d",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime",
+      "adaptation": "Retained execution limits and network access checks only."
+    },
+    {
+      "destination": "harnesses/pi/src/tool-budget.test.ts",
+      "source_sha256": "0e6d8e5806f673b9f3704445de57769080c88817646d21dd9ab1cf3d156d3c45",
+      "source_commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab",
+      "source_group": "research-runtime",
+      "adaptation": "Retained execution limits and network access checks only."
+    }
+  ],
+  "research_refinement_sources": [
+    {
+      "source_group": "discovery-model",
+      "source_commit": "8e9c1fa12b9092cd764481ee88cab8a7c7e864b3",
+      "source_path": "tasks/nucleobench/core/hamming_gp.py",
+      "source_sha256": "7cea83a9e4707cbed24a85ba48ed556318402d4956bcaa1ed8ab1a4424c068e7",
+      "adapted_destinations": [
+        "research_loop/surrogate.py"
+      ]
+    },
+    {
+      "source_group": "discovery-model",
+      "source_commit": "8e9c1fa12b9092cd764481ee88cab8a7c7e864b3",
+      "source_path": "tasks/nucleobench/core/surrogate_query.py",
+      "source_sha256": "c0c886b9f550b4ab6fd6fb051df95258cd3002cd494e5f04a0da02d01675722f",
+      "adapted_destinations": [
+        "research_loop/proposal_context.py",
+        "tasks/sequence/tools/posterior.py"
+      ]
+    },
+    {
+      "source_group": "discovery-model",
+      "source_commit": "8e9c1fa12b9092cd764481ee88cab8a7c7e864b3",
+      "source_path": "tasks/nucleobench/resources/harness/tools/query_surrogate.mjs",
+      "source_sha256": "86f7d34a835061d4b35746bd963f4ebe0abd72328085a703955df4d2b0ad1378",
+      "adapted_destinations": [
+        "tasks/sequence/tools/research.mjs"
+      ]
+    },
+    {
+      "source_group": "discovery-model",
+      "source_commit": "8e9c1fa12b9092cd764481ee88cab8a7c7e864b3",
+      "source_path": "tasks/nucleobench/resources/harness/tools/sequence_context.mjs",
+      "source_sha256": "57394a1b1ac0add133ef83159ea18aca7b14737753d3dfcec5df850e015abadc",
+      "adapted_destinations": [
+        "tasks/sequence/tools/posterior.py"
+      ]
+    },
+    {
+      "source_group": "discovery-model",
+      "source_commit": "8e9c1fa12b9092cd764481ee88cab8a7c7e864b3",
+      "source_path": "tasks/nucleobench/resources/harness/profiles/direct_research/AGENTS.md",
+      "source_sha256": "0337c670b603de50dedec70f6af3ed6df2b808ef1909d0c64132495a8785e0e0",
+      "adapted_destinations": [
+        "tasks/sequence/AGENTS.md",
+        "research_loop/proposal_context.py"
+      ]
+    }
+  ]
+}

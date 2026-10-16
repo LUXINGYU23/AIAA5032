@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "imageId": "coloring-research",
+  "rootfsSize": "3G",
+  "installPolicy": "session_overlay",
+  "recipeFiles": [
+    "Dockerfile",
+    "smoke.sh"
+  ],
+  "smokeScript": "smoke.sh"
+}

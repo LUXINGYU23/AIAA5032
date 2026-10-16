@@ -1,0 +1,12 @@
+{
+  "source_table_sha256": "b03022447b7878d62b19cd695096e324e3b9cfe261dee59ec4df71488b2f9476",
+  "selection": [
+    "coloring-full",
+    "coloring-plain"
+  ],
+  "new_paid_runs": 0,
+  "budget": 24,
+  "initialization": 4,
+  "seed": 7,
+  "note": "Separate sequential graph comparison; not the batched DNA experiment."
+}

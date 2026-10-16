@@ -1,0 +1,29 @@
+{
+  "name": "research-pi-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', {recursive:true, force:true})\" && tsc -p tsconfig.json",
+    "build:task-guest": "pnpm run build && node dist/build-task-guest.js",
+    "smoke:task-guest": "pnpm run build && node dist/smoke-task-guest.js",
+    "start": "node dist/main.js",
+    "test": "pnpm run build && node --test dist/*.test.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@earendil-works/gondolin": "0.12.0",
+    "@earendil-works/pi-coding-agent": "0.87.1",
+    "jsonc-parser": "3.3.1",
+    "typebox": "1.3.7",
+    "@earendil-works/pi-ai": "0.87.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.3.0",
+    "typescript": "5.9.2"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

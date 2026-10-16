@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "source": {
+    "url": "https://github.com/move37-labs/nucleobench",
+    "revision": "a6d8b040a4fa80b18266ee5416c904d01f842428",
+    "package_version": "2.0.10",
+    "license": "Apache-2.0"
+  },
+  "publication": {
+    "title": "GrAdaBeam: Combining model gradients with evolutionary search for generalizable nucleic acid design",
+    "doi": "10.1101/2025.06.20.660785",
+    "url": "https://www.biorxiv.org/content/10.1101/2025.06.20.660785"
+  },
+  "official_scope": {
+    "case_count": 17,
+    "paired_start_count": 100,
+    "reference_hardware": "Google Cloud n1-highmem-16 CPU",
+    "families": {
+      "malinois": 3,
+      "bpnet": 12,
+      "rinalmo": 1,
+      "enformer": 1
+    },
+    "note": "Upstream metadata only; this course package supports the two cases listed in supported_cases."
+  },
+  "artifacts": {
+    "published_start_table": {
+      "url": "https://zenodo.org/records/17079936/files/start_sequences_df.csv?download=1",
+      "bytes": 23288093,
+      "md5": "64dc535d88ea659d52b5a39956b896fe",
+      "sha256": "4c0e9e5a2811e41a152bc7ecffe2641cef5bc9f4f15675d3c988f793a28d409c"
+    },
+    "enformer_start_table": {
+      "url": "https://zenodo.org/records/17079936/files/start_sequences_enformer.parquet?download=1",
+      "bytes": 8018181,
+      "md5": "e223f77c372c4a6d5031e24ef9d8686d",
+      "sha256": "577b6bee41363383fcdd4901722a2cc8aeb2f31eddc296d0ffdf04dbf81115d1"
+    },
+    "malinois_model": {
+      "url": "https://storage.googleapis.com/tewhey-public-data/CODA_resources/malinois_artifacts__20211113_021200__287348.tar.gz",
+      "bytes": 51736581,
+      "md5": "375142a714e7df73c463b46113a65210",
+      "sha256": "06e926e42304b8207138f1fb871ec19e0654dcdb6b26a62ed23fe1e9ac8cc592"
+    },
+    "enformer_model": {
+      "repository": "Genentech/enformer-model",
+      "revision": "eaadc28563b1532e3ac3e8fa52bad73f32dac2bf",
+      "file": "human.ckpt",
+      "bytes": 986737142,
+      "sha256": "030e706b7b64c744be2c363b73e822694cf404164e8720cafb5940cf81da4db6"
+    }
+  },
+  "case_preparation": {
+    "malinois_k562": {
+      "start_source": {
+        "kind": "csv_block",
+        "artifact": "published_start_table",
+        "sequence_column": "0",
+        "first_index": 1300,
+        "last_index": 1399
+      },
+      "start_set_sha256": "2b76fcdeaa0821b94cca642531145d6ee82aada4d378156d027ef92833ef33f5",
+      "model_artifact": "malinois_model"
+    },
+    "enformer_muscle_not_liver": {
+      "start_source": {
+        "kind": "parquet",
+        "artifact": "enformer_start_table"
+      },
+      "start_set_sha256": "3c50dcf8e7ae30328cf45d6f37d11fb0cf1e4f89f9d2516a7b0abd00b64c3ffd",
+      "editable_positions_sha256": "028b29645faa3962f1c8d0ddb15eaf8bed3e114a5298203b84f22c3bce0bb3a6",
+      "model_artifact": "enformer_model"
+    }
+  },
+  "supported_cases": [
+    "malinois_k562",
+    "enformer_muscle_not_liver"
+  ]
+}

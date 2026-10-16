@@ -1,0 +1,96 @@
+{
+  "source_commit": "8e9c1fa12b9092cd764481ee88cab8a7c7e864b3",
+  "files": [
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/core/hamming_gp.py",
+      "source_sha256": "7cea83a9e4707cbed24a85ba48ed556318402d4956bcaa1ed8ab1a4424c068e7",
+      "destination": "research_loop/surrogate.py",
+      "destination_sha256": "df55af90f78fd40ef729d12a8733a555bcb9d48cdb32160c4a2161aacbf412a5",
+      "adapted": true
+    },
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/core/selection.py",
+      "source_sha256": "e4b319a87588f3709c8f4b10778c8e92b039027b42a3ae075069956824690719",
+      "destination": "research_loop/surrogate.py",
+      "destination_sha256": "df55af90f78fd40ef729d12a8733a555bcb9d48cdb32160c4a2161aacbf412a5",
+      "adapted": true
+    },
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/resources/harness/tools/sequence_context.mjs",
+      "source_sha256": "57394a1b1ac0add133ef83159ea18aca7b14737753d3dfcec5df850e015abadc",
+      "destination": "tasks/sequence/tools/comprehensive.mjs",
+      "destination_sha256": "7bc8aed8d92f67cf67ec7e81c08d86e89fafe9ebc736159e1c7b0fe6ddcf7f58",
+      "adapted": true
+    },
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/resources/harness/profiles/comprehensive_research/AGENTS.md",
+      "source_sha256": "8962bb16884b3f8e6d33a8a44f441dc09e86a62b5e32fd2a2da479e9ce31867a",
+      "destination": "tasks/sequence/comprehensive/AGENTS.md",
+      "destination_sha256": "7e86796e962e5ac6979d624b30f6b914f439458370abb22db35c12bdb0c6431a",
+      "adapted": true
+    },
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/resources/harness/skills/biopython/LICENSE",
+      "source_sha256": "0207337e5ae2b28c15c647054fafaddafb159be533f9723825d7a5aa2610f21d",
+      "destination": "tasks/sequence/skills/biopython/LICENSE",
+      "destination_sha256": "0207337e5ae2b28c15c647054fafaddafb159be533f9723825d7a5aa2610f21d",
+      "adapted": false
+    },
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/resources/harness/skills/biopython/SKILL.md",
+      "source_sha256": "7deabfba00099008c6b42a008f004104429db2030e697c6164e17bec423c1d8a",
+      "destination": "tasks/sequence/skills/biopython/SKILL.md",
+      "destination_sha256": "e65138601cb4ca063013e9e2101fdef815335ae6f9532ce05def5891fe9d342b",
+      "adapted": true
+    },
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/resources/harness/skills/biopython/references/panel-construction.md",
+      "source_sha256": "e62f6e96b3bfe394df36ccb6f65834d6ecc839afb5475b96e7c514f330b97c76",
+      "destination": "tasks/sequence/skills/biopython/references/panel-construction.md",
+      "destination_sha256": "e62f6e96b3bfe394df36ccb6f65834d6ecc839afb5475b96e7c514f330b97c76",
+      "adapted": false
+    },
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/resources/harness/skills/experimental-design/LICENSE",
+      "source_sha256": "0207337e5ae2b28c15c647054fafaddafb159be533f9723825d7a5aa2610f21d",
+      "destination": "tasks/sequence/skills/experimental-design/LICENSE",
+      "destination_sha256": "0207337e5ae2b28c15c647054fafaddafb159be533f9723825d7a5aa2610f21d",
+      "adapted": false
+    },
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/resources/harness/skills/experimental-design/SKILL.md",
+      "source_sha256": "1956653acb8b1a3d207479304806579191546639c20183dba47ba08b64aea109",
+      "destination": "tasks/sequence/skills/experimental-design/SKILL.md",
+      "destination_sha256": "8b1894696e8c3217ec947ef4965c081dc5e0ec8b3f88237ffb44398091131071",
+      "adapted": true
+    },
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/resources/harness/skills/scientific-critical-thinking/LICENSE",
+      "source_sha256": "0207337e5ae2b28c15c647054fafaddafb159be533f9723825d7a5aa2610f21d",
+      "destination": "tasks/sequence/skills/scientific-critical-thinking/LICENSE",
+      "destination_sha256": "0207337e5ae2b28c15c647054fafaddafb159be533f9723825d7a5aa2610f21d",
+      "adapted": false
+    },
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/resources/harness/skills/scientific-critical-thinking/SKILL.md",
+      "source_sha256": "d485aa7de0166a1f7cbc384d2d3c6289ab5767d6396b1f16bf6ff8c26ac96b8d",
+      "destination": "tasks/sequence/skills/scientific-critical-thinking/SKILL.md",
+      "destination_sha256": "d485aa7de0166a1f7cbc384d2d3c6289ab5767d6396b1f16bf6ff8c26ac96b8d",
+      "adapted": false
+    },
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/resources/harness/skills/statsmodels/LICENSE",
+      "source_sha256": "0207337e5ae2b28c15c647054fafaddafb159be533f9723825d7a5aa2610f21d",
+      "destination": "tasks/sequence/skills/statsmodels/LICENSE",
+      "destination_sha256": "0207337e5ae2b28c15c647054fafaddafb159be533f9723825d7a5aa2610f21d",
+      "adapted": false
+    },
+    {
+      "source": ".cache/reference-discovery/tasks/nucleobench/resources/harness/skills/statsmodels/SKILL.md",
+      "source_sha256": "6f16c3751bdb5ae0683acefdf277e91a8cc019ab016cf98024c43aece67880e9",
+      "destination": "tasks/sequence/skills/statsmodels/SKILL.md",
+      "destination_sha256": "207f15d0657b9181451c75f298c68de9e7db8c196bdb360bf4aee3aa5bc64b55",
+      "adapted": true
+    }
+  ]
+}

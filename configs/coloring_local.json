@@ -1,0 +1,29 @@
+{
+  "task": {
+    "kind": "coloring",
+    "max_steps": 1000,
+    "seconds_per_graph": 3,
+    "graphs_path": "data/coloring/public_split.json"
+  },
+  "method": "agent_bo",
+  "seed": 7,
+  "budget": 8,
+  "pool_size": 8,
+  "wall_seconds": 1800,
+  "gp": {
+    "length_scale": 0.4,
+    "noise": 0.01,
+    "beta": 2.0
+  },
+  "agent": {
+    "backend": "pi",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "max_output_tokens": 4096,
+    "max_total_tokens": 1000000,
+    "max_requests": 180,
+    "isolation": "macos",
+    "num_agents": 1
+  }
+}

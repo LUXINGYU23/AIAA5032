@@ -1,0 +1,6 @@
+{
+  "task": {"kind": "sequence", "oracle": "demo"},
+  "method": "agent_bo", "seed": 7, "budget": 12, "pool_size": 8,
+  "gp": {"length_scale": 0.2, "noise": 0.001, "beta": 2.0},
+  "agent": {"backend": "heuristic"}
+}

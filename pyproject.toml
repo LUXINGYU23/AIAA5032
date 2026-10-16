@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-loop"
+version = "0.1.0"
+description = "Isolated Pi research agents with budgeted Bayesian optimization"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+training = ["torch>=2.2"]
+data = ["pyarrow>=18,<25", "pandas>=2.2,<3"]
+plots = ["matplotlib>=3.9,<4"]
+
+[project.scripts]
+research-loop = "research_loop.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["research_loop*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

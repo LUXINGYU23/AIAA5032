@@ -1,0 +1,19 @@
+"""The single task boundary used by orchestration, proposals and evaluation."""
+from pathlib import Path
+from typing import Any, Protocol
+
+import numpy as np
+
+from ..contracts import Candidate
+
+
+class Task(Protocol):
+    config: dict[str, Any]
+    kernel: str
+
+    def identity(self) -> dict[str, Any]: ...
+    def describe(self) -> dict[str, Any]: ...
+    def admit(self, payload: dict, rationale: str = "") -> Candidate: ...
+    def sample(self, rng: np.random.Generator, parent: dict | None = None) -> Candidate: ...
+    def initial(self, rng: np.random.Generator) -> list[Candidate]: ...
+    def evaluate(self, candidate: Candidate, workdir: Path, *, holdout: bool = False) -> tuple[float, dict]: ...

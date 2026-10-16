@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "benchmark_commit": "a6d8b040a4fa80b18266ee5416c904d01f842428",
+  "case_count": 2,
+  "official_start_count": 100,
+  "cases": [
+    {
+      "case_id": "malinois_k562",
+      "model_family": "malinois",
+      "model_name": "malinois",
+      "target": "K562",
+      "model_selector": {
+        "target_feature": 0
+      },
+      "sequence_length": 200,
+      "editable_position_count": 200,
+      "max_seconds": 28800,
+      "state": "qualified"
+    },
+    {
+      "case_id": "enformer_muscle_not_liver",
+      "model_family": "enformer",
+      "model_name": "enformer",
+      "target": "muscle_not_liver",
+      "model_selector": {
+        "aggregation_type": "muscle_not_liver"
+      },
+      "sequence_length": 196608,
+      "editable_position_count": 256,
+      "max_seconds": 43200,
+      "state": "qualified"
+    }
+  ]
+}

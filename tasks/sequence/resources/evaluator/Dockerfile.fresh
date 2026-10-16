@@ -1,0 +1,9 @@
+# Build context must contain the verified pinned checkout as official-source/.
+FROM pytorch/pytorch@sha256:f60beccdc8c50ed35636b982046ef63de3f5e8a6341a62e4a0351b570acaeaaa
+ARG PIP_INDEX_URL=https://pypi.org/simple
+COPY requirements.oracle.txt /opt/requirements.oracle.txt
+COPY official-source/ /opt/nucleobench/
+RUN python -m pip install --no-cache-dir -r /opt/requirements.oracle.txt /opt/nucleobench
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+ENV OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+ENTRYPOINT []

@@ -1,0 +1,43 @@
+{
+  "task": {
+    "kind": "training",
+    "train_path": "data/wikitext103/train.txt",
+    "validation_path": "data/wikitext103/validation.txt",
+    "holdout_path": "data/wikitext103/holdout.txt",
+    "width": 128,
+    "heads": 4,
+    "layers": 2,
+    "block_size": 64,
+    "batch_size": 16,
+    "max_steps": 1000,
+    "train_seconds": 30,
+    "process_timeout": 180,
+    "eval_bytes": 65536,
+    "threads": 2,
+    "device": "cpu",
+    "training_seed": 123,
+    "dataset_label": "WikiText-103 raw v1; fixed real Wikipedia train/validation splits; 8 MiB training subset"
+  },
+  "method": "agent_bo",
+  "seed": 7,
+  "budget": 16,
+  "pool_size": 12,
+  "gp": {
+    "length_scale": 0.4,
+    "noise": 0.01,
+    "beta": 2.0
+  },
+  "agent": {
+    "backend": "pi",
+    "model": "deepseek-flash",
+    "max_requests": 600,
+    "max_total_tokens": 6000000,
+    "isolation": "macos",
+    "max_output_tokens": 4096,
+    "num_agents": 3,
+    "base_url": "https://api.deepseek.com",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "turn_seconds": 240
+  },
+  "wall_seconds": 7200
+}

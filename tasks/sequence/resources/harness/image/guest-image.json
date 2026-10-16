@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "imageId": "sequence-research",
+  "rootfsSize": "6G",
+  "installPolicy": "session_overlay",
+  "recipeFiles": [
+    "Dockerfile",
+    "smoke.sh",
+    "requirements.lock"
+  ],
+  "smokeScript": "smoke.sh"
+}

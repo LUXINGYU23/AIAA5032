@@ -1,0 +1,6474 @@
+{
+  "full": {
+    "name": "Research agents + BO",
+    "best_energy": 9172.673828125,
+    "initial_energy": 12331.427734375,
+    "improvement_percent": 25.615475955348465,
+    "best_mutations": 29,
+    "wall_seconds": 7324.174053501803,
+    "usage": {
+      "completion_tokens": 1335463,
+      "prompt_tokens": 81764021,
+      "requests": 683,
+      "seconds": 7107.30518033402,
+      "total_tokens": 83099484
+    },
+    "pi_turn_attempts": 60,
+    "pi_completed_turns": 60,
+    "pi_retry_attempts": 0,
+    "best_candidate": {
+      "features": [
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        2.0,
+        2.0,
+        0.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        1.0,
+        2.0,
+        3.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        2.0,
+        1.0,
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        2.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        3.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0
+      ],
+      "id": "082cb7d28e0b002a4c5bfb2b787b23a0e1a591dc91007f3fa4882e9e334533bc",
+      "payload": {
+        "mutations": [
+          {
+            "base": "C",
+            "position": 97345
+          },
+          {
+            "base": "G",
+            "position": 97362
+          },
+          {
+            "base": "G",
+            "position": 97363
+          },
+          {
+            "base": "G",
+            "position": 97383
+          },
+          {
+            "base": "G",
+            "position": 97388
+          },
+          {
+            "base": "G",
+            "position": 97391
+          },
+          {
+            "base": "G",
+            "position": 97404
+          },
+          {
+            "base": "A",
+            "position": 97406
+          },
+          {
+            "base": "C",
+            "position": 97408
+          },
+          {
+            "base": "G",
+            "position": 97410
+          },
+          {
+            "base": "C",
+            "position": 97412
+          },
+          {
+            "base": "G",
+            "position": 97417
+          },
+          {
+            "base": "G",
+            "position": 97420
+          },
+          {
+            "base": "C",
+            "position": 97421
+          },
+          {
+            "base": "C",
+            "position": 97423
+          },
+          {
+            "base": "G",
+            "position": 97426
+          },
+          {
+            "base": "G",
+            "position": 97434
+          },
+          {
+            "base": "G",
+            "position": 97447
+          },
+          {
+            "base": "C",
+            "position": 97449
+          },
+          {
+            "base": "C",
+            "position": 97453
+          },
+          {
+            "base": "G",
+            "position": 97477
+          },
+          {
+            "base": "G",
+            "position": 97480
+          },
+          {
+            "base": "G",
+            "position": 97481
+          },
+          {
+            "base": "G",
+            "position": 97482
+          },
+          {
+            "base": "G",
+            "position": 97490
+          },
+          {
+            "base": "C",
+            "position": 97502
+          },
+          {
+            "base": "A",
+            "position": 97521
+          },
+          {
+            "base": "C",
+            "position": 97525
+          },
+          {
+            "base": "C",
+            "position": 97527
+          }
+        ]
+      },
+      "rationale": "{\"change_summary\":\"Leader plus 97362G with 97459G, 97517G and 97520A removed.\",\"comparison_candidate_ids\":[\"ddac7e9a40b9a96cc0eb05b8d03e2798cb38397515a26855a11d59d7016f20dd\"],\"rationale\":\"Full union of the four measured improvements; highest surrogate expectation.\"}"
+    },
+    "audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "batches": 20,
+      "numerical_checks": 5882,
+      "cross_session_agreement_occurrences": 387,
+      "contexts_checked": 60,
+      "panel_snapshots_checked": 60,
+      "no_extra_calls_on_completed_resume": true,
+      "source_sha256": "8bf83d35f8d2f3ad54f7e1d033f2ce17292a17fae9c754006fc6ab4b627632c0"
+    },
+    "tool_usage": {
+      "get_task_context": {
+        "calls": 7,
+        "errors": 0
+      },
+      "inspect_task": {
+        "calls": 3,
+        "errors": 0
+      },
+      "list_mutable_regions": {
+        "calls": 2,
+        "errors": 0
+      },
+      "read": {
+        "calls": 10,
+        "errors": 0
+      },
+      "get_measured_history": {
+        "calls": 63,
+        "errors": 0
+      },
+      "get_sequence_window": {
+        "calls": 1,
+        "errors": 0
+      },
+      "bash": {
+        "calls": 258,
+        "errors": 23
+      },
+      "write": {
+        "calls": 108,
+        "errors": 0
+      },
+      "compile_candidate_panel": {
+        "calls": 99,
+        "errors": 2
+      },
+      "get_motif_matrix": {
+        "calls": 18,
+        "errors": 0
+      },
+      "query_surrogate": {
+        "calls": 76,
+        "errors": 3
+      },
+      "submit_candidates": {
+        "calls": 60,
+        "errors": 0
+      },
+      "search_literature": {
+        "calls": 2,
+        "errors": 0
+      },
+      "get_trial_history": {
+        "calls": 1,
+        "errors": 0
+      }
+    },
+    "mechanism_diagnostics": {
+      "mean_batch_selected_ucb_rank": 21.391666666666666,
+      "mean_pool_size": 47.35,
+      "mean_selected_rank_fraction": 0.45195176791037106,
+      "mean_batch_selected_prediction_spearman": 0.4825329478656813,
+      "selected_candidates_beating_previous_incumbent": 156,
+      "batches_with_improvement": 20,
+      "batches": [
+        {
+          "batch": 1,
+          "evaluation_end": 16,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 21.458333333333332,
+          "selected_prediction_spearman": 0.4063832583256262,
+          "candidates_beating_previous_incumbent": 3,
+          "incumbent_gain": 109.138671875,
+          "best_mutations_so_far": 5,
+          "proposal_occurrences": 72,
+          "proposal_unique": 57
+        },
+        {
+          "batch": 2,
+          "evaluation_end": 32,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 19.46875,
+          "selected_prediction_spearman": 0.13254800825531798,
+          "candidates_beating_previous_incumbent": 10,
+          "incumbent_gain": 369.38671875,
+          "best_mutations_so_far": 10,
+          "proposal_occurrences": 72,
+          "proposal_unique": 55
+        },
+        {
+          "batch": 3,
+          "evaluation_end": 48,
+          "pool_size": 45,
+          "mean_selected_ucb_rank": 15.4375,
+          "selected_prediction_spearman": 0.2507385540462557,
+          "candidates_beating_previous_incumbent": 10,
+          "incumbent_gain": 411.984375,
+          "best_mutations_so_far": 12,
+          "proposal_occurrences": 72,
+          "proposal_unique": 45
+        },
+        {
+          "batch": 4,
+          "evaluation_end": 64,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 20.03125,
+          "selected_prediction_spearman": 0.6331471788929143,
+          "candidates_beating_previous_incumbent": 11,
+          "incumbent_gain": 400.2578125,
+          "best_mutations_so_far": 11,
+          "proposal_occurrences": 72,
+          "proposal_unique": 64
+        },
+        {
+          "batch": 5,
+          "evaluation_end": 80,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 31.59375,
+          "selected_prediction_spearman": 0.5348294879787288,
+          "candidates_beating_previous_incumbent": 4,
+          "incumbent_gain": 96.388671875,
+          "best_mutations_so_far": 12,
+          "proposal_occurrences": 72,
+          "proposal_unique": 55
+        },
+        {
+          "batch": 6,
+          "evaluation_end": 96,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 21.0625,
+          "selected_prediction_spearman": 0.5452793231367142,
+          "candidates_beating_previous_incumbent": 6,
+          "incumbent_gain": 168.583984375,
+          "best_mutations_so_far": 14,
+          "proposal_occurrences": 72,
+          "proposal_unique": 61
+        },
+        {
+          "batch": 7,
+          "evaluation_end": 112,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 21.3125,
+          "selected_prediction_spearman": 0.45636208214340973,
+          "candidates_beating_previous_incumbent": 4,
+          "incumbent_gain": 31.591796875,
+          "best_mutations_so_far": 15,
+          "proposal_occurrences": 72,
+          "proposal_unique": 55
+        },
+        {
+          "batch": 8,
+          "evaluation_end": 128,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 26.40625,
+          "selected_prediction_spearman": 0.38938222510712656,
+          "candidates_beating_previous_incumbent": 7,
+          "incumbent_gain": 26.96484375,
+          "best_mutations_so_far": 16,
+          "proposal_occurrences": 72,
+          "proposal_unique": 52
+        },
+        {
+          "batch": 9,
+          "evaluation_end": 144,
+          "pool_size": 47,
+          "mean_selected_ucb_rank": 21.8125,
+          "selected_prediction_spearman": 0.5585338420165671,
+          "candidates_beating_previous_incumbent": 7,
+          "incumbent_gain": 52.193359375,
+          "best_mutations_so_far": 17,
+          "proposal_occurrences": 72,
+          "proposal_unique": 47
+        },
+        {
+          "batch": 10,
+          "evaluation_end": 160,
+          "pool_size": 46,
+          "mean_selected_ucb_rank": 21.40625,
+          "selected_prediction_spearman": 0.8264705882352942,
+          "candidates_beating_previous_incumbent": 9,
+          "incumbent_gain": 193.3359375,
+          "best_mutations_so_far": 21,
+          "proposal_occurrences": 72,
+          "proposal_unique": 46
+        },
+        {
+          "batch": 11,
+          "evaluation_end": 176,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 19.875,
+          "selected_prediction_spearman": 0.5246490376548868,
+          "candidates_beating_previous_incumbent": 10,
+          "incumbent_gain": 217.375,
+          "best_mutations_so_far": 22,
+          "proposal_occurrences": 72,
+          "proposal_unique": 54
+        },
+        {
+          "batch": 12,
+          "evaluation_end": 192,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 13.75,
+          "selected_prediction_spearman": 0.31176470588235294,
+          "candidates_beating_previous_incumbent": 16,
+          "incumbent_gain": 262.3828125,
+          "best_mutations_so_far": 25,
+          "proposal_occurrences": 72,
+          "proposal_unique": 60
+        },
+        {
+          "batch": 13,
+          "evaluation_end": 208,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 20.875,
+          "selected_prediction_spearman": 0.04592718594831189,
+          "candidates_beating_previous_incumbent": 12,
+          "incumbent_gain": 169.205078125,
+          "best_mutations_so_far": 26,
+          "proposal_occurrences": 72,
+          "proposal_unique": 57
+        },
+        {
+          "batch": 14,
+          "evaluation_end": 224,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 18.625,
+          "selected_prediction_spearman": 0.7411764705882353,
+          "candidates_beating_previous_incumbent": 14,
+          "incumbent_gain": 167.216796875,
+          "best_mutations_so_far": 28,
+          "proposal_occurrences": 72,
+          "proposal_unique": 49
+        },
+        {
+          "batch": 15,
+          "evaluation_end": 240,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 16.09375,
+          "selected_prediction_spearman": 0.5403586977940116,
+          "candidates_beating_previous_incumbent": 5,
+          "incumbent_gain": 116.953125,
+          "best_mutations_so_far": 29,
+          "proposal_occurrences": 72,
+          "proposal_unique": 58
+        },
+        {
+          "batch": 16,
+          "evaluation_end": 256,
+          "pool_size": 46,
+          "mean_selected_ucb_rank": 25.9375,
+          "selected_prediction_spearman": 0.6519501397085756,
+          "candidates_beating_previous_incumbent": 4,
+          "incumbent_gain": 102.33203125,
+          "best_mutations_so_far": 30,
+          "proposal_occurrences": 72,
+          "proposal_unique": 46
+        },
+        {
+          "batch": 17,
+          "evaluation_end": 272,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 24.78125,
+          "selected_prediction_spearman": 0.5348294879787288,
+          "candidates_beating_previous_incumbent": 5,
+          "incumbent_gain": 50.03125,
+          "best_mutations_so_far": 31,
+          "proposal_occurrences": 72,
+          "proposal_unique": 50
+        },
+        {
+          "batch": 18,
+          "evaluation_end": 288,
+          "pool_size": 46,
+          "mean_selected_ucb_rank": 25.375,
+          "selected_prediction_spearman": 0.753495421062733,
+          "candidates_beating_previous_incumbent": 3,
+          "incumbent_gain": 15.60546875,
+          "best_mutations_so_far": 30,
+          "proposal_occurrences": 72,
+          "proposal_unique": 46
+        },
+        {
+          "batch": 19,
+          "evaluation_end": 304,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 21.75,
+          "selected_prediction_spearman": 0.20082479268063783,
+          "candidates_beating_previous_incumbent": 6,
+          "incumbent_gain": 134.447265625,
+          "best_mutations_so_far": 31,
+          "proposal_occurrences": 72,
+          "proposal_unique": 51
+        },
+        {
+          "batch": 20,
+          "evaluation_end": 320,
+          "pool_size": 45,
+          "mean_selected_ucb_rank": 20.78125,
+          "selected_prediction_spearman": 0.6120084698771954,
+          "candidates_beating_previous_incumbent": 10,
+          "incumbent_gain": 63.37890625,
+          "best_mutations_so_far": 29,
+          "proposal_occurrences": 72,
+          "proposal_unique": 45
+        }
+      ]
+    },
+    "provider_execution": {
+      "deepseek-flash / max / output cap 32768": 666,
+      "deepseek-flash / low / output cap 32768": 17
+    },
+    "provider_receipts": {
+      "exchanges": 683,
+      "http_errors": 0,
+      "settlements": {
+        "complete": 683
+      },
+      "cached_input_tokens": 79250560,
+      "reasoning_output_tokens": 875012
+    },
+    "section": "main",
+    "evaluations": 320,
+    "config_path": "configs/sequence/full.json",
+    "source_sha256": "8bf83d35f8d2f3ad54f7e1d033f2ce17292a17fae9c754006fc6ab4b627632c0",
+    "recorded_config": {
+      "agent": {
+        "backend": "pi",
+        "context_mode": "task",
+        "history_mode": "compact",
+        "isolation": "gondolin",
+        "max_output_tokens": 32768,
+        "max_requests": 2400,
+        "max_requests_per_turn": 36,
+        "max_total_tokens": 200000000,
+        "model": "deepseek-flash",
+        "num_agents": 3,
+        "research_profile": "comprehensive",
+        "research_tools": true,
+        "thinking": "max",
+        "turn_seconds": 1800
+      },
+      "batch_acquisition": "empirical_tilt",
+      "batch_size": 16,
+      "budget": 320,
+      "gp": {
+        "best_observations": 64,
+        "beta": 1.0,
+        "fit_mode": "grid_mll",
+        "length_scale": 0.05,
+        "length_scale_grid": [
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.4
+        ],
+        "max_observations": 256,
+        "noise": 0.0001
+      },
+      "mc_samples": 512,
+      "method": "agent_bo",
+      "pool_size": 48,
+      "proposal_samples": 72,
+      "seed": 7,
+      "task": {
+        "device": "cuda",
+        "evaluator_image": "research-sequence-evaluator:fresh",
+        "gpu_device": "GPU-bbfc103b-7211-599e-b77c-744cf7ce0a05",
+        "kind": "sequence",
+        "oracle": "official",
+        "persistent_evaluator": true,
+        "prepared_dir": "data/sequence/enformer_muscle_not_liver_metered",
+        "process_timeout": 600,
+        "source_dir": "data/nucleobench",
+        "start_index": 0
+      },
+      "tilt": {
+        "alpha": 2.0,
+        "eta": 0.25,
+        "z_clip": 5.0
+      },
+      "wall_seconds": 86400
+    }
+  },
+  "bo": {
+    "name": "BO (fixed GP, qNEI)",
+    "initial_energy": 12331.427734375,
+    "best_energy": 10603.50390625,
+    "improvement_percent": 14.012358222789173,
+    "best_mutations": 47,
+    "wall_seconds": 218.0762905231677,
+    "usage": {
+      "completion_tokens": 0,
+      "prompt_tokens": 0,
+      "requests": 0,
+      "seconds": 0.0,
+      "total_tokens": 0
+    },
+    "gpu_uuid": "GPU-bbfc103b-7211-599e-b77c-744cf7ce0a05",
+    "pi_turn_attempts": 0,
+    "pi_completed_turns": 0,
+    "pi_retry_attempts": 0,
+    "backward_sequences": 0,
+    "audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "unique_sequences": 320,
+      "qnei_scalar_checks": 12822,
+      "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+      "constructor_sanity_forwards_disabled": true,
+      "black_box_only": true,
+      "completed_resume_no_new_evaluations_or_api": true
+    },
+    "best_candidate": {
+      "features": [
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        2.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        0.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        2.0,
+        2.0,
+        0.0,
+        2.0,
+        2.0,
+        3.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        2.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        0.0,
+        2.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        2.0,
+        0.0,
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        3.0
+      ],
+      "id": "4df46dafb32bf9b23fe011148852e3ea768e66f6314b9aec03da9e42f2af721c",
+      "payload": {
+        "mutations": [
+          {
+            "base": "G",
+            "position": 97289
+          },
+          {
+            "base": "G",
+            "position": 97290
+          },
+          {
+            "base": "C",
+            "position": 97300
+          },
+          {
+            "base": "C",
+            "position": 97303
+          },
+          {
+            "base": "G",
+            "position": 97309
+          },
+          {
+            "base": "C",
+            "position": 97310
+          },
+          {
+            "base": "C",
+            "position": 97313
+          },
+          {
+            "base": "T",
+            "position": 97314
+          },
+          {
+            "base": "T",
+            "position": 97326
+          },
+          {
+            "base": "A",
+            "position": 97353
+          },
+          {
+            "base": "C",
+            "position": 97360
+          },
+          {
+            "base": "G",
+            "position": 97372
+          },
+          {
+            "base": "A",
+            "position": 97374
+          },
+          {
+            "base": "G",
+            "position": 97391
+          },
+          {
+            "base": "G",
+            "position": 97392
+          },
+          {
+            "base": "G",
+            "position": 97399
+          },
+          {
+            "base": "C",
+            "position": 97405
+          },
+          {
+            "base": "G",
+            "position": 97408
+          },
+          {
+            "base": "G",
+            "position": 97410
+          },
+          {
+            "base": "A",
+            "position": 97412
+          },
+          {
+            "base": "G",
+            "position": 97414
+          },
+          {
+            "base": "T",
+            "position": 97415
+          },
+          {
+            "base": "C",
+            "position": 97418
+          },
+          {
+            "base": "G",
+            "position": 97426
+          },
+          {
+            "base": "A",
+            "position": 97435
+          },
+          {
+            "base": "C",
+            "position": 97442
+          },
+          {
+            "base": "G",
+            "position": 97451
+          },
+          {
+            "base": "G",
+            "position": 97459
+          },
+          {
+            "base": "C",
+            "position": 97466
+          },
+          {
+            "base": "G",
+            "position": 97469
+          },
+          {
+            "base": "G",
+            "position": 97470
+          },
+          {
+            "base": "G",
+            "position": 97476
+          },
+          {
+            "base": "G",
+            "position": 97478
+          },
+          {
+            "base": "G",
+            "position": 97481
+          },
+          {
+            "base": "G",
+            "position": 97491
+          },
+          {
+            "base": "G",
+            "position": 97493
+          },
+          {
+            "base": "G",
+            "position": 97499
+          },
+          {
+            "base": "C",
+            "position": 97500
+          },
+          {
+            "base": "G",
+            "position": 97502
+          },
+          {
+            "base": "A",
+            "position": 97503
+          },
+          {
+            "base": "A",
+            "position": 97511
+          },
+          {
+            "base": "G",
+            "position": 97518
+          },
+          {
+            "base": "G",
+            "position": 97521
+          },
+          {
+            "base": "A",
+            "position": 97522
+          },
+          {
+            "base": "G",
+            "position": 97523
+          },
+          {
+            "base": "C",
+            "position": 97530
+          },
+          {
+            "base": "C",
+            "position": 97532
+          }
+        ]
+      },
+      "rationale": "Test a local sequence edit hypothesis"
+    },
+    "section": "main",
+    "evaluations": 320,
+    "config_path": "configs/sequence/bo.json",
+    "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+    "recorded_config": {
+      "agent": {
+        "backend": "heuristic"
+      },
+      "batch_size": 16,
+      "bo_proposal": "incumbent",
+      "bo_wide_probability": 0.25,
+      "budget": 320,
+      "gp": {
+        "beta": 2.0,
+        "length_scale": 0.05,
+        "noise": 0.001
+      },
+      "mc_samples": 512,
+      "method": "bo",
+      "pool_size": 48,
+      "seed": 7,
+      "task": {
+        "device": "cuda",
+        "evaluator_image": "research-sequence-evaluator:fresh",
+        "gpu_device": "GPU-bbfc103b-7211-599e-b77c-744cf7ce0a05",
+        "kind": "sequence",
+        "oracle": "official",
+        "persistent_evaluator": true,
+        "prepared_dir": "data/sequence/enformer_muscle_not_liver_metered",
+        "process_timeout": 600,
+        "source_dir": "data/nucleobench",
+        "start_index": 0
+      },
+      "wall_seconds": 21600
+    }
+  },
+  "pure-harness": {
+    "name": "Pure Harness",
+    "initial_energy": 12331.427734375,
+    "best_energy": 11540.70703125,
+    "improvement_percent": 6.412239686737916,
+    "best_mutations": 15,
+    "wall_seconds": 1106.6443867268972,
+    "usage": {
+      "completion_tokens": 253048,
+      "prompt_tokens": 15183497,
+      "requests": 146,
+      "seconds": 999.1292720637284,
+      "total_tokens": 15436545
+    },
+    "gpu_uuid": "GPU-bbfc103b-7211-599e-b77c-744cf7ce0a05",
+    "pi_turn_attempts": 24,
+    "pi_completed_turns": 20,
+    "pi_retry_attempts": 4,
+    "backward_sequences": 0,
+    "audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "unique_sequences": 320,
+      "qnei_scalar_checks": 0,
+      "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+      "constructor_sanity_forwards_disabled": true,
+      "black_box_only": true,
+      "completed_resume_no_new_evaluations_or_api": true
+    },
+    "best_candidate": {
+      "features": [
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        3.0,
+        2.0,
+        1.0,
+        2.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0
+      ],
+      "id": "54e231debe8e987b25773ddf2f1c18a0bdbcf2644528ec08cfa57d9291650059",
+      "payload": {
+        "mutations": [
+          {
+            "base": "C",
+            "position": 97310
+          },
+          {
+            "base": "C",
+            "position": 97313
+          },
+          {
+            "base": "T",
+            "position": 97399
+          },
+          {
+            "base": "A",
+            "position": 97402
+          },
+          {
+            "base": "A",
+            "position": 97403
+          },
+          {
+            "base": "A",
+            "position": 97412
+          },
+          {
+            "base": "G",
+            "position": 97417
+          },
+          {
+            "base": "G",
+            "position": 97418
+          },
+          {
+            "base": "G",
+            "position": 97420
+          },
+          {
+            "base": "A",
+            "position": 97421
+          },
+          {
+            "base": "C",
+            "position": 97424
+          },
+          {
+            "base": "C",
+            "position": 97453
+          },
+          {
+            "base": "A",
+            "position": 97455
+          },
+          {
+            "base": "A",
+            "position": 97461
+          },
+          {
+            "base": "G",
+            "position": 97481
+          }
+        ]
+      },
+      "rationale": "round121 best plus A@97461 (novel region)"
+    },
+    "section": "main",
+    "evaluations": 320,
+    "config_path": "configs/sequence/pure-harness.json",
+    "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+    "recorded_config": {
+      "agent": {
+        "backend": "pi",
+        "context_mode": "plain",
+        "isolation": "gondolin",
+        "max_output_tokens": 32768,
+        "max_requests": 1800,
+        "max_total_tokens": 200000000,
+        "model": "deepseek-flash",
+        "num_agents": 1,
+        "turn_seconds": 600
+      },
+      "batch_size": 16,
+      "budget": 320,
+      "gp": {
+        "beta": 2.0,
+        "length_scale": 0.05,
+        "noise": 0.001
+      },
+      "mc_samples": 512,
+      "method": "agent_only",
+      "pool_size": 16,
+      "seed": 7,
+      "task": {
+        "device": "cuda",
+        "evaluator_image": "research-sequence-evaluator:fresh",
+        "gpu_device": "GPU-bbfc103b-7211-599e-b77c-744cf7ce0a05",
+        "kind": "sequence",
+        "oracle": "official",
+        "persistent_evaluator": true,
+        "prepared_dir": "data/sequence/enformer_muscle_not_liver_metered",
+        "process_timeout": 600,
+        "source_dir": "data/nucleobench",
+        "start_index": 0
+      },
+      "wall_seconds": 21600
+    }
+  },
+  "official-adabeam": {
+    "name": "AdaBeam",
+    "initial_energy": 12331.427734375,
+    "best_energy": 11123.494140625,
+    "improvement_percent": 9.795569659649166,
+    "best_mutations": 20,
+    "wall_seconds": 96.28006406314671,
+    "usage": {
+      "completion_tokens": 0,
+      "prompt_tokens": 0,
+      "requests": 0,
+      "seconds": 0.0,
+      "total_tokens": 0
+    },
+    "gpu_uuid": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+    "pi_turn_attempts": 0,
+    "pi_completed_turns": 0,
+    "pi_retry_attempts": 0,
+    "backward_sequences": 0,
+    "audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "unique_sequences": 319,
+      "qnei_scalar_checks": 0,
+      "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+      "constructor_sanity_forwards_disabled": true,
+      "black_box_only": true,
+      "completed_resume_no_new_evaluations_or_api": true
+    },
+    "best_candidate": {
+      "features": [
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        2.0,
+        3.0,
+        1.0,
+        2.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        2.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "id": "e988909f394ea46526ae2bfff033d220b555f89a4b2c1d72087b09f7105d52e7",
+      "payload": {
+        "mutations": [
+          {
+            "base": "C",
+            "position": 97310
+          },
+          {
+            "base": "C",
+            "position": 97313
+          },
+          {
+            "base": "G",
+            "position": 97343
+          },
+          {
+            "base": "C",
+            "position": 97345
+          },
+          {
+            "base": "C",
+            "position": 97349
+          },
+          {
+            "base": "C",
+            "position": 97360
+          },
+          {
+            "base": "A",
+            "position": 97387
+          },
+          {
+            "base": "T",
+            "position": 97399
+          },
+          {
+            "base": "C",
+            "position": 97401
+          },
+          {
+            "base": "T",
+            "position": 97415
+          },
+          {
+            "base": "G",
+            "position": 97417
+          },
+          {
+            "base": "C",
+            "position": 97427
+          },
+          {
+            "base": "G",
+            "position": 97457
+          },
+          {
+            "base": "T",
+            "position": 97469
+          },
+          {
+            "base": "G",
+            "position": 97481
+          },
+          {
+            "base": "T",
+            "position": 97483
+          },
+          {
+            "base": "G",
+            "position": 97488
+          },
+          {
+            "base": "G",
+            "position": 97513
+          },
+          {
+            "base": "G",
+            "position": 97518
+          },
+          {
+            "base": "A",
+            "position": 97535
+          }
+        ]
+      },
+      "rationale": ""
+    },
+    "section": "main",
+    "evaluations": 320,
+    "config_path": "configs/sequence/official-adabeam.json",
+    "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+    "recorded_config": {
+      "agent": {
+        "backend": "heuristic"
+      },
+      "batch_size": 16,
+      "budget": 320,
+      "gp": {
+        "beta": 2.0,
+        "length_scale": 0.05,
+        "noise": 0.001
+      },
+      "mc_samples": 512,
+      "method": "official",
+      "pool_size": 48,
+      "reference": {
+        "name": "adabeam",
+        "parameters": {
+          "beam_size": 10,
+          "eval_batch_size": 1,
+          "mutations_per_sequence": 1.0,
+          "n_rollouts_per_root": 4,
+          "skip_repeat_sequences": true
+        }
+      },
+      "seed": 7,
+      "task": {
+        "device": "cuda",
+        "evaluator_image": "research-sequence-evaluator:fresh",
+        "gpu_device": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+        "kind": "sequence",
+        "oracle": "official",
+        "persistent_evaluator": true,
+        "prepared_dir": "data/sequence/enformer_muscle_not_liver_metered",
+        "process_timeout": 600,
+        "source_dir": "data/nucleobench",
+        "start_index": 0
+      },
+      "wall_seconds": 21600
+    }
+  },
+  "official-adalead": {
+    "name": "AdaLead",
+    "initial_energy": 12331.427734375,
+    "best_energy": 11519.53515625,
+    "improvement_percent": 6.58393006563039,
+    "best_mutations": 196,
+    "wall_seconds": 136.64544726209715,
+    "usage": {
+      "completion_tokens": 0,
+      "prompt_tokens": 0,
+      "requests": 0,
+      "seconds": 0.0,
+      "total_tokens": 0
+    },
+    "gpu_uuid": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+    "pi_turn_attempts": 0,
+    "pi_completed_turns": 0,
+    "pi_retry_attempts": 0,
+    "backward_sequences": 0,
+    "audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "unique_sequences": 148,
+      "qnei_scalar_checks": 0,
+      "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+      "constructor_sanity_forwards_disabled": true,
+      "black_box_only": true,
+      "completed_resume_no_new_evaluations_or_api": true
+    },
+    "best_candidate": {
+      "features": [
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        2.0,
+        2.0,
+        3.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        2.0,
+        2.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        0.0,
+        2.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        3.0,
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        2.0,
+        0.0,
+        2.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        3.0,
+        1.0,
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        2.0,
+        3.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        0.0,
+        0.0,
+        2.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        2.0,
+        1.0,
+        2.0,
+        2.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        0.0,
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        1.0,
+        2.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "id": "cf384c10b1028943e606e7e1b7868cb6cc86b2e2f10074a560f4849f8fa3da01",
+      "payload": {
+        "mutations": [
+          {
+            "base": "T",
+            "position": 97280
+          },
+          {
+            "base": "T",
+            "position": 97283
+          },
+          {
+            "base": "G",
+            "position": 97284
+          },
+          {
+            "base": "T",
+            "position": 97285
+          },
+          {
+            "base": "G",
+            "position": 97286
+          },
+          {
+            "base": "T",
+            "position": 97287
+          },
+          {
+            "base": "C",
+            "position": 97288
+          },
+          {
+            "base": "G",
+            "position": 97290
+          },
+          {
+            "base": "T",
+            "position": 97291
+          },
+          {
+            "base": "C",
+            "position": 97292
+          },
+          {
+            "base": "G",
+            "position": 97295
+          },
+          {
+            "base": "T",
+            "position": 97298
+          },
+          {
+            "base": "C",
+            "position": 97299
+          },
+          {
+            "base": "C",
+            "position": 97300
+          },
+          {
+            "base": "G",
+            "position": 97302
+          },
+          {
+            "base": "C",
+            "position": 97303
+          },
+          {
+            "base": "C",
+            "position": 97304
+          },
+          {
+            "base": "A",
+            "position": 97305
+          },
+          {
+            "base": "C",
+            "position": 97306
+          },
+          {
+            "base": "C",
+            "position": 97307
+          },
+          {
+            "base": "A",
+            "position": 97309
+          },
+          {
+            "base": "A",
+            "position": 97311
+          },
+          {
+            "base": "C",
+            "position": 97313
+          },
+          {
+            "base": "T",
+            "position": 97314
+          },
+          {
+            "base": "C",
+            "position": 97315
+          },
+          {
+            "base": "G",
+            "position": 97318
+          },
+          {
+            "base": "C",
+            "position": 97319
+          },
+          {
+            "base": "G",
+            "position": 97320
+          },
+          {
+            "base": "C",
+            "position": 97321
+          },
+          {
+            "base": "A",
+            "position": 97322
+          },
+          {
+            "base": "T",
+            "position": 97324
+          },
+          {
+            "base": "G",
+            "position": 97325
+          },
+          {
+            "base": "T",
+            "position": 97326
+          },
+          {
+            "base": "C",
+            "position": 97329
+          },
+          {
+            "base": "C",
+            "position": 97331
+          },
+          {
+            "base": "T",
+            "position": 97336
+          },
+          {
+            "base": "G",
+            "position": 97337
+          },
+          {
+            "base": "G",
+            "position": 97338
+          },
+          {
+            "base": "G",
+            "position": 97339
+          },
+          {
+            "base": "T",
+            "position": 97340
+          },
+          {
+            "base": "C",
+            "position": 97341
+          },
+          {
+            "base": "A",
+            "position": 97343
+          },
+          {
+            "base": "A",
+            "position": 97344
+          },
+          {
+            "base": "G",
+            "position": 97345
+          },
+          {
+            "base": "C",
+            "position": 97347
+          },
+          {
+            "base": "G",
+            "position": 97349
+          },
+          {
+            "base": "G",
+            "position": 97350
+          },
+          {
+            "base": "T",
+            "position": 97351
+          },
+          {
+            "base": "G",
+            "position": 97352
+          },
+          {
+            "base": "G",
+            "position": 97354
+          },
+          {
+            "base": "A",
+            "position": 97356
+          },
+          {
+            "base": "T",
+            "position": 97357
+          },
+          {
+            "base": "A",
+            "position": 97359
+          },
+          {
+            "base": "G",
+            "position": 97360
+          },
+          {
+            "base": "G",
+            "position": 97362
+          },
+          {
+            "base": "T",
+            "position": 97363
+          },
+          {
+            "base": "C",
+            "position": 97364
+          },
+          {
+            "base": "T",
+            "position": 97365
+          },
+          {
+            "base": "T",
+            "position": 97366
+          },
+          {
+            "base": "A",
+            "position": 97367
+          },
+          {
+            "base": "C",
+            "position": 97368
+          },
+          {
+            "base": "C",
+            "position": 97369
+          },
+          {
+            "base": "G",
+            "position": 97370
+          },
+          {
+            "base": "A",
+            "position": 97371
+          },
+          {
+            "base": "G",
+            "position": 97372
+          },
+          {
+            "base": "C",
+            "position": 97374
+          },
+          {
+            "base": "G",
+            "position": 97375
+          },
+          {
+            "base": "A",
+            "position": 97376
+          },
+          {
+            "base": "T",
+            "position": 97377
+          },
+          {
+            "base": "G",
+            "position": 97378
+          },
+          {
+            "base": "A",
+            "position": 97379
+          },
+          {
+            "base": "C",
+            "position": 97380
+          },
+          {
+            "base": "A",
+            "position": 97381
+          },
+          {
+            "base": "T",
+            "position": 97382
+          },
+          {
+            "base": "C",
+            "position": 97383
+          },
+          {
+            "base": "G",
+            "position": 97384
+          },
+          {
+            "base": "C",
+            "position": 97385
+          },
+          {
+            "base": "G",
+            "position": 97386
+          },
+          {
+            "base": "G",
+            "position": 97388
+          },
+          {
+            "base": "G",
+            "position": 97390
+          },
+          {
+            "base": "T",
+            "position": 97391
+          },
+          {
+            "base": "G",
+            "position": 97392
+          },
+          {
+            "base": "C",
+            "position": 97393
+          },
+          {
+            "base": "A",
+            "position": 97394
+          },
+          {
+            "base": "G",
+            "position": 97395
+          },
+          {
+            "base": "A",
+            "position": 97396
+          },
+          {
+            "base": "T",
+            "position": 97397
+          },
+          {
+            "base": "A",
+            "position": 97399
+          },
+          {
+            "base": "C",
+            "position": 97401
+          },
+          {
+            "base": "A",
+            "position": 97402
+          },
+          {
+            "base": "A",
+            "position": 97403
+          },
+          {
+            "base": "C",
+            "position": 97404
+          },
+          {
+            "base": "G",
+            "position": 97405
+          },
+          {
+            "base": "A",
+            "position": 97406
+          },
+          {
+            "base": "G",
+            "position": 97407
+          },
+          {
+            "base": "G",
+            "position": 97408
+          },
+          {
+            "base": "A",
+            "position": 97409
+          },
+          {
+            "base": "C",
+            "position": 97410
+          },
+          {
+            "base": "A",
+            "position": 97411
+          },
+          {
+            "base": "C",
+            "position": 97412
+          },
+          {
+            "base": "T",
+            "position": 97413
+          },
+          {
+            "base": "C",
+            "position": 97414
+          },
+          {
+            "base": "G",
+            "position": 97419
+          },
+          {
+            "base": "A",
+            "position": 97420
+          },
+          {
+            "base": "G",
+            "position": 97421
+          },
+          {
+            "base": "A",
+            "position": 97422
+          },
+          {
+            "base": "G",
+            "position": 97423
+          },
+          {
+            "base": "A",
+            "position": 97424
+          },
+          {
+            "base": "A",
+            "position": 97426
+          },
+          {
+            "base": "C",
+            "position": 97427
+          },
+          {
+            "base": "G",
+            "position": 97428
+          },
+          {
+            "base": "C",
+            "position": 97429
+          },
+          {
+            "base": "C",
+            "position": 97430
+          },
+          {
+            "base": "C",
+            "position": 97431
+          },
+          {
+            "base": "G",
+            "position": 97432
+          },
+          {
+            "base": "A",
+            "position": 97433
+          },
+          {
+            "base": "C",
+            "position": 97434
+          },
+          {
+            "base": "C",
+            "position": 97435
+          },
+          {
+            "base": "C",
+            "position": 97439
+          },
+          {
+            "base": "T",
+            "position": 97440
+          },
+          {
+            "base": "C",
+            "position": 97441
+          },
+          {
+            "base": "C",
+            "position": 97443
+          },
+          {
+            "base": "C",
+            "position": 97444
+          },
+          {
+            "base": "T",
+            "position": 97446
+          },
+          {
+            "base": "C",
+            "position": 97447
+          },
+          {
+            "base": "A",
+            "position": 97448
+          },
+          {
+            "base": "A",
+            "position": 97450
+          },
+          {
+            "base": "A",
+            "position": 97451
+          },
+          {
+            "base": "C",
+            "position": 97452
+          },
+          {
+            "base": "G",
+            "position": 97453
+          },
+          {
+            "base": "T",
+            "position": 97454
+          },
+          {
+            "base": "T",
+            "position": 97455
+          },
+          {
+            "base": "G",
+            "position": 97456
+          },
+          {
+            "base": "C",
+            "position": 97457
+          },
+          {
+            "base": "A",
+            "position": 97458
+          },
+          {
+            "base": "G",
+            "position": 97459
+          },
+          {
+            "base": "C",
+            "position": 97461
+          },
+          {
+            "base": "A",
+            "position": 97463
+          },
+          {
+            "base": "G",
+            "position": 97464
+          },
+          {
+            "base": "G",
+            "position": 97465
+          },
+          {
+            "base": "C",
+            "position": 97467
+          },
+          {
+            "base": "G",
+            "position": 97468
+          },
+          {
+            "base": "T",
+            "position": 97469
+          },
+          {
+            "base": "C",
+            "position": 97471
+          },
+          {
+            "base": "A",
+            "position": 97472
+          },
+          {
+            "base": "C",
+            "position": 97473
+          },
+          {
+            "base": "G",
+            "position": 97475
+          },
+          {
+            "base": "T",
+            "position": 97476
+          },
+          {
+            "base": "G",
+            "position": 97477
+          },
+          {
+            "base": "T",
+            "position": 97478
+          },
+          {
+            "base": "A",
+            "position": 97479
+          },
+          {
+            "base": "T",
+            "position": 97481
+          },
+          {
+            "base": "G",
+            "position": 97483
+          },
+          {
+            "base": "G",
+            "position": 97484
+          },
+          {
+            "base": "A",
+            "position": 97485
+          },
+          {
+            "base": "A",
+            "position": 97486
+          },
+          {
+            "base": "G",
+            "position": 97487
+          },
+          {
+            "base": "T",
+            "position": 97490
+          },
+          {
+            "base": "G",
+            "position": 97491
+          },
+          {
+            "base": "G",
+            "position": 97492
+          },
+          {
+            "base": "G",
+            "position": 97493
+          },
+          {
+            "base": "G",
+            "position": 97494
+          },
+          {
+            "base": "T",
+            "position": 97496
+          },
+          {
+            "base": "A",
+            "position": 97498
+          },
+          {
+            "base": "G",
+            "position": 97499
+          },
+          {
+            "base": "A",
+            "position": 97500
+          },
+          {
+            "base": "G",
+            "position": 97501
+          },
+          {
+            "base": "G",
+            "position": 97502
+          },
+          {
+            "base": "C",
+            "position": 97503
+          },
+          {
+            "base": "G",
+            "position": 97504
+          },
+          {
+            "base": "G",
+            "position": 97505
+          },
+          {
+            "base": "A",
+            "position": 97506
+          },
+          {
+            "base": "C",
+            "position": 97507
+          },
+          {
+            "base": "C",
+            "position": 97508
+          },
+          {
+            "base": "C",
+            "position": 97510
+          },
+          {
+            "base": "A",
+            "position": 97511
+          },
+          {
+            "base": "T",
+            "position": 97512
+          },
+          {
+            "base": "T",
+            "position": 97513
+          },
+          {
+            "base": "T",
+            "position": 97515
+          },
+          {
+            "base": "A",
+            "position": 97516
+          },
+          {
+            "base": "C",
+            "position": 97517
+          },
+          {
+            "base": "G",
+            "position": 97518
+          },
+          {
+            "base": "G",
+            "position": 97520
+          },
+          {
+            "base": "G",
+            "position": 97521
+          },
+          {
+            "base": "G",
+            "position": 97522
+          },
+          {
+            "base": "G",
+            "position": 97523
+          },
+          {
+            "base": "A",
+            "position": 97524
+          },
+          {
+            "base": "T",
+            "position": 97525
+          },
+          {
+            "base": "C",
+            "position": 97527
+          },
+          {
+            "base": "C",
+            "position": 97528
+          },
+          {
+            "base": "G",
+            "position": 97529
+          },
+          {
+            "base": "T",
+            "position": 97530
+          },
+          {
+            "base": "C",
+            "position": 97531
+          },
+          {
+            "base": "G",
+            "position": 97532
+          },
+          {
+            "base": "C",
+            "position": 97533
+          },
+          {
+            "base": "G",
+            "position": 97534
+          }
+        ]
+      },
+      "rationale": ""
+    },
+    "section": "main",
+    "evaluations": 320,
+    "config_path": "configs/sequence/official-adalead.json",
+    "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+    "recorded_config": {
+      "agent": {
+        "backend": "heuristic"
+      },
+      "batch_size": 16,
+      "budget": 320,
+      "gp": {
+        "beta": 2.0,
+        "length_scale": 0.05,
+        "noise": 0.001
+      },
+      "mc_samples": 512,
+      "method": "official",
+      "pool_size": 48,
+      "reference": {
+        "name": "adalead",
+        "parameters": {
+          "eval_batch_size": 1,
+          "model_queries_per_batch": 10,
+          "mutation_rate": 0.9,
+          "recombination_rate": 0.0,
+          "rho": 0,
+          "sequences_batch_size": 2,
+          "threshold": 0.25
+        }
+      },
+      "seed": 7,
+      "task": {
+        "device": "cuda",
+        "evaluator_image": "research-sequence-evaluator:fresh",
+        "gpu_device": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+        "kind": "sequence",
+        "oracle": "official",
+        "persistent_evaluator": true,
+        "prepared_dir": "data/sequence/enformer_muscle_not_liver_metered",
+        "process_timeout": 600,
+        "source_dir": "data/nucleobench",
+        "start_index": 0
+      },
+      "wall_seconds": 21600
+    }
+  },
+  "official-directed-evolution": {
+    "name": "Directed Evolution (no TISM)",
+    "initial_energy": 12331.427734375,
+    "best_energy": 11858.3671875,
+    "improvement_percent": 3.836218782325584,
+    "best_mutations": 6,
+    "wall_seconds": 92.07708866009489,
+    "usage": {
+      "completion_tokens": 0,
+      "prompt_tokens": 0,
+      "requests": 0,
+      "seconds": 0.0,
+      "total_tokens": 0
+    },
+    "gpu_uuid": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+    "pi_turn_attempts": 0,
+    "pi_completed_turns": 0,
+    "pi_retry_attempts": 0,
+    "backward_sequences": 0,
+    "audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "unique_sequences": 238,
+      "qnei_scalar_checks": 0,
+      "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+      "constructor_sanity_forwards_disabled": true,
+      "black_box_only": true,
+      "completed_resume_no_new_evaluations_or_api": true
+    },
+    "best_candidate": {
+      "features": [
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0
+      ],
+      "id": "3993648c90106106ba923b5ef70a945b020213a01442e7aef4aa65cd31cb48e8",
+      "payload": {
+        "mutations": [
+          {
+            "base": "C",
+            "position": 97310
+          },
+          {
+            "base": "C",
+            "position": 97313
+          },
+          {
+            "base": "C",
+            "position": 97331
+          },
+          {
+            "base": "T",
+            "position": 97399
+          },
+          {
+            "base": "G",
+            "position": 97481
+          },
+          {
+            "base": "G",
+            "position": 97518
+          }
+        ]
+      },
+      "rationale": ""
+    },
+    "section": "main",
+    "evaluations": 320,
+    "config_path": "configs/sequence/official-directed-evolution.json",
+    "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+    "recorded_config": {
+      "agent": {
+        "backend": "heuristic"
+      },
+      "batch_size": 16,
+      "budget": 320,
+      "gp": {
+        "beta": 2.0,
+        "length_scale": 0.05,
+        "noise": 0.001
+      },
+      "mc_samples": 512,
+      "method": "official",
+      "pool_size": 48,
+      "reference": {
+        "name": "directed_evolution",
+        "parameters": {
+          "batch_size": 1,
+          "use_tism": false
+        }
+      },
+      "seed": 7,
+      "task": {
+        "device": "cuda",
+        "evaluator_image": "research-sequence-evaluator:fresh",
+        "gpu_device": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+        "kind": "sequence",
+        "oracle": "official",
+        "persistent_evaluator": true,
+        "prepared_dir": "data/sequence/enformer_muscle_not_liver_metered",
+        "process_timeout": 600,
+        "source_dir": "data/nucleobench",
+        "start_index": 0
+      },
+      "wall_seconds": 21600
+    }
+  },
+  "official-ordered-beam": {
+    "name": "Ordered Beam (sequential)",
+    "initial_energy": 12331.427734375,
+    "best_energy": 12093.984375,
+    "improvement_percent": 1.925513934717426,
+    "best_mutations": 12,
+    "wall_seconds": 101.2731036520563,
+    "usage": {
+      "completion_tokens": 0,
+      "prompt_tokens": 0,
+      "requests": 0,
+      "seconds": 0.0,
+      "total_tokens": 0
+    },
+    "gpu_uuid": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+    "pi_turn_attempts": 0,
+    "pi_completed_turns": 0,
+    "pi_retry_attempts": 0,
+    "backward_sequences": 0,
+    "audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "unique_sequences": 240,
+      "qnei_scalar_checks": 0,
+      "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+      "constructor_sanity_forwards_disabled": true,
+      "black_box_only": true,
+      "completed_resume_no_new_evaluations_or_api": true
+    },
+    "best_candidate": {
+      "features": [
+        2.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0
+      ],
+      "id": "852e7d27d9e80ec4d471bb1efbab85809503538c9504306c65863bf62beb8e49",
+      "payload": {
+        "mutations": [
+          {
+            "base": "G",
+            "position": 97280
+          },
+          {
+            "base": "C",
+            "position": 97282
+          },
+          {
+            "base": "A",
+            "position": 97285
+          },
+          {
+            "base": "T",
+            "position": 97286
+          },
+          {
+            "base": "T",
+            "position": 97287
+          },
+          {
+            "base": "A",
+            "position": 97289
+          },
+          {
+            "base": "T",
+            "position": 97290
+          },
+          {
+            "base": "T",
+            "position": 97291
+          },
+          {
+            "base": "C",
+            "position": 97310
+          },
+          {
+            "base": "C",
+            "position": 97313
+          },
+          {
+            "base": "T",
+            "position": 97399
+          },
+          {
+            "base": "G",
+            "position": 97481
+          }
+        ]
+      },
+      "rationale": ""
+    },
+    "section": "main",
+    "evaluations": 320,
+    "config_path": "configs/sequence/official-ordered-beam.json",
+    "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+    "recorded_config": {
+      "agent": {
+        "backend": "heuristic"
+      },
+      "batch_size": 16,
+      "budget": 320,
+      "gp": {
+        "beta": 2.0,
+        "length_scale": 0.05,
+        "noise": 0.001
+      },
+      "mc_samples": 512,
+      "method": "official",
+      "pool_size": 48,
+      "reference": {
+        "name": "beam_search",
+        "parameters": {
+          "beam_size": 5,
+          "init_order_method": "sequential",
+          "minibatch_size": 1,
+          "priority_queue_size": 4,
+          "use_priority_queue": true
+        }
+      },
+      "seed": 7,
+      "task": {
+        "device": "cuda",
+        "evaluator_image": "research-sequence-evaluator:fresh",
+        "gpu_device": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+        "kind": "sequence",
+        "oracle": "official",
+        "persistent_evaluator": true,
+        "prepared_dir": "data/sequence/enformer_muscle_not_liver_metered",
+        "process_timeout": 600,
+        "source_dir": "data/nucleobench",
+        "start_index": 0
+      },
+      "wall_seconds": 21600
+    }
+  },
+  "official-unordered-beam": {
+    "name": "Unordered Beam (random)",
+    "initial_energy": 12331.427734375,
+    "best_energy": 10628.2421875,
+    "improvement_percent": 13.81174656789507,
+    "best_mutations": 26,
+    "wall_seconds": 102.03667440125719,
+    "usage": {
+      "completion_tokens": 0,
+      "prompt_tokens": 0,
+      "requests": 0,
+      "seconds": 0.0,
+      "total_tokens": 0
+    },
+    "gpu_uuid": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+    "pi_turn_attempts": 0,
+    "pi_completed_turns": 0,
+    "pi_retry_attempts": 0,
+    "backward_sequences": 0,
+    "audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "unique_sequences": 252,
+      "qnei_scalar_checks": 0,
+      "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+      "constructor_sanity_forwards_disabled": true,
+      "black_box_only": true,
+      "completed_resume_no_new_evaluations_or_api": true
+    },
+    "best_candidate": {
+      "features": [
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        0.0,
+        2.0,
+        1.0,
+        3.0,
+        2.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        2.0,
+        3.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        0.0,
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        2.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        2.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0
+      ],
+      "id": "b5ba8288df781811ed9787dacbf921430e876071f86e1310a59019aac7c855ed",
+      "payload": {
+        "mutations": [
+          {
+            "base": "C",
+            "position": 97310
+          },
+          {
+            "base": "C",
+            "position": 97313
+          },
+          {
+            "base": "C",
+            "position": 97331
+          },
+          {
+            "base": "G",
+            "position": 97363
+          },
+          {
+            "base": "G",
+            "position": 97368
+          },
+          {
+            "base": "G",
+            "position": 97380
+          },
+          {
+            "base": "G",
+            "position": 97392
+          },
+          {
+            "base": "G",
+            "position": 97395
+          },
+          {
+            "base": "G",
+            "position": 97399
+          },
+          {
+            "base": "T",
+            "position": 97415
+          },
+          {
+            "base": "G",
+            "position": 97417
+          },
+          {
+            "base": "T",
+            "position": 97428
+          },
+          {
+            "base": "A",
+            "position": 97443
+          },
+          {
+            "base": "A",
+            "position": 97452
+          },
+          {
+            "base": "C",
+            "position": 97453
+          },
+          {
+            "base": "A",
+            "position": 97461
+          },
+          {
+            "base": "T",
+            "position": 97471
+          },
+          {
+            "base": "G",
+            "position": 97481
+          },
+          {
+            "base": "G",
+            "position": 97502
+          },
+          {
+            "base": "T",
+            "position": 97514
+          },
+          {
+            "base": "C",
+            "position": 97519
+          },
+          {
+            "base": "A",
+            "position": 97521
+          },
+          {
+            "base": "T",
+            "position": 97523
+          },
+          {
+            "base": "G",
+            "position": 97527
+          },
+          {
+            "base": "C",
+            "position": 97528
+          },
+          {
+            "base": "A",
+            "position": 97534
+          }
+        ]
+      },
+      "rationale": ""
+    },
+    "section": "main",
+    "evaluations": 320,
+    "config_path": "configs/sequence/official-unordered-beam.json",
+    "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+    "recorded_config": {
+      "agent": {
+        "backend": "heuristic"
+      },
+      "batch_size": 16,
+      "budget": 320,
+      "gp": {
+        "beta": 2.0,
+        "length_scale": 0.05,
+        "noise": 0.001
+      },
+      "mc_samples": 512,
+      "method": "official",
+      "pool_size": 48,
+      "reference": {
+        "name": "beam_search_unordered",
+        "parameters": {
+          "beam_size": 5,
+          "edit_location_algo": "random",
+          "edit_proposal_algo": "random",
+          "minibatch_size": 1,
+          "random_n_loc": 2
+        }
+      },
+      "seed": 7,
+      "task": {
+        "device": "cuda",
+        "evaluator_image": "research-sequence-evaluator:fresh",
+        "gpu_device": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+        "kind": "sequence",
+        "oracle": "official",
+        "persistent_evaluator": true,
+        "prepared_dir": "data/sequence/enformer_muscle_not_liver_metered",
+        "process_timeout": 600,
+        "source_dir": "data/nucleobench",
+        "start_index": 0
+      },
+      "wall_seconds": 21600
+    }
+  },
+  "official-random-perturbation": {
+    "name": "Random Perturbation",
+    "initial_energy": 12331.427734375,
+    "best_energy": 11721.6796875,
+    "improvement_percent": 4.944667073507398,
+    "best_mutations": 82,
+    "wall_seconds": 95.76349962130189,
+    "usage": {
+      "completion_tokens": 0,
+      "prompt_tokens": 0,
+      "requests": 0,
+      "seconds": 0.0,
+      "total_tokens": 0
+    },
+    "gpu_uuid": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+    "pi_turn_attempts": 0,
+    "pi_completed_turns": 0,
+    "pi_retry_attempts": 0,
+    "backward_sequences": 0,
+    "audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "unique_sequences": 249,
+      "qnei_scalar_checks": 0,
+      "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+      "constructor_sanity_forwards_disabled": true,
+      "black_box_only": true,
+      "completed_resume_no_new_evaluations_or_api": true
+    },
+    "best_candidate": {
+      "features": [
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        2.0,
+        2.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        2.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        0.0,
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        0.0,
+        2.0,
+        3.0,
+        2.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        3.0,
+        1.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0
+      ],
+      "id": "fa211b8709d21f14ea114dde27d9b035cd143749e031f6b1158b21fa99e5f777",
+      "payload": {
+        "mutations": [
+          {
+            "base": "T",
+            "position": 97280
+          },
+          {
+            "base": "C",
+            "position": 97282
+          },
+          {
+            "base": "C",
+            "position": 97291
+          },
+          {
+            "base": "G",
+            "position": 97293
+          },
+          {
+            "base": "C",
+            "position": 97303
+          },
+          {
+            "base": "C",
+            "position": 97305
+          },
+          {
+            "base": "T",
+            "position": 97307
+          },
+          {
+            "base": "C",
+            "position": 97310
+          },
+          {
+            "base": "T",
+            "position": 97311
+          },
+          {
+            "base": "A",
+            "position": 97315
+          },
+          {
+            "base": "A",
+            "position": 97317
+          },
+          {
+            "base": "G",
+            "position": 97319
+          },
+          {
+            "base": "C",
+            "position": 97322
+          },
+          {
+            "base": "T",
+            "position": 97324
+          },
+          {
+            "base": "G",
+            "position": 97326
+          },
+          {
+            "base": "A",
+            "position": 97332
+          },
+          {
+            "base": "T",
+            "position": 97340
+          },
+          {
+            "base": "T",
+            "position": 97341
+          },
+          {
+            "base": "C",
+            "position": 97343
+          },
+          {
+            "base": "A",
+            "position": 97345
+          },
+          {
+            "base": "C",
+            "position": 97346
+          },
+          {
+            "base": "A",
+            "position": 97347
+          },
+          {
+            "base": "T",
+            "position": 97350
+          },
+          {
+            "base": "T",
+            "position": 97351
+          },
+          {
+            "base": "A",
+            "position": 97353
+          },
+          {
+            "base": "T",
+            "position": 97354
+          },
+          {
+            "base": "T",
+            "position": 97357
+          },
+          {
+            "base": "G",
+            "position": 97364
+          },
+          {
+            "base": "T",
+            "position": 97365
+          },
+          {
+            "base": "A",
+            "position": 97366
+          },
+          {
+            "base": "T",
+            "position": 97371
+          },
+          {
+            "base": "A",
+            "position": 97377
+          },
+          {
+            "base": "C",
+            "position": 97379
+          },
+          {
+            "base": "G",
+            "position": 97380
+          },
+          {
+            "base": "T",
+            "position": 97382
+          },
+          {
+            "base": "T",
+            "position": 97384
+          },
+          {
+            "base": "T",
+            "position": 97385
+          },
+          {
+            "base": "T",
+            "position": 97386
+          },
+          {
+            "base": "A",
+            "position": 97389
+          },
+          {
+            "base": "G",
+            "position": 97391
+          },
+          {
+            "base": "A",
+            "position": 97392
+          },
+          {
+            "base": "A",
+            "position": 97399
+          },
+          {
+            "base": "A",
+            "position": 97403
+          },
+          {
+            "base": "A",
+            "position": 97404
+          },
+          {
+            "base": "C",
+            "position": 97407
+          },
+          {
+            "base": "G",
+            "position": 97409
+          },
+          {
+            "base": "G",
+            "position": 97414
+          },
+          {
+            "base": "T",
+            "position": 97418
+          },
+          {
+            "base": "T",
+            "position": 97425
+          },
+          {
+            "base": "A",
+            "position": 97427
+          },
+          {
+            "base": "T",
+            "position": 97428
+          },
+          {
+            "base": "T",
+            "position": 97433
+          },
+          {
+            "base": "A",
+            "position": 97439
+          },
+          {
+            "base": "C",
+            "position": 97443
+          },
+          {
+            "base": "C",
+            "position": 97445
+          },
+          {
+            "base": "C",
+            "position": 97448
+          },
+          {
+            "base": "A",
+            "position": 97450
+          },
+          {
+            "base": "A",
+            "position": 97454
+          },
+          {
+            "base": "G",
+            "position": 97455
+          },
+          {
+            "base": "A",
+            "position": 97456
+          },
+          {
+            "base": "C",
+            "position": 97459
+          },
+          {
+            "base": "A",
+            "position": 97462
+          },
+          {
+            "base": "T",
+            "position": 97463
+          },
+          {
+            "base": "C",
+            "position": 97465
+          },
+          {
+            "base": "A",
+            "position": 97466
+          },
+          {
+            "base": "C",
+            "position": 97467
+          },
+          {
+            "base": "A",
+            "position": 97470
+          },
+          {
+            "base": "T",
+            "position": 97480
+          },
+          {
+            "base": "G",
+            "position": 97481
+          },
+          {
+            "base": "T",
+            "position": 97483
+          },
+          {
+            "base": "T",
+            "position": 97484
+          },
+          {
+            "base": "A",
+            "position": 97485
+          },
+          {
+            "base": "G",
+            "position": 97494
+          },
+          {
+            "base": "A",
+            "position": 97497
+          },
+          {
+            "base": "G",
+            "position": 97508
+          },
+          {
+            "base": "G",
+            "position": 97516
+          },
+          {
+            "base": "T",
+            "position": 97518
+          },
+          {
+            "base": "G",
+            "position": 97521
+          },
+          {
+            "base": "C",
+            "position": 97525
+          },
+          {
+            "base": "C",
+            "position": 97528
+          },
+          {
+            "base": "T",
+            "position": 97529
+          },
+          {
+            "base": "A",
+            "position": 97534
+          }
+        ]
+      },
+      "rationale": ""
+    },
+    "section": "main",
+    "evaluations": 320,
+    "config_path": "configs/sequence/official-random-perturbation.json",
+    "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+    "recorded_config": {
+      "agent": {
+        "backend": "heuristic"
+      },
+      "batch_size": 16,
+      "budget": 320,
+      "gp": {
+        "beta": 2.0,
+        "length_scale": 0.05,
+        "noise": 0.001
+      },
+      "mc_samples": 512,
+      "method": "official",
+      "pool_size": 48,
+      "reference": {
+        "name": "dummy",
+        "parameters": {}
+      },
+      "seed": 7,
+      "task": {
+        "device": "cuda",
+        "evaluator_image": "research-sequence-evaluator:fresh",
+        "gpu_device": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+        "kind": "sequence",
+        "oracle": "official",
+        "persistent_evaluator": true,
+        "prepared_dir": "data/sequence/enformer_muscle_not_liver_metered",
+        "process_timeout": 600,
+        "source_dir": "data/nucleobench",
+        "start_index": 0
+      },
+      "wall_seconds": 21600
+    }
+  },
+  "official-simulated-annealing": {
+    "name": "Simulated Annealing",
+    "initial_energy": 12331.427734375,
+    "best_energy": 9634.681640625,
+    "improvement_percent": 21.868887786874588,
+    "best_mutations": 61,
+    "wall_seconds": 92.1085015181452,
+    "usage": {
+      "completion_tokens": 0,
+      "prompt_tokens": 0,
+      "requests": 0,
+      "seconds": 0.0,
+      "total_tokens": 0
+    },
+    "gpu_uuid": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+    "pi_turn_attempts": 0,
+    "pi_completed_turns": 0,
+    "pi_retry_attempts": 0,
+    "backward_sequences": 0,
+    "audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "unique_sequences": 249,
+      "qnei_scalar_checks": 0,
+      "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+      "constructor_sanity_forwards_disabled": true,
+      "black_box_only": true,
+      "completed_resume_no_new_evaluations_or_api": true
+    },
+    "best_candidate": {
+      "features": [
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        2.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        2.0,
+        0.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        2.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        1.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        1.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        2.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        2.0,
+        1.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        2.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        2.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        3.0
+      ],
+      "id": "4f59f4428d49d44677aa4ba8d26a9c9fef6a58c43cc086d1ffc9c90421b7de51",
+      "payload": {
+        "mutations": [
+          {
+            "base": "A",
+            "position": 97305
+          },
+          {
+            "base": "C",
+            "position": 97310
+          },
+          {
+            "base": "C",
+            "position": 97311
+          },
+          {
+            "base": "A",
+            "position": 97317
+          },
+          {
+            "base": "G",
+            "position": 97319
+          },
+          {
+            "base": "A",
+            "position": 97327
+          },
+          {
+            "base": "T",
+            "position": 97328
+          },
+          {
+            "base": "A",
+            "position": 97329
+          },
+          {
+            "base": "C",
+            "position": 97330
+          },
+          {
+            "base": "T",
+            "position": 97339
+          },
+          {
+            "base": "C",
+            "position": 97345
+          },
+          {
+            "base": "C",
+            "position": 97346
+          },
+          {
+            "base": "G",
+            "position": 97348
+          },
+          {
+            "base": "G",
+            "position": 97350
+          },
+          {
+            "base": "G",
+            "position": 97356
+          },
+          {
+            "base": "G",
+            "position": 97362
+          },
+          {
+            "base": "G",
+            "position": 97364
+          },
+          {
+            "base": "G",
+            "position": 97371
+          },
+          {
+            "base": "G",
+            "position": 97372
+          },
+          {
+            "base": "G",
+            "position": 97376
+          },
+          {
+            "base": "C",
+            "position": 97378
+          },
+          {
+            "base": "T",
+            "position": 97379
+          },
+          {
+            "base": "G",
+            "position": 97380
+          },
+          {
+            "base": "G",
+            "position": 97388
+          },
+          {
+            "base": "G",
+            "position": 97393
+          },
+          {
+            "base": "C",
+            "position": 97394
+          },
+          {
+            "base": "A",
+            "position": 97399
+          },
+          {
+            "base": "A",
+            "position": 97400
+          },
+          {
+            "base": "A",
+            "position": 97402
+          },
+          {
+            "base": "C",
+            "position": 97412
+          },
+          {
+            "base": "G",
+            "position": 97414
+          },
+          {
+            "base": "C",
+            "position": 97415
+          },
+          {
+            "base": "G",
+            "position": 97417
+          },
+          {
+            "base": "T",
+            "position": 97418
+          },
+          {
+            "base": "A",
+            "position": 97420
+          },
+          {
+            "base": "C",
+            "position": 97422
+          },
+          {
+            "base": "C",
+            "position": 97424
+          },
+          {
+            "base": "G",
+            "position": 97428
+          },
+          {
+            "base": "A",
+            "position": 97429
+          },
+          {
+            "base": "C",
+            "position": 97435
+          },
+          {
+            "base": "G",
+            "position": 97439
+          },
+          {
+            "base": "A",
+            "position": 97441
+          },
+          {
+            "base": "A",
+            "position": 97443
+          },
+          {
+            "base": "C",
+            "position": 97445
+          },
+          {
+            "base": "G",
+            "position": 97448
+          },
+          {
+            "base": "T",
+            "position": 97456
+          },
+          {
+            "base": "G",
+            "position": 97457
+          },
+          {
+            "base": "G",
+            "position": 97458
+          },
+          {
+            "base": "G",
+            "position": 97477
+          },
+          {
+            "base": "G",
+            "position": 97481
+          },
+          {
+            "base": "T",
+            "position": 97483
+          },
+          {
+            "base": "G",
+            "position": 97493
+          },
+          {
+            "base": "G",
+            "position": 97502
+          },
+          {
+            "base": "A",
+            "position": 97511
+          },
+          {
+            "base": "T",
+            "position": 97514
+          },
+          {
+            "base": "A",
+            "position": 97517
+          },
+          {
+            "base": "C",
+            "position": 97522
+          },
+          {
+            "base": "T",
+            "position": 97528
+          },
+          {
+            "base": "G",
+            "position": 97530
+          },
+          {
+            "base": "G",
+            "position": 97533
+          },
+          {
+            "base": "A",
+            "position": 97534
+          }
+        ]
+      },
+      "rationale": ""
+    },
+    "section": "main",
+    "evaluations": 320,
+    "config_path": "configs/sequence/official-simulated-annealing.json",
+    "source_sha256": "18586d6f0be0d7e1ffa04f54e28c2756cff0cd3286911a4baa0af33f2d344b58",
+    "recorded_config": {
+      "agent": {
+        "backend": "heuristic"
+      },
+      "batch_size": 16,
+      "budget": 320,
+      "gp": {
+        "beta": 2.0,
+        "length_scale": 0.05,
+        "noise": 0.001
+      },
+      "mc_samples": 512,
+      "method": "official",
+      "pool_size": 48,
+      "reference": {
+        "name": "simulated_annealing",
+        "parameters": {
+          "n_mutations_per_proposal": 1,
+          "polynomial_decay_a": 1.0,
+          "polynomial_decay_b": 1.0,
+          "polynomial_decay_p": 0.5
+        }
+      },
+      "seed": 7,
+      "task": {
+        "device": "cuda",
+        "evaluator_image": "research-sequence-evaluator:fresh",
+        "gpu_device": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+        "kind": "sequence",
+        "oracle": "official",
+        "persistent_evaluator": true,
+        "prepared_dir": "data/sequence/enformer_muscle_not_liver_metered",
+        "process_timeout": 600,
+        "source_dir": "data/nucleobench",
+        "start_index": 0
+      },
+      "wall_seconds": 21600
+    }
+  },
+  "bo-grid": {
+    "name": "BO (grid-fit GP, UCB)",
+    "best_energy": 8978.73046875,
+    "initial_energy": 12331.427734375,
+    "improvement_percent": 27.18823268354438,
+    "best_mutations": 46,
+    "wall_seconds": 166.0284457509406,
+    "usage": {
+      "completion_tokens": 0,
+      "prompt_tokens": 0,
+      "requests": 0,
+      "seconds": 0.0,
+      "total_tokens": 0
+    },
+    "pi_turn_attempts": 0,
+    "pi_completed_turns": 0,
+    "pi_retry_attempts": 0,
+    "best_candidate": {
+      "features": [
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        3.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        3.0,
+        2.0,
+        0.0,
+        3.0,
+        3.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        3.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        3.0,
+        1.0,
+        0.0,
+        2.0,
+        3.0,
+        2.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        0.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        2.0,
+        1.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        2.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        0.0,
+        2.0,
+        2.0,
+        1.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        1.0,
+        3.0,
+        3.0,
+        1.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        3.0,
+        1.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        1.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0,
+        3.0,
+        1.0,
+        3.0,
+        2.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        2.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        0.0,
+        3.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0
+      ],
+      "id": "23de57f3ff6f1719e21f0bf6802d7ea8dd2c5bec0b27dca6989d20af51aefbab",
+      "payload": {
+        "mutations": [
+          {
+            "base": "A",
+            "position": 97305
+          },
+          {
+            "base": "C",
+            "position": 97310
+          },
+          {
+            "base": "C",
+            "position": 97313
+          },
+          {
+            "base": "G",
+            "position": 97319
+          },
+          {
+            "base": "G",
+            "position": 97321
+          },
+          {
+            "base": "A",
+            "position": 97328
+          },
+          {
+            "base": "G",
+            "position": 97330
+          },
+          {
+            "base": "C",
+            "position": 97349
+          },
+          {
+            "base": "G",
+            "position": 97359
+          },
+          {
+            "base": "T",
+            "position": 97362
+          },
+          {
+            "base": "C",
+            "position": 97363
+          },
+          {
+            "base": "C",
+            "position": 97368
+          },
+          {
+            "base": "C",
+            "position": 97372
+          },
+          {
+            "base": "C",
+            "position": 97373
+          },
+          {
+            "base": "G",
+            "position": 97376
+          },
+          {
+            "base": "C",
+            "position": 97377
+          },
+          {
+            "base": "G",
+            "position": 97383
+          },
+          {
+            "base": "C",
+            "position": 97385
+          },
+          {
+            "base": "G",
+            "position": 97394
+          },
+          {
+            "base": "C",
+            "position": 97395
+          },
+          {
+            "base": "A",
+            "position": 97397
+          },
+          {
+            "base": "T",
+            "position": 97399
+          },
+          {
+            "base": "G",
+            "position": 97402
+          },
+          {
+            "base": "G",
+            "position": 97403
+          },
+          {
+            "base": "C",
+            "position": 97407
+          },
+          {
+            "base": "G",
+            "position": 97414
+          },
+          {
+            "base": "T",
+            "position": 97419
+          },
+          {
+            "base": "G",
+            "position": 97425
+          },
+          {
+            "base": "C",
+            "position": 97426
+          },
+          {
+            "base": "C",
+            "position": 97431
+          },
+          {
+            "base": "G",
+            "position": 97432
+          },
+          {
+            "base": "A",
+            "position": 97435
+          },
+          {
+            "base": "G",
+            "position": 97439
+          },
+          {
+            "base": "C",
+            "position": 97443
+          },
+          {
+            "base": "A",
+            "position": 97452
+          },
+          {
+            "base": "G",
+            "position": 97453
+          },
+          {
+            "base": "A",
+            "position": 97465
+          },
+          {
+            "base": "G",
+            "position": 97478
+          },
+          {
+            "base": "G",
+            "position": 97481
+          },
+          {
+            "base": "G",
+            "position": 97507
+          },
+          {
+            "base": "A",
+            "position": 97512
+          },
+          {
+            "base": "G",
+            "position": 97518
+          },
+          {
+            "base": "T",
+            "position": 97524
+          },
+          {
+            "base": "A",
+            "position": 97526
+          },
+          {
+            "base": "T",
+            "position": 97534
+          },
+          {
+            "base": "A",
+            "position": 97535
+          }
+        ]
+      },
+      "rationale": "Test a local sequence edit hypothesis"
+    },
+    "audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "batches": 20,
+      "numerical_checks": 5960,
+      "cross_session_agreement_occurrences": 0,
+      "contexts_checked": 0,
+      "panel_snapshots_checked": 0,
+      "no_extra_calls_on_completed_resume": true,
+      "source_sha256": "eba49824ace52d926e712dc3f3fbbe54acd892f10389ed137d3db380c4e24c3a"
+    },
+    "tool_usage": {},
+    "mechanism_diagnostics": {
+      "mean_batch_selected_ucb_rank": 8.4375,
+      "mean_pool_size": 48.0,
+      "mean_selected_rank_fraction": 0.17578125000000006,
+      "mean_batch_selected_prediction_spearman": 0.15906651124705715,
+      "selected_candidates_beating_previous_incumbent": 122,
+      "batches_with_improvement": 20,
+      "batches": [
+        {
+          "batch": 1,
+          "evaluation_end": 16,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 6.5,
+          "selected_prediction_spearman": 0.1951231356683212,
+          "candidates_beating_previous_incumbent": 7,
+          "incumbent_gain": 71.376953125,
+          "best_mutations_so_far": 6,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 2,
+          "evaluation_end": 32,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.6875,
+          "selected_prediction_spearman": 0.028005601680560196,
+          "candidates_beating_previous_incumbent": 9,
+          "incumbent_gain": 375.25,
+          "best_mutations_so_far": 7,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 3,
+          "evaluation_end": 48,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.8125,
+          "selected_prediction_spearman": -0.06270934438852271,
+          "candidates_beating_previous_incumbent": 6,
+          "incumbent_gain": 144.4140625,
+          "best_mutations_so_far": 9,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 4,
+          "evaluation_end": 64,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.65625,
+          "selected_prediction_spearman": 0.544581148637171,
+          "candidates_beating_previous_incumbent": 2,
+          "incumbent_gain": 124.73046875,
+          "best_mutations_so_far": 10,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 5,
+          "evaluation_end": 80,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": -0.2708670081893217,
+          "candidates_beating_previous_incumbent": 6,
+          "incumbent_gain": 153.2265625,
+          "best_mutations_so_far": 11,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 6,
+          "evaluation_end": 96,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": 0.046991277350789507,
+          "candidates_beating_previous_incumbent": 8,
+          "incumbent_gain": 99.16796875,
+          "best_mutations_so_far": 15,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 7,
+          "evaluation_end": 112,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5625,
+          "selected_prediction_spearman": 0.34020655452198284,
+          "candidates_beating_previous_incumbent": 8,
+          "incumbent_gain": 210.361328125,
+          "best_mutations_so_far": 17,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 8,
+          "evaluation_end": 128,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": 0.45904371567161606,
+          "candidates_beating_previous_incumbent": 9,
+          "incumbent_gain": 120.880859375,
+          "best_mutations_so_far": 21,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 9,
+          "evaluation_end": 144,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": -0.10456565095697308,
+          "candidates_beating_previous_incumbent": 6,
+          "incumbent_gain": 77.51953125,
+          "best_mutations_so_far": 22,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 10,
+          "evaluation_end": 160,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": 0.3529411764705882,
+          "candidates_beating_previous_incumbent": 6,
+          "incumbent_gain": 117.90625,
+          "best_mutations_so_far": 26,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 11,
+          "evaluation_end": 176,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": -0.29286247810836696,
+          "candidates_beating_previous_incumbent": 9,
+          "incumbent_gain": 133.453125,
+          "best_mutations_so_far": 28,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 12,
+          "evaluation_end": 192,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.53125,
+          "selected_prediction_spearman": 0.5588235294117647,
+          "candidates_beating_previous_incumbent": 3,
+          "incumbent_gain": 55.59375,
+          "best_mutations_so_far": 29,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 13,
+          "evaluation_end": 208,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": 0.032352941176470584,
+          "candidates_beating_previous_incumbent": 6,
+          "incumbent_gain": 172.65234375,
+          "best_mutations_so_far": 32,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 14,
+          "evaluation_end": 224,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": 0.5911764705882353,
+          "candidates_beating_previous_incumbent": 5,
+          "incumbent_gain": 64.41015625,
+          "best_mutations_so_far": 33,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 15,
+          "evaluation_end": 240,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": 0.15294117647058825,
+          "candidates_beating_previous_incumbent": 5,
+          "incumbent_gain": 247.919921875,
+          "best_mutations_so_far": 35,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 16,
+          "evaluation_end": 256,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": 0.3029411764705882,
+          "candidates_beating_previous_incumbent": 7,
+          "incumbent_gain": 61.013671875,
+          "best_mutations_so_far": 37,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 17,
+          "evaluation_end": 272,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": 0.07647058823529412,
+          "candidates_beating_previous_incumbent": 4,
+          "incumbent_gain": 161.30859375,
+          "best_mutations_so_far": 40,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 18,
+          "evaluation_end": 288,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": 0.2529411764705882,
+          "candidates_beating_previous_incumbent": 5,
+          "incumbent_gain": 110.40625,
+          "best_mutations_so_far": 44,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 19,
+          "evaluation_end": 304,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": 0.1764705882352941,
+          "candidates_beating_previous_incumbent": 3,
+          "incumbent_gain": 285.578125,
+          "best_mutations_so_far": 45,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        },
+        {
+          "batch": 20,
+          "evaluation_end": 320,
+          "pool_size": 48,
+          "mean_selected_ucb_rank": 8.5,
+          "selected_prediction_spearman": -0.19867555047552532,
+          "candidates_beating_previous_incumbent": 8,
+          "incumbent_gain": 565.52734375,
+          "best_mutations_so_far": 46,
+          "proposal_occurrences": 0,
+          "proposal_unique": 0
+        }
+      ]
+    },
+    "provider_execution": {},
+    "provider_receipts": {
+      "exchanges": 0,
+      "http_errors": 0,
+      "settlements": {},
+      "cached_input_tokens": 0,
+      "reasoning_output_tokens": 0
+    },
+    "section": "supplement",
+    "evaluations": 320,
+    "config_path": "configs/sequence/bo-grid.json",
+    "source_sha256": "eba49824ace52d926e712dc3f3fbbe54acd892f10389ed137d3db380c4e24c3a",
+    "recorded_config": {
+      "agent": {
+        "backend": "heuristic"
+      },
+      "batch_acquisition": "marginal_ucb",
+      "batch_size": 16,
+      "bo_proposal": "incumbent",
+      "bo_wide_probability": 0.25,
+      "budget": 320,
+      "gp": {
+        "best_observations": 64,
+        "beta": 1.0,
+        "fit_mode": "grid_mll",
+        "length_scale": 0.05,
+        "length_scale_grid": [
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.4
+        ],
+        "max_observations": 256,
+        "noise": 0.0001
+      },
+      "mc_samples": 512,
+      "method": "bo",
+      "pool_size": 48,
+      "seed": 7,
+      "task": {
+        "device": "cuda",
+        "evaluator_image": "research-sequence-evaluator:fresh",
+        "gpu_device": "GPU-c8dc57df-a2d5-e9fb-7e3d-8cc0f8b26d77",
+        "kind": "sequence",
+        "oracle": "official",
+        "persistent_evaluator": true,
+        "prepared_dir": "data/sequence/enformer_muscle_not_liver_metered",
+        "process_timeout": 600,
+        "source_dir": "data/nucleobench",
+        "start_index": 0
+      },
+      "wall_seconds": 21600
+    }
+  }
+}

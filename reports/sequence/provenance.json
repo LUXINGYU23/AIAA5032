@@ -1,0 +1,55 @@
+{
+  "schema": "research_loop.release-results.v1",
+  "source_table_sha256": "9b3768f62499dd89af455b28bc52629d481485ccf5d3ba527a531c7621c6bff9",
+  "source_summary_sha256": "3835cb8a677ddedf41da7a81d24816f6345cb8faa2f4da46951993052761446d",
+  "selection": {
+    "full": "full-reasoning",
+    "bo": "previous-old-bo-incumbent",
+    "pure-harness": "previous-old-plain",
+    "official-adabeam": "previous-old-official-adabeam",
+    "official-adalead": "previous-old-official-adalead",
+    "official-directed-evolution": "previous-old-official-directed-evolution",
+    "official-ordered-beam": "previous-old-official-ordered-beam",
+    "official-unordered-beam": "previous-old-official-unordered-beam",
+    "official-random-perturbation": "previous-old-official-random-perturbation",
+    "official-simulated-annealing": "previous-old-official-simulated-annealing",
+    "bo-grid": "bo-incumbent"
+  },
+  "selection_note": "Post-development selection, not preregistered. The simpler BO is in the main comparison; the stronger measured BO is retained in the supplement and disclosed in the main report.",
+  "recorded_runs_unchanged": true,
+  "new_paid_runs": 0,
+  "reproduction_config_differences": "GPU UUID placeholder and portable prepared-data path; explicit defaults and removal of unused GP/MC fields and redundant research_tools switch (comprehensive profile binds its tools). Recorded configs and source digests remain in results.json.",
+  "platform": "Linux, NVIDIA H20, CUDA Enformer; Gondolin Pi guests",
+  "model": "deepseek-flash",
+  "case": "enformer_muscle_not_liver",
+  "start_index": 0,
+  "seed": 7,
+  "initialization_in_budget": 4,
+  "budget_per_method": 320,
+  "historical_validation": {
+    "oracle_constructor_sanity_checks": false,
+    "gradient_methods": false,
+    "full_audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "batches": 20,
+      "numerical_checks": 5882,
+      "cross_session_agreement_occurrences": 387,
+      "contexts_checked": 60,
+      "panel_snapshots_checked": 60,
+      "no_extra_calls_on_completed_resume": true,
+      "source_sha256": "8bf83d35f8d2f3ad54f7e1d033f2ce17292a17fae9c754006fc6ab4b627632c0"
+    },
+    "bo_grid_audit": {
+      "status": "passed",
+      "evaluations": 320,
+      "batches": 20,
+      "numerical_checks": 5960,
+      "cross_session_agreement_occurrences": 0,
+      "contexts_checked": 0,
+      "panel_snapshots_checked": 0,
+      "no_extra_calls_on_completed_resume": true,
+      "source_sha256": "eba49824ace52d926e712dc3f3fbbe54acd892f10389ed137d3db380c4e24c3a"
+    }
+  }
+}

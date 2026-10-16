@@ -1,0 +1,6 @@
+torch==2.6.0
+kernels==0.12.1
+pyarrow==23.0.1
+rustbpe==0.1.0
+tiktoken==0.12.0
+requests==2.34.2

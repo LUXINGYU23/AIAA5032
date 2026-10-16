@@ -1,0 +1,27 @@
+{
+  "task": {
+    "kind": "sequence",
+    "oracle": "official",
+    "prepared_dir": "data/sequence/enformer_muscle_not_liver",
+    "source_dir": "data/nucleobench",
+    "start_index": 0
+  },
+  "method": "agent_bo",
+  "seed": 7,
+  "budget": 32,
+  "pool_size": 8,
+  "gp": {
+    "length_scale": 0.05,
+    "noise": 0.001,
+    "beta": 2.0
+  },
+  "agent": {
+    "backend": "pi",
+    "model": "deepseek-flash",
+    "max_requests": 180,
+    "max_total_tokens": 2000000,
+    "max_output_tokens": 4096,
+    "isolation": "gondolin",
+    "num_agents": 1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "task": {
+    "kind": "training",
+    "train_path": "data/text/train.txt",
+    "validation_path": "data/text/validation.txt",
+    "holdout_path": "data/text/holdout.txt",
+    "width": 32,
+    "heads": 4,
+    "layers": 1,
+    "block_size": 32,
+    "batch_size": 8,
+    "max_steps": 4,
+    "train_seconds": 1,
+    "process_timeout": 120,
+    "eval_bytes": 128,
+    "threads": 2,
+    "device": "cpu",
+    "training_seed": 123
+  },
+  "method": "agent_bo",
+  "seed": 7,
+  "budget": 5,
+  "pool_size": 8,
+  "gp": {
+    "length_scale": 0.4,
+    "noise": 0.01,
+    "beta": 2.0
+  },
+  "agent": {
+    "backend": "heuristic"
+  }
+}

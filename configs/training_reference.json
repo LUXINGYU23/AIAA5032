@@ -1,0 +1,30 @@
+{
+  "task": {
+    "kind": "training",
+    "backend": "reference_cuda",
+    "cache_dir": "data/training-reference/development",
+    "holdout_cache_dir": "data/training-reference/holdout",
+    "evaluator_image": "research-training-evaluator:0.1",
+    "process_timeout": 1800,
+    "gpu_device": "GPU-00000000-0000-0000-0000-000000000000"
+  },
+  "method": "agent_bo",
+  "seed": 7,
+  "budget": 16,
+  "pool_size": 8,
+  "gp": {
+    "length_scale": 0.4,
+    "noise": 0.01,
+    "beta": 2.0
+  },
+  "agent": {
+    "backend": "pi",
+    "model": "deepseek-flash",
+    "max_requests": 180,
+    "max_total_tokens": 1000000,
+    "isolation": "gondolin",
+    "max_output_tokens": 4096,
+    "num_agents": 1
+  },
+  "wall_seconds": 14400
+}

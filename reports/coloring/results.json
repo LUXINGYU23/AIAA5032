@@ -1,0 +1,166 @@
+{
+  "full": {
+    "initial": 0.00532022726028535,
+    "final": 0.004778511412705732,
+    "improvement_percent": 10.1821937499445,
+    "usage": {
+      "completion_tokens": 100206,
+      "prompt_tokens": 10204944,
+      "requests": 216,
+      "seconds": 739.8565344330855,
+      "total_tokens": 10305150
+    },
+    "wall_seconds": 764.1364410361275,
+    "best_parameters": {
+      "initialization": "greedy",
+      "perturbation": 0.05,
+      "restart_after": 80,
+      "tenure": 25
+    },
+    "holdout": 0.000575148018014932,
+    "audit": {
+      "status": "passed",
+      "task": {
+        "graphs_path": "data/coloring/public_split.json",
+        "kind": "coloring",
+        "max_steps": 1000,
+        "seconds_per_graph": 3
+      },
+      "evaluations": 24,
+      "rounds": 20,
+      "posterior_scalar_comparisons": 1440,
+      "instances": 3,
+      "proposals_per_instance": {
+        "research_agent_001": 80,
+        "research_agent_002": 80,
+        "research_agent_003": 80
+      },
+      "context_mode": "task",
+      "method": "agent_bo",
+      "random_pool_replay_verified": false,
+      "initial_best_utility": -0.00532022726028535,
+      "best_utility": -0.004778511412705732,
+      "usage": {
+        "completion_tokens": 100206,
+        "prompt_tokens": 10204944,
+        "requests": 216,
+        "seconds": 739.8565344330855,
+        "total_tokens": 10305150
+      },
+      "source_sha256": "71b427a38adc6fcbe03ad63947dcf68d029ccd712138fd9419046ddc8f16a17b",
+      "completed_resume_no_new_requests_or_evaluations": true
+    },
+    "recorded_config": {
+      "task": {
+        "kind": "coloring",
+        "max_steps": 1000,
+        "seconds_per_graph": 3,
+        "graphs_path": "data/coloring/public_split.json"
+      },
+      "method": "agent_bo",
+      "seed": 7,
+      "budget": 24,
+      "pool_size": 12,
+      "wall_seconds": 10800,
+      "gp": {
+        "length_scale": 0.4,
+        "noise": 0.01,
+        "beta": 2.0
+      },
+      "agent": {
+        "backend": "pi",
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-flash",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "max_output_tokens": 4096,
+        "max_total_tokens": 30000000,
+        "max_requests": 600,
+        "isolation": "gondolin",
+        "num_agents": 3,
+        "turn_seconds": 240,
+        "context_mode": "task"
+      }
+    }
+  },
+  "pure-harness": {
+    "initial": 0.00532022726028535,
+    "final": 0.0052030567625445555,
+    "improvement_percent": 2.2023588844682194,
+    "usage": {
+      "completion_tokens": 3732,
+      "prompt_tokens": 342927,
+      "requests": 21,
+      "seconds": 35.41577786253765,
+      "total_tokens": 346659
+    },
+    "wall_seconds": 50.49549661017954,
+    "best_parameters": {
+      "initialization": "greedy",
+      "perturbation": 0.088,
+      "restart_after": 158,
+      "tenure": 4
+    },
+    "holdout": 0.0006096605712517301,
+    "audit": {
+      "status": "passed",
+      "task": {
+        "graphs_path": "data/coloring/public_split.json",
+        "kind": "coloring",
+        "max_steps": 1000,
+        "seconds_per_graph": 3
+      },
+      "evaluations": 24,
+      "rounds": 20,
+      "posterior_scalar_comparisons": 0,
+      "instances": 1,
+      "proposals_per_instance": {
+        "research_agent_001": 20
+      },
+      "context_mode": "plain",
+      "method": "agent_only",
+      "random_pool_replay_verified": false,
+      "initial_best_utility": -0.00532022726028535,
+      "best_utility": -0.0052030567625445555,
+      "usage": {
+        "completion_tokens": 3732,
+        "prompt_tokens": 342927,
+        "requests": 21,
+        "seconds": 35.41577786253765,
+        "total_tokens": 346659
+      },
+      "source_sha256": "71b427a38adc6fcbe03ad63947dcf68d029ccd712138fd9419046ddc8f16a17b",
+      "completed_resume_no_new_requests_or_evaluations": true
+    },
+    "recorded_config": {
+      "task": {
+        "kind": "coloring",
+        "max_steps": 1000,
+        "seconds_per_graph": 3,
+        "graphs_path": "data/coloring/public_split.json"
+      },
+      "method": "agent_only",
+      "seed": 7,
+      "budget": 24,
+      "pool_size": 1,
+      "wall_seconds": 10800,
+      "gp": {
+        "length_scale": 0.4,
+        "noise": 0.01,
+        "beta": 2.0
+      },
+      "agent": {
+        "backend": "pi",
+        "base_url": "https://api.deepseek.com",
+        "model": "deepseek-flash",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "max_output_tokens": 4096,
+        "max_total_tokens": 30000000,
+        "max_requests": 600,
+        "isolation": "gondolin",
+        "num_agents": 1,
+        "turn_seconds": 240,
+        "context_mode": "plain"
+      }
+    }
+  }
+}

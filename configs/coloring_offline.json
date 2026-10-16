@@ -1,0 +1,6 @@
+{
+  "task": {"kind": "coloring", "max_steps": 180, "seconds_per_graph": 2},
+  "method": "agent_bo", "seed": 7, "budget": 12, "pool_size": 8,
+  "gp": {"length_scale": 0.4, "noise": 0.01, "beta": 2.0},
+  "agent": {"backend": "heuristic"}
+}
