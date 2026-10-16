@@ -1,0 +1,18 @@
+{
+  "state_sha256": {
+    "full": "7ea940fb1dd64644b0cde65e32c4765f8808269beadf334a7cfae1a4b37027d5",
+    "pure-harness": "2b0ab9c155743b5d2fe3a29a800f6bf05158240e1ee859badf7bf6c84e6d6c0f"
+  },
+  "protocol": "320 charged method evaluations per group; 4 initial + 12, then 19 x 16; seven sealed optimization graphs",
+  "additional_audit": {
+    "gp_posteriors_recomputed": true,
+    "gp_predictions_recomputed": true,
+    "within_batch_predictions_frozen": true,
+    "shared_initialization_verified": true,
+    "preserved_observations": {
+      "full": 32,
+      "pure-harness": 65
+    },
+    "audited_at": "2026-10-16T17:33:38.576322+00:00"
+  }
+}

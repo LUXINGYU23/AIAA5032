@@ -29,3 +29,4 @@ images:
 
 report:
 	$(PYTHON) scripts/render_results.py
+	$(PYTHON) scripts/report_coloring.py --output reports/coloring

@@ -1,0 +1,340 @@
+{
+  "full": {
+    "name": "Research agents + BO (3 Pi)",
+    "config": {
+      "agent": {
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "backend": "pi",
+        "base_url": "https://api.deepseek.com",
+        "context_mode": "task",
+        "isolation": "gondolin",
+        "max_output_tokens": 16384,
+        "max_requests": 10000,
+        "max_requests_per_turn": 100,
+        "max_total_tokens": 30000000,
+        "model": "deepseek-flash",
+        "num_agents": 3,
+        "thinking": "off",
+        "turn_seconds": 1800
+      },
+      "batch_size": 16,
+      "budget": 320,
+      "gp": {
+        "beta": 2.0,
+        "length_scale": 0.4,
+        "noise": 0.01
+      },
+      "method": "agent_bo",
+      "pool_size": 48,
+      "seed": 7,
+      "task": {
+        "data_mode": "native",
+        "evaluator_image": "research-coloring-evaluator:local",
+        "execution": "docker",
+        "kind": "coloring",
+        "seconds_per_graph": 45
+      },
+      "wall_seconds": 259200
+    },
+    "source_sha256": "c55e437a5490e17cdc0fe58aa8e295efa3e8865461b2cb122cc2ebbd60d080bf",
+    "task_identity": {
+      "config": {
+        "data_mode": "native",
+        "evaluator_image": "research-coloring-evaluator:local",
+        "execution": "docker",
+        "kind": "coloring",
+        "seconds_per_graph": 45
+      },
+      "contract": "method-directory-v1",
+      "features": "signed-ast-log1p-l2-sha256-256-v1",
+      "holdout": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "kind": "coloring",
+      "public": "3792a5f64594d0626e12a781bcf183c7bd6207f8283ffcf3f14b746194fc4425",
+      "runtime": {
+        "architecture": "amd64",
+        "backend": "docker",
+        "image_id": "sha256:0e864e79250387a065c23c0188a5662e4bb061eda106f97e3112aab74246ee40"
+      },
+      "sealed_optimization": "9fc65716d64c0f11372d549e9d71594452531a67a689413084086b3a10aadf3c"
+    },
+    "run_identity": "03497873c5f58dc5fd8eb782197cf17312ec32e911b201d284db419e20fd58f2",
+    "evaluations": 320,
+    "valid": 320,
+    "failed": 0,
+    "interrupted": 0,
+    "best_score": 0.71384,
+    "best_evaluation": 190,
+    "best_candidate_id": "396a13291359b29deffddaa07402c7b75f2adba587fe81b6faf45f7bb75ed980",
+    "wall_seconds": 34172.17933298461,
+    "gp_seconds": 13.432789664715528,
+    "evaluation_seconds": 93352.80694887321,
+    "usage": {
+      "completion_tokens": 419521,
+      "prompt_tokens": 71671635,
+      "requests": 766,
+      "seconds": 25001.304664542433,
+      "total_tokens": 72091156,
+      "wall_seconds": 8807.002964130137
+    },
+    "initial_candidate_ids": [
+      "012f98f4dc5c84198cec910c712846c4604aa5786c3bb9aadc52f4eab51a5f03",
+      "1ff811979b93a6dcdf63963d90eb088809a90507112f9a46264d66b720879a2a",
+      "d6cb7f0313587c1a199aa6cc0055416fe142e729695669a2ae5d8f2034023240",
+      "b6e5a136c0dc1735ff6bb8a86baae7bbbf677bc0321c24f22ce1f36a721b611c"
+    ],
+    "token_limit_disabled": true,
+    "budget_changes": [
+      {
+        "change": "disable_total_token_limit",
+        "configured_limit": 30000000,
+        "evaluations": 16,
+        "tokens": 9335295
+      }
+    ],
+    "source_amendments": [
+      {
+        "campaign_identity": "03497873c5f58dc5fd8eb782197cf17312ec32e911b201d284db419e20fd58f2",
+        "changed_files": {
+          "research_loop/cli.py": {
+            "after": "84307dd9bf5058ef72d0ce31dedc102282c1df712c42972498154975196fe1cd",
+            "before": "0c1f9e8b84938dabf16e62c3f8244e83fcfb4edd9f111647a44a416295a6934f"
+          },
+          "research_loop/pi_agent.py": {
+            "after": "a2f236fce2bd2a3b8f78e66c682e0e56deb329261f02c902163c883fab2e34b0",
+            "before": "52abb82a805e860947f9eb071512f9a6ea5f860f10ce606b559e6ced0425125b"
+          },
+          "research_loop/runner.py": {
+            "after": "7a1b4871284959ada0c6767940ebc9ecceff7233d358154f0fbbac31b4aeed33",
+            "before": "14136d8d87192b6736f5fceeee517c65c348bffe9eab24e5acb5f5378fa823e7"
+          }
+        },
+        "config_sha256": "2fb9099845c416df61a2db0a8dcd693abf3f3f02a0b535e8b1534f5483470152",
+        "evaluations": 16,
+        "observations_sha256": "a235967c3022d0470ab46ab462928ce41303cb6c7adf081f566e12e7dfb4b5f5",
+        "previous_source_sha256": "d5e40b17495bf2837e5a7ee85e850f01cc844a17f2ed537f3b96633509d83fbd",
+        "reason": "User requested removal of cumulative token threshold",
+        "rounds_sha256": "b210742b54b8d5eceabdf2c28be90da7cb337d3204447549c5e217bc709a664f",
+        "source_sha256": "5bb465b911476204cf5256ceef52b43c3d44f2717216543948292c6e15b842c1",
+        "time_utc": "2026-10-16T10:37:42.352919+00:00"
+      },
+      {
+        "campaign_identity": "03497873c5f58dc5fd8eb782197cf17312ec32e911b201d284db419e20fd58f2",
+        "changed_files": {
+          "research_loop/cli.py": {
+            "after": "0124445d1a745d2a68545f3cf81860cdbe3185774e42b87d5491870c97134f0e",
+            "before": "84307dd9bf5058ef72d0ce31dedc102282c1df712c42972498154975196fe1cd"
+          },
+          "research_loop/pi_agent.py": {
+            "after": "cfd382a26bdb242f0e5acdcacf7d99e81ab5b052c740dfc8f8591765ed4eef38",
+            "before": "a2f236fce2bd2a3b8f78e66c682e0e56deb329261f02c902163c883fab2e34b0"
+          },
+          "research_loop/runner.py": {
+            "after": "097f4d1cdca6b9563c79f6c44cf187ccab61b58dda02c166aa314834038d7342",
+            "before": "7a1b4871284959ada0c6767940ebc9ecceff7233d358154f0fbbac31b4aeed33"
+          }
+        },
+        "config_sha256": "2fb9099845c416df61a2db0a8dcd693abf3f3f02a0b535e8b1534f5483470152",
+        "evaluation_workers": 16,
+        "evaluations": 32,
+        "initial_sha256": "78c9ce3ab3d68a9b966e1c783e0d40d7fda7165437f7126b55557f514e12854c",
+        "observations_sha256": "06b65d1e33a4e02b4c2d9b59517de7238bc0f6480928eaf55402c4bf8698963e",
+        "pending_conversion": "empty scalar to indexed reservations",
+        "previous_source_sha256": "5bb465b911476204cf5256ceef52b43c3d44f2717216543948292c6e15b842c1",
+        "proposal_workers": 3,
+        "reason": "User requested concurrent Pi proposals and within-batch evaluations",
+        "rng_sha256": "8d2b35934f89cc2b9d6dfe3424f2092874a038cd3c66efb3f843aa1f9008a543",
+        "rounds_sha256": "78b4da9613b5cd80b2fcd23792729e827edaf65e5e688ee99f75ea9ce7147893",
+        "source_sha256": "c55e437a5490e17cdc0fe58aa8e295efa3e8865461b2cb122cc2ebbd60d080bf",
+        "time_utc": "2026-10-16T13:30:24.065676+00:00"
+      }
+    ],
+    "evaluation_workers": 16,
+    "execution_changes": [
+      {
+        "after": "parallel",
+        "before": "serial",
+        "change": "pi_proposals",
+        "evaluations": 32,
+        "workers": 3
+      },
+      {
+        "after": 16,
+        "before": 1,
+        "change": "evaluation_workers",
+        "evaluations": 32
+      }
+    ],
+    "batches_audited": 20,
+    "recorded_graph_executions": 2240,
+    "recorded_graph_timeouts": 0
+  },
+  "pure-harness": {
+    "name": "Pure Harness (1 Pi)",
+    "config": {
+      "agent": {
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "backend": "pi",
+        "base_url": "https://api.deepseek.com",
+        "context_mode": "plain",
+        "isolation": "gondolin",
+        "max_output_tokens": 16384,
+        "max_requests": 10000,
+        "max_requests_per_turn": 100,
+        "max_total_tokens": 30000000,
+        "model": "deepseek-flash",
+        "num_agents": 1,
+        "thinking": "off",
+        "turn_seconds": 1800
+      },
+      "batch_size": 16,
+      "budget": 320,
+      "gp": {
+        "beta": 2.0,
+        "length_scale": 0.4,
+        "noise": 0.01
+      },
+      "method": "agent_only",
+      "pool_size": 16,
+      "seed": 7,
+      "task": {
+        "data_mode": "native",
+        "evaluator_image": "research-coloring-evaluator:local",
+        "execution": "docker",
+        "kind": "coloring",
+        "seconds_per_graph": 45
+      },
+      "wall_seconds": 259200
+    },
+    "source_sha256": "c55e437a5490e17cdc0fe58aa8e295efa3e8865461b2cb122cc2ebbd60d080bf",
+    "task_identity": {
+      "config": {
+        "data_mode": "native",
+        "evaluator_image": "research-coloring-evaluator:local",
+        "execution": "docker",
+        "kind": "coloring",
+        "seconds_per_graph": 45
+      },
+      "contract": "method-directory-v1",
+      "features": "signed-ast-log1p-l2-sha256-256-v1",
+      "holdout": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "kind": "coloring",
+      "public": "3792a5f64594d0626e12a781bcf183c7bd6207f8283ffcf3f14b746194fc4425",
+      "runtime": {
+        "architecture": "amd64",
+        "backend": "docker",
+        "image_id": "sha256:0e864e79250387a065c23c0188a5662e4bb061eda106f97e3112aab74246ee40"
+      },
+      "sealed_optimization": "9fc65716d64c0f11372d549e9d71594452531a67a689413084086b3a10aadf3c"
+    },
+    "run_identity": "81de8f619a6e3ecda7f22cf7160754da758d92e7971a5ff07ecff97677c60282",
+    "evaluations": 320,
+    "valid": 320,
+    "failed": 0,
+    "interrupted": 0,
+    "best_score": 0.417019,
+    "best_evaluation": 181,
+    "best_candidate_id": "1721f7f86bbc74cfa864295db285e9b0eb0edec012448f77bd10c41451119843",
+    "wall_seconds": 27887.203968351707,
+    "gp_seconds": 0.0,
+    "evaluation_seconds": 96814.5680138534,
+    "usage": {
+      "completion_tokens": 173138,
+      "prompt_tokens": 20684480,
+      "requests": 191,
+      "seconds": 3625.331866733264,
+      "total_tokens": 20857618,
+      "wall_seconds": 1663.516634281259
+    },
+    "initial_candidate_ids": [
+      "012f98f4dc5c84198cec910c712846c4604aa5786c3bb9aadc52f4eab51a5f03",
+      "1ff811979b93a6dcdf63963d90eb088809a90507112f9a46264d66b720879a2a",
+      "d6cb7f0313587c1a199aa6cc0055416fe142e729695669a2ae5d8f2034023240",
+      "b6e5a136c0dc1735ff6bb8a86baae7bbbf677bc0321c24f22ce1f36a721b611c"
+    ],
+    "token_limit_disabled": true,
+    "budget_changes": [
+      {
+        "change": "disable_total_token_limit",
+        "configured_limit": 30000000,
+        "evaluations": 48,
+        "tokens": 2705753
+      }
+    ],
+    "source_amendments": [
+      {
+        "campaign_identity": "81de8f619a6e3ecda7f22cf7160754da758d92e7971a5ff07ecff97677c60282",
+        "changed_files": {
+          "research_loop/cli.py": {
+            "after": "84307dd9bf5058ef72d0ce31dedc102282c1df712c42972498154975196fe1cd",
+            "before": "0c1f9e8b84938dabf16e62c3f8244e83fcfb4edd9f111647a44a416295a6934f"
+          },
+          "research_loop/pi_agent.py": {
+            "after": "a2f236fce2bd2a3b8f78e66c682e0e56deb329261f02c902163c883fab2e34b0",
+            "before": "52abb82a805e860947f9eb071512f9a6ea5f860f10ce606b559e6ced0425125b"
+          },
+          "research_loop/runner.py": {
+            "after": "7a1b4871284959ada0c6767940ebc9ecceff7233d358154f0fbbac31b4aeed33",
+            "before": "14136d8d87192b6736f5fceeee517c65c348bffe9eab24e5acb5f5378fa823e7"
+          }
+        },
+        "config_sha256": "01e5c78a025ef80f021c852894429cb60f927f995b32fd9e05691dc67230c04d",
+        "evaluations": 48,
+        "observations_sha256": "221f7d7ef68f05eab2d53bf721cdb4f65dc71ca5823b020b205709ba3e7322c3",
+        "previous_source_sha256": "d5e40b17495bf2837e5a7ee85e850f01cc844a17f2ed537f3b96633509d83fbd",
+        "reason": "User requested removal of cumulative token threshold",
+        "rounds_sha256": "f15d73c78aa5f52e4b06edf48eca1b60387adbc517fad7b88072fdd364cca321",
+        "source_sha256": "5bb465b911476204cf5256ceef52b43c3d44f2717216543948292c6e15b842c1",
+        "time_utc": "2026-10-16T11:45:35.652946+00:00"
+      },
+      {
+        "campaign_identity": "81de8f619a6e3ecda7f22cf7160754da758d92e7971a5ff07ecff97677c60282",
+        "changed_files": {
+          "research_loop/cli.py": {
+            "after": "0124445d1a745d2a68545f3cf81860cdbe3185774e42b87d5491870c97134f0e",
+            "before": "84307dd9bf5058ef72d0ce31dedc102282c1df712c42972498154975196fe1cd"
+          },
+          "research_loop/pi_agent.py": {
+            "after": "cfd382a26bdb242f0e5acdcacf7d99e81ab5b052c740dfc8f8591765ed4eef38",
+            "before": "a2f236fce2bd2a3b8f78e66c682e0e56deb329261f02c902163c883fab2e34b0"
+          },
+          "research_loop/runner.py": {
+            "after": "097f4d1cdca6b9563c79f6c44cf187ccab61b58dda02c166aa314834038d7342",
+            "before": "7a1b4871284959ada0c6767940ebc9ecceff7233d358154f0fbbac31b4aeed33"
+          }
+        },
+        "config_sha256": "01e5c78a025ef80f021c852894429cb60f927f995b32fd9e05691dc67230c04d",
+        "evaluation_workers": 16,
+        "evaluations": 65,
+        "initial_sha256": "78c9ce3ab3d68a9b966e1c783e0d40d7fda7165437f7126b55557f514e12854c",
+        "observations_sha256": "165f48cd63d8ceaae2e8f421bdb124c1ab90ac56dee1456291e78aac38ceeb29",
+        "pending_conversion": "empty scalar to indexed reservations",
+        "previous_source_sha256": "5bb465b911476204cf5256ceef52b43c3d44f2717216543948292c6e15b842c1",
+        "proposal_workers": 1,
+        "reason": "User requested concurrent Pi proposals and within-batch evaluations",
+        "rng_sha256": "8d2b35934f89cc2b9d6dfe3424f2092874a038cd3c66efb3f843aa1f9008a543",
+        "rounds_sha256": "5731fd558b9f8cbf35ff27968b876dfed81aca1be5c030464c53b196c3042118",
+        "source_sha256": "c55e437a5490e17cdc0fe58aa8e295efa3e8865461b2cb122cc2ebbd60d080bf",
+        "time_utc": "2026-10-16T13:30:24.065676+00:00"
+      }
+    ],
+    "evaluation_workers": 16,
+    "execution_changes": [
+      {
+        "after": "parallel",
+        "before": "serial",
+        "change": "pi_proposals",
+        "evaluations": 65,
+        "workers": 1
+      },
+      {
+        "after": 16,
+        "before": 1,
+        "change": "evaluation_workers",
+        "evaluations": 65
+      }
+    ],
+    "batches_audited": 20,
+    "recorded_graph_executions": 2240,
+    "recorded_graph_timeouts": 0
+  }
+}

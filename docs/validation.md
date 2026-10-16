@@ -1,5 +1,27 @@
 # Validation records
 
+## Completed native coloring comparison (2026-10-17, Asia/Shanghai)
+
+Both campaigns finished with 320 valid method evaluations, 20 batches, zero failures and
+2,240 recorded graph executions each. Research agents + BO reached **0.713840** at evaluation
+190; Pure Harness reached **0.417019** at evaluation 181. All 20 GP prior/posterior histories
+were checked against the exact valid measured prefixes. Numerical reconstruction of every
+GP and all pool predictions matched the stored snapshots; predictions remained frozen
+throughout each batch. Full's first 32 and Pure Harness's first 65 pre-parallel observations
+were compared directly against the saved transition snapshots and remained identical.
+
+The [published report](../reports/coloring/report.md) retains all 640 charged observations,
+40 batch decisions, source/budget/execution amendments and token/request costs. No raw
+transcripts, candidate archives, datasets or credentials are included. This one-seed result
+uses the same sealed graphs for optimization and scoring, with different Pi/development
+compute budgets. The runtime validation below establishes orchestration correctness;
+it does not establish performance on unseen graphs or isolate BO's causal contribution.
+The publication audit also checks every selected observation against the frozen batch
+prediction. Release checks passed **69 Python unit tests**, with 17 opt-in Pi integration
+scenarios skipped in this final documentation/report pass; their preceding full validation
+is recorded below. Both PNG/PDF curves were rendered from the curated 640-row CSV and the
+PNG layout was inspected. No paid model or evaluator calls were added during publication.
+
 ## Concurrent scheduling validation (2026-10-16)
 
 The concurrent Pi adapter and coloring evaluator passed **85 Python tests on macOS**,
@@ -16,7 +38,7 @@ These engineering checks use local model responses and explicit fixture graphs; 
 not spend paid API calls or establish native coloring quality. The runtime source hash is
 `c55e437a5490e17cdc0fe58aa8e295efa3e8865461b2cb122cc2ebbd60d080bf`.
 
-The running native comparison was switched at safe checkpoints retaining Full's first
+The native comparison was switched at safe checkpoints retaining Full's first
 32 observations and Pure Harness's first 65 observations byte-for-byte as records. Config,
 initial candidates, RNG, campaign identity and previously sealed selections were preserved.
 Only three host runtime files changed; task source features, scoring, data and per-graph

@@ -10,7 +10,13 @@ for fixed-GP BO and **9634.68** for Simulated Annealing (lower is better). A str
 control reaches **8978.73** and remains in the supplement: this single development case does
 not establish general superiority over BO. [Results, curves, costs and limitations](reports/sequence/report.md).
 
-Graph coloring now searches complete multi-file Python methods with the native sealed seven-graph evaluator. See the [migration and validation status](reports/coloring/report.md); earlier fixed-solver parameter curves do not describe this task.
+The native graph-coloring comparison is complete: **0.713840** for three Pi research agents + BO
+versus **0.417019** for one Pi **Pure Harness** (higher is better), with **320 real evaluations
+per group** and no failed evaluations. Both search complete multi-file Python methods. The seven
+sealed graphs supply optimization feedback, rather than an independent holdout; this single-seed
+comparison does not equalize model compute. [Results, costs, audit and reproduction](reports/coloring/report.md).
+
+![Graph coloring by actual evaluations](reports/coloring/comparison.png)
 
 ![DNA comparison by actual evaluations](reports/sequence/comparison.png)
 
@@ -113,6 +119,7 @@ enters research history. DNA uses additional independent paired starts instead o
 | `tasks/<kind>/` | Immutable instructions, skills, tools, tests, seeds and image recipes |
 | `configs/` | Portable launch templates and tracked dataset lock |
 | `reports/sequence/` | Curated measurements, exact recorded configs and reproducible figures |
+| `reports/coloring/` | Completed native 320-evaluation comparison, costs, audit and figures |
 
 [Architecture](docs/architecture.md) · [Validation and release review](docs/validation.md) ·
 [Source provenance and licenses](THIRD_PARTY_NOTICES.md).

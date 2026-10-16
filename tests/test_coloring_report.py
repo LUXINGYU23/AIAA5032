@@ -24,8 +24,10 @@ def campaign(group):
             for name, cut in [('gp_before', start), ('gp_after', end)]:
                 r[name] = {'training_ids': [o['candidate']['id'] for o in observations[:cut] if o['status'] == 'ok'],
                            'length_scale': .4, 'noise_variance': .01, 'beta': 2.}
-            r['predictions'] = [{'id': c, 'mean': 0.} for c in pool]
+            r['predictions'] = [{'id': c, 'mean': 0., 'std': 1.} for c in pool]
             r['predictions_after'] = [{'id': c, 'mean': .1} for c in pool]
+            for o in observations[start:end]:
+                o['prediction_before_evaluation'] = {'id': o['candidate']['id'], 'mean': 0., 'std': 1.}
         else:
             r['selection'] = 'agent'
         rounds.append(r)
@@ -60,4 +62,11 @@ def test_report_rejects_incomplete_or_changed_decisions():
     state['status'] = 'completed'
     state['rounds'][2]['selected_ids'].reverse()
     with pytest.raises(ValueError, match='sealed decision changed'):
+        audit(state, 'full')
+
+
+def test_report_rejects_prediction_updated_inside_batch():
+    state = campaign('full')
+    state['observations'][7]['prediction_before_evaluation']['mean'] = .1
+    with pytest.raises(ValueError, match='prediction changed within batch'):
         audit(state, 'full')

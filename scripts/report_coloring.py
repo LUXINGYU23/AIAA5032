@@ -76,6 +76,13 @@ def audit(state, group):
                         f'{group}: GP parameters changed in batch {number}')
             predictions = {p['id']: p for p in record['predictions']}
             require(set(predictions) == set(pool), f'{group}: missing proposal predictions')
+            require({p['id'] for p in record['predictions_after']} == set(pool),
+                    f'{group}: missing posterior predictions')
+            for observation in observations[start:end]:
+                frozen = predictions[observation['candidate']['id']]
+                measured = observation['prediction_before_evaluation']
+                require(all(measured[k] == frozen[k] for k in ('id', 'mean', 'std')),
+                        f'{group}: prediction changed within batch {number}')
             changes = sum(abs(p['mean']-predictions[p['id']]['mean']) > 1e-12
                           for p in record['predictions_after'])
         else:
@@ -164,6 +171,8 @@ def render(root):
                 [float(r['best_score']) if r['best_score'] else float('nan') for r in curve],
                 where='post', label=NAMES[group], color=color, linewidth=2.2,
                 linestyle='-' if group == 'full' else '--')
+        ax.annotate(f'{best:.6f}', (320, best), xytext=(-8, 9),
+                    textcoords='offset points', ha='right', color=color, fontsize=10)
     ax.set(xlabel='Charged sealed evaluations (initialization and failures included)',
            ylabel='Best normalized conflict improvement (higher is better)',
            xlim=(1, 320), ylim=(-.02, 1.02),
@@ -185,7 +194,7 @@ def render(root):
         'Both groups consumed **320 charged sealed method evaluations**, including four fixed starting '
         'methods. Batch one contains 4 initialization evaluations + 12 selected methods; the following '
         '19 batches each contain 16. Each method is evaluated against seven sealed graphs.', '',
-        '| Method | Best score ↑ | Best at evaluation | Valid / charged | API requests | Total tokens | Hours |',
+        '| Method | Best score ↑ | Best at evaluation | Valid / charged | API requests | Total tokens | Recorded hours |',
         '|---|---:|---:|---:|---:|---:|---:|']
     for group in NAMES:
         r = results[group]
@@ -207,7 +216,9 @@ def render(root):
         'equalize model or development-compute budgets; three versus one Pi is part of the compared systems.',
         '- Guided public-graph selfchecks are unmetered development diagnostics, outside the 320 sealed '
         'budget. API tokens include cached input; they are not monetary costs. Recorded graph receipts '
-        'exclude wholly failed evaluations whose receipts were not retained by the runner.', '',
+        'exclude wholly failed evaluations whose receipts were not retained by the runner. Recorded hours '
+        'come from controller checkpoints and can exclude maintenance intervals; they are not a precise '
+        'end-to-end timing comparison.', '',
         '## Audit and reproduction', '',
         'The export verifies completion, all 320 ledger entries, shared source/data/initial candidates, '
         'all 20 batch decisions, and the exact valid-only GP training history before and after every '
@@ -235,7 +246,10 @@ def render(root):
                   'records its exact evaluation boundary; previous scores were retained. Subsequent '
                   'Pi instances propose concurrently and each selected batch runs up to the recorded '
                   'number of independent evaluator workers. Per-graph resource caps and the '
-                  'batch-end GP update rule remain the same.', '']
+                  'batch-end GP update rule remain the same. Within each batch, the horizontal '
+                  'axis follows the preselected candidate order, not wall-clock completion order. '
+                  'Controller maintenance and source amendments are disclosed in results.json; '
+                  'this was one continued campaign per method, not a fresh parallel rerun.', '']
     (root/'report.md').write_text('\n'.join(lines))
 
 

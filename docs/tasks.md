@@ -144,6 +144,8 @@ After **both** campaigns complete, export only curated measurements and costs:
 
 ```sh
 .venv/bin/python scripts/report_coloring.py --runs runs/coloring --output reports/coloring
+# Render the checked-in measurements without datasets, containers or model calls:
+.venv/bin/python scripts/report_coloring.py --output reports/coloring
 ```
 
 The exporter rejects partial runs and verifies the 320-entry ledgers, shared starting
@@ -152,6 +154,22 @@ after every batch. It writes CSV tables, a report and PNG/PDF curves whose horiz
 axis counts charged sealed evaluations, including initialization and failures. Raw run
 directories, model transcripts, candidate workspaces, data and credentials remain ignored.
 To regenerate figures from an existing curated export, omit `--runs`.
+
+The published run completed on 2026-10-17 (Asia/Shanghai): Full **0.713840**, Pure Harness
+**0.417019**, each 320 valid evaluations and 20 batches. The [report](../reports/coloring/report.md)
+retains costs and source amendments. The historical campaign started serially, disabled the
+cumulative token threshold at Full 16 / Pure Harness 48 evaluations, and enabled parallel
+scheduling at Full 32 / Pure Harness 65 evaluations. Those existing observations and sealed
+decisions were retained. The commands above start fresh with the final concurrency settings;
+they do not replay the historical maintenance transitions. Do not modify source or configs
+while a run is active. Resume with the same command plus `--resume`, preserving its output
+directory. A fresh replication follows the protocol but need not reproduce identical scores:
+model responses, public selfchecks and solver progress under wall-time limits can vary.
+
+The two run commands above execute sequentially. To run them simultaneously, use separate
+terminals with the same checkout and the distinct output paths shown, after checking spare
+CPU and memory. Keep `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1` and
+`NUMEXPR_NUM_THREADS=1` in the host environment for the recorded GP execution setting.
 
 `run --disable-token-limit` disables the cumulative model-token threshold and persists
 that choice across resume, while retaining token accounting and all other limits.
@@ -181,7 +199,7 @@ need not match the pinned evaluator image, so it is not the benchmark reproducti
 `configs/coloring_offline.json` uses small synthetic graphs and no model calls, solely for
 engineering smoke tests. New contract/source identities reject resume of old parameter runs.
 
-See [source mapping](coloring-migration-manifest.json) and [validation status](../reports/coloring/report.md).
+See [source mapping](coloring-migration-manifest.json) and [completed comparison](../reports/coloring/report.md).
 
 ## Real WikiText training
 
