@@ -96,6 +96,9 @@ def audit(state, group):
                'wall_seconds': state['seconds'], 'gp_seconds': state['gp_seconds'],
                'evaluation_seconds': sum(o['seconds'] for o in observations),
                'usage': state['agent_usage'], 'initial_candidate_ids': initial,
+               'token_limit_disabled': state.get('token_limit_disabled', False),
+               'budget_changes': state.get('budget_changes', []),
+               'source_amendments': state.get('source_amendments', []),
                'batches_audited': len(batches),
                'recorded_graph_executions': sum(len(o['metrics']['execution']) for o in valid),
                'recorded_graph_timeouts': sum(r['timed_out'] for o in valid for r in o['metrics']['execution'])}
@@ -220,6 +223,11 @@ def render(root):
         'formula; [source provenance](../../docs/coloring-migration-manifest.json) and '
         '[engineering validation](validation.json) document that migration. The AST representation '
         'is an explicit adaptation, not the upstream model-based multi-view embedding.', '']
+    if any(r.get('token_limit_disabled') for r in results.values()):
+        lines += ['The cumulative model-token threshold was disabled by user instruction during '
+                  'the campaigns. Token usage remains fully counted. `budget_changes` and '
+                  '`source_amendments` in results.json retain the operational changes; the '
+                  '320-evaluation limit, candidates, selector and evaluator were preserved.', '']
     (root/'report.md').write_text('\n'.join(lines))
 
 

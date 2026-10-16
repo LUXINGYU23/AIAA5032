@@ -124,7 +124,8 @@ class PiResearchAgent:
     def propose(self, count, excluded):
         if self.state["agent_usage"]["requests"] >= self.config.get("max_requests", 100):
             raise HarnessError("campaign model request budget exhausted")
-        if self.state["agent_usage"]["total_tokens"] >= self.config.get("max_total_tokens", 1000000):
+        if (not self.state.get('token_limit_disabled', False)
+                and self.state["agent_usage"]["total_tokens"] >= self.config.get("max_total_tokens", 1000000)):
             raise HarnessError("campaign model token stopping threshold reached")
         accepted = []
         independent = self.state["config"].get("batch_acquisition") == "empirical_tilt"

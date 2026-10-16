@@ -109,8 +109,8 @@ change every Python source file; there is no fixed TabuCol parameter contract.
 # Linux evaluator: separate from the Gondolin researcher image.
 docker build -t research-coloring-evaluator:local tasks/coloring/resources/harness/image
 .venv/bin/python scripts/doctor.py --config configs/coloring/full.json
-.venv/bin/python -m research_loop.cli run --config configs/coloring/full.json --output runs/coloring/full
-.venv/bin/python -m research_loop.cli run --config configs/coloring/pure-harness.json --output runs/coloring/pure-harness
+.venv/bin/python -m research_loop.cli run --config configs/coloring/full.json --output runs/coloring/full --disable-token-limit
+.venv/bin/python -m research_loop.cli run --config configs/coloring/pure-harness.json --output runs/coloring/pure-harness --disable-token-limit
 ```
 
 Build the coloring Gondolin image using the common image instructions above before launching
@@ -145,6 +145,11 @@ after every batch. It writes CSV tables, a report and PNG/PDF curves whose horiz
 axis counts charged sealed evaluations, including initialization and failures. Raw run
 directories, model transcripts, candidate workspaces, data and credentials remain ignored.
 To regenerate figures from an existing curated export, omit `--runs`.
+
+`run --disable-token-limit` disables the cumulative model-token threshold and persists
+that choice across resume, while retaining token accounting and all other limits.
+The state and exported summary record the override. It does not change the per-response
+output cap, evaluation budget or model-request/tool/time limits.
 
 Full uses three persistent Pi instances; Pure Harness uses one, basic tools, and no project
 instructions, skills, specialized tools or BO. It receives all score summaries plus exact

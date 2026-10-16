@@ -99,15 +99,18 @@ def validate_config(config):
         raise ValueError("plain Pi requires agent_only, one instance and a pool equal to batch_size")
 
 
-def run(config, output, *, resume=False, stop_after=None):
+def run(config, output, *, resume=False, stop_after=None, disable_token_limit=False):
     validate_config(config)
     output = Path(output).resolve()
     with run_lock(output):
         if config.get('method') == 'official':
+            if disable_token_limit:
+                raise ValueError('official optimizers do not use model token limits')
             if stop_after is not None:
                 raise ValueError('official optimizers use the hard evaluation budget; partial pause is unsupported')
             return _run_reference(config, output, resume=resume)
-        return _run(config, output, resume=resume, stop_after=stop_after)
+        return _run(config, output, resume=resume, stop_after=stop_after,
+                    disable_token_limit=disable_token_limit)
 
 
 def _run_reference(config, output, *, resume):
@@ -209,7 +212,7 @@ def _run_reference(config, output, *, resume):
     return state
 
 
-def _run(config, output, *, resume, stop_after):
+def _run(config, output, *, resume, stop_after, disable_token_limit):
     task = make_task(config["task"])
     source = source_identity()
     identity = digest({"config": config, "task": task.identity(), "schema": 1})
@@ -233,6 +236,13 @@ def _run(config, output, *, resume, stop_after):
                  "agent_usage": {"requests": 0, "total_tokens": 0, "prompt_tokens": 0,
                                  "completion_tokens": 0, "seconds": 0.}, "gp_seconds": 0.}
     started = time.monotonic()
+    if disable_token_limit and not state.get('token_limit_disabled', False):
+        state['token_limit_disabled'] = True
+        state.setdefault('budget_changes', []).append({
+            'change': 'disable_total_token_limit',
+            'configured_limit': config.get('agent', {}).get('max_total_tokens', 1000000),
+            'evaluations': len(state['observations']),
+            'tokens': state['agent_usage']['total_tokens']})
     state["status"] = "running"
     state.pop("error", None)
     prior_seconds = state["seconds"]
@@ -414,6 +424,7 @@ def export_run(output, state):
                "prediction_rmse": float(np.sqrt(np.mean(np.square(errors)))) if errors else None,
                "agent_usage": state["agent_usage"], "gp_seconds": state["gp_seconds"],
                "wall_seconds": state["seconds"], "error": state.get("error")}
+    summary['token_limit_disabled'] = state.get('token_limit_disabled', False)
     write_json(output / "summary.json", summary)
     with (output / "trajectory.csv").open("w", newline="") as f:
         writer = csv.writer(f)

@@ -74,6 +74,21 @@ def test_unknown_inflight_evaluation_is_charged_not_repeated(tmp_path):
     assert sum(o["candidate"]["id"] == candidate.id for o in resumed["observations"]) == 1
 
 
+def test_disable_token_limit_persists_without_changing_evaluation_budget(tmp_path):
+    cfg = config()
+    before = run(cfg, tmp_path, stop_after=4)
+    changed = run(cfg, tmp_path, resume=True, stop_after=5, disable_token_limit=True)
+    finished = run(cfg, tmp_path, resume=True)
+    assert finished['identity'] == before['identity']
+    assert finished['config'] == cfg
+    assert finished['token_limit_disabled'] is True
+    assert len(finished['budget_changes']) == 1
+    assert finished['budget_changes'][0]['evaluations'] == 4
+    assert len(finished['observations']) == cfg['budget']
+    assert finished['observations'][:5] == changed['observations']
+    assert read_json(tmp_path/'summary.json')['token_limit_disabled'] is True
+
+
 def test_failed_trial_does_not_enter_gp(tmp_path, monkeypatch):
     original = SequenceTask.evaluate
     calls = 0

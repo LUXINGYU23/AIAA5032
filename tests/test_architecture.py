@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from research_loop.pi_agent import PiResearchAgent
+from research_loop.harness.client import HarnessError
 from research_loop.runner import run, validate_config
 from research_loop.storage import write_json
 from research_loop.tasks.sequence import SequenceTask
@@ -19,6 +20,22 @@ class Result:
     usage: dict
     submission_status: str = "accepted"
     submitted_artifacts: tuple = ()
+
+
+@pytest.mark.parametrize('disabled,requests,error', [
+    (False, 0, 'token stopping threshold'),
+    (True, 0, 'client reached'),
+    (True, 2, 'request budget exhausted'),
+])
+def test_token_override_bypasses_only_total_token_threshold(tmp_path, monkeypatch, disabled, requests, error):
+    state = {'config': {}, 'token_limit_disabled': disabled,
+             'agent_usage': {'requests': requests, 'total_tokens': 10}}
+    worker = PiResearchAgent({'max_total_tokens': 10, 'max_requests': 2}, None, state, lambda: None, tmp_path)
+    def client(_):
+        raise RuntimeError('client reached')
+    monkeypatch.setattr(worker, '_client', client)
+    with pytest.raises((HarnessError, RuntimeError), match=error):
+        worker.propose(1, set())
 
 
 def test_one_role_with_variable_isolated_instances(tmp_path, monkeypatch):
