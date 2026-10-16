@@ -9,7 +9,7 @@ import pytest
 from research_loop.pi_agent import PiResearchAgent
 from research_loop.runner import run, validate_config
 from research_loop.storage import write_json
-from research_loop.tasks.coloring import ColoringTask
+from research_loop.tasks.sequence import SequenceTask
 from research_loop.tasks.training_reference import render_trainer
 
 
@@ -22,7 +22,7 @@ class Result:
 
 
 def test_one_role_with_variable_isolated_instances(tmp_path, monkeypatch):
-    task = ColoringTask({"kind": "coloring"})
+    task = SequenceTask({"kind": "sequence", "oracle":"demo"})
     state = {"identity": "test", "config": {"seed": 7}, "observations": [{}] * 4,
              "agent_usage": {"requests": 0, "total_tokens": 0, "seconds": 0.}}
     state["observations"] = [{"candidate": c.record(), "utility": -1., "status": "ok",
@@ -30,6 +30,7 @@ def test_one_role_with_variable_isolated_instances(tmp_path, monkeypatch):
     worker = PiResearchAgent({"num_agents": 3}, task, state, lambda: None, tmp_path)
     calls = []
     rng = np.random.default_rng(190)
+    generated = {o["candidate"]["id"] for o in state["observations"]}
 
     def client(instance):
         root = tmp_path / "pi" / instance
@@ -38,8 +39,12 @@ def test_one_role_with_variable_isolated_instances(tmp_path, monkeypatch):
         def run_turn(turn, submission_validator):
             message = json.loads(turn.message)
             calls.append(message)
-            rows = [{"payload": task.sample(rng).payload, "rationale": "test hypothesis"}
-                    for _ in range(message["count"])]
+            rows = []
+            while len(rows) < message['count']:
+                candidate = task.sample(rng)
+                if candidate.id not in generated:
+                    rows.append({'payload':candidate.payload,'rationale':'test hypothesis'})
+                    generated.add(candidate.id)
             submission = {"candidates": rows}
             validation = submission_validator(SimpleNamespace(submission=submission, artifacts=()))
             assert not validation.errors

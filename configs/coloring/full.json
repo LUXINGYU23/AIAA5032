@@ -1,15 +1,16 @@
 {
   "task": {
     "kind": "coloring",
-    "max_steps": 1000,
-    "seconds_per_graph": 3,
-    "graphs_path": "data/coloring/public_split.json"
+    "data_mode": "native",
+    "execution": "docker",
+    "seconds_per_graph": 45,
+    "evaluator_image": "research-coloring-evaluator:local"
   },
   "method": "agent_bo",
   "seed": 7,
-  "budget": 24,
-  "pool_size": 12,
-  "wall_seconds": 10800,
+  "budget": 320,
+  "pool_size": 48,
+  "wall_seconds": 259200,
   "gp": {
     "length_scale": 0.4,
     "noise": 0.01,
@@ -20,13 +21,15 @@
     "base_url": "https://api.deepseek.com",
     "model": "deepseek-flash",
     "api_key_env": "DEEPSEEK_API_KEY",
-    "max_output_tokens": 4096,
+    "max_output_tokens": 16384,
     "max_total_tokens": 30000000,
-    "max_requests": 600,
+    "max_requests": 10000,
     "isolation": "gondolin",
     "num_agents": 3,
-    "turn_seconds": 240,
+    "turn_seconds": 1800,
     "context_mode": "task",
-    "thinking": "off"
-  }
+    "thinking": "off",
+    "max_requests_per_turn": 100
+  },
+  "batch_size": 16
 }

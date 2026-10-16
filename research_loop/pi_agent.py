@@ -43,6 +43,8 @@ class PiResearchAgent:
         if not plain and not seed.exists():
             shutil.copytree(package / "workspace", seed)
             write_json(seed / "task.json", self.task.describe())
+            if kind == 'coloring':
+                write_json(seed / 'data/visible.json', self.task.public)
             shutil.copyfile(Path(sys.modules[type(self.task).__module__].__file__), seed / "task_implementation.py")
         profiles = [] if plain else [self.root / "tasks/common/skills/research-method", *sorted((package / "skills").iterdir())]
         if kind == 'sequence' and not plain:
@@ -58,14 +60,22 @@ class PiResearchAgent:
             "type": "array", "items": {"type": "object", "additionalProperties": False,
             "properties": {"payload": {"type": "object", "additionalProperties": True}, "rationale": {"type": "string"}},
             "required": ["payload", "rationale"]}}}, "required": ["candidates"]}
+        if kind == 'coloring':
+            schema = {'type':'object','additionalProperties':False,'required':['candidates'],
+                      'properties':{'candidates':{'type':'array','maxItems':128,'items':{
+                          'type':'object','additionalProperties':False,'required':['artifact_path','rationale'],
+                          'properties':{'artifact_path':{'type':'string'},'rationale':{'type':'string','maxLength':1000}}}}}}
         if research_tools:
             schema = {'type':'object', 'additionalProperties':False,
                       'properties':{'artifact_path':{'type':'string', 'minLength':1}}, 'required':['artifact_path']}
+        artifact_rules = (HarnessArtifactRule('/artifact_path', ('.json',), 2_000_000),) if research_tools else ()
+        if kind == 'coloring':
+            artifact_rules = tuple(HarnessArtifactRule(f'/candidates/{i}/artifact_path', ('.tar',), 2_000_000) for i in range(128))
         contract = HarnessSubmissionContract("course_candidates", "submit_candidates", schema,
-            artifact_rules=(HarnessArtifactRule('/artifact_path', ('.json',), 2_000_000),) if research_tools else (),
+            artifact_rules=artifact_rules,
             max_validation_attempts=4)
         extensions = () if plain else (HarnessToolExtension(extension, file_sha256(extension),
-                                                           ("inspect_task", "validate_candidate")),)
+                                                           ("inspect_task", "validate_candidate", *(("get_method_source",) if kind == "coloring" else ()))),)
         if research_tools:
             research_extension = package / 'tools/comprehensive.mjs'
             extensions += (HarnessToolExtension(research_extension, file_sha256(research_extension),
@@ -76,8 +86,9 @@ class PiResearchAgent:
             owner_epoch=1, runtime_epoch=1, task_id=kind, case_id=kind,
             seed=self.state["config"].get("seed", 0), submission_contract=contract,
             limits=HarnessLimits(wall_time_seconds=config.get("turn_seconds", 180),
-                tool_call_budgets={"read": 24 if config.get("research_profile") == "comprehensive" else 12, "write": 12 if config.get("research_profile") == "comprehensive" else 8, "bash": 12 if config.get("research_profile") == "comprehensive" else 4, **({} if plain else {
+                tool_call_budgets={"read": 32 if kind == "coloring" or research_tools else 12, "write": 32 if kind == "coloring" or research_tools else 8, "bash": 32 if kind == "coloring" or research_tools else 4, **({} if plain else {
                     "get_trial_history": 6, "inspect_task": 2, "validate_candidate": 8}),
+                    **({"get_method_source":32} if kind == "coloring" and not plain else {}),
                     **({'query_surrogate':8, 'get_task_context':3, 'get_sequence_window':12, 'list_mutable_regions':3, 'validate_mutations':12, 'compile_candidate_panel':8, 'get_measured_history':8, 'search_literature':4, 'get_motif_matrix':6} if research_tools else {})}),
             workspace_seed_dir=None if plain else seed, workspace_seed_sha256=None if plain else directory_sha256(seed),
             test_suite_dir=None if plain else package / "tests",
@@ -102,6 +113,7 @@ class PiResearchAgent:
                "GONDOLIN_SESSIONS_DIR": str(cache / "sessions"),
                "RESEARCH_GUEST_PATH": str(Path(sys.executable).parent) + ":/usr/bin:/bin",
                "RESEARCH_PYTHON_RUNTIME": str(Path(sys.base_prefix).resolve()),
+               "RESEARCH_PYTHON_ENVIRONMENT": str(Path(sys.prefix).resolve()),
                "RESEARCH_PROVIDER_MAX_REQUESTS": str(config.get("max_requests_per_turn", 20))}
         client = HarnessClient([node, str(script)], api_key=os.environ.get(config.get("api_key_env", "DEEPSEEK_API_KEY"), ""),
                                config=worker, environment=env)
@@ -132,9 +144,18 @@ class PiResearchAgent:
                                       "payload": o["candidate"]["payload"]},
                           "detail": {"candidate": o["candidate"], "utility": o["utility"],
                                      "status": o["status"], "seconds": o["seconds"],
-                                     "metrics": {k: v for k, v in o["metrics"].items() if k != "graphs"}}}
+                                     "metrics": {k: v for k, v in o["metrics"].items() if k not in ("graphs", "per_instance")}}}
                          for i, o in enumerate(history)]}
             context = research_context(self.task, self.state, [] if independent else accepted, instance) if self.config.get('research_profile') == 'comprehensive' else None
+            if self.task.config['kind'] == 'coloring':
+                methods = []
+                for row, observation in zip(history_view['rows'], history):
+                    candidate = observation['candidate']
+                    reference = self.writer.write_json(candidate['payload']['files'])
+                    row['summary']['payload'] = {'file_names': list(candidate['payload']['files'])}
+                    row['detail']['candidate'] = {k:v for k,v in candidate.items() if k not in ('payload','features')}
+                    methods.append({'candidate_id': candidate['id'], 'source': asdict(reference)})
+                context = {'observed_cut':len(history), 'methods': methods}
             if context is not None:
                 history_view['research_context'] = context
             view = None if self.config.get("context_mode") == "plain" else self.writer.write_json(history_view)
@@ -151,6 +172,13 @@ class PiResearchAgent:
                 saved["history_view"] = view
                 turn = HarnessTurn(**saved)
             else:
+                plain_instructions = ('Choose the next new candidates to evaluate. Return only a JSON object of the form '
+                    '{"candidates":[{"payload":{...},"rationale":"..."}]}, '
+                    f'with exactly {needed} candidates and no Markdown.')
+                if self.task.config['kind'] == 'coloring':
+                    plain_instructions = ('Write each complete method into a directory and package its Python files as an uncompressed tar. '
+                        'Return only {"candidates":[{"artifact_path":"candidates/0/methods.tar","rationale":"..."}]} '
+                        f'with exactly {needed} candidates. Paths are relative to your workspace. No Markdown.')
                 binding = read_json(client.config.artifact_root / "sessions" / instance_id / "session-binding.json")
                 turn = HarnessTurn(profile_id=instance_id, delivery_id=f"round-{round_id}-attempt-{attempt}",
                     turn_attempt_id=f"round-{round_id}-{instance_id}-attempt-{attempt}", round_index=len(history)-4,
@@ -158,13 +186,18 @@ class PiResearchAgent:
                     history_digest=digest(history), history_view=view,
                     basis_continuation_sha256=digest(binding),
                     message=canonical({"role": "research_agent", "instance": instance_id, "task": self.task.describe(),
-                        "instructions": ("Choose the next new candidates to evaluate. Return only a JSON object of the form "
-                            '{"candidates":[{"payload":{...},"rationale":"..."}]}, '
-                            f'with exactly {needed} candidates and no Markdown.'
-                            if self.config.get("context_mode") == "plain" else
+                        "instructions": (plain_instructions if self.config.get("context_mode") == "plain" else
                             "Read task.json, task skills and measured history. Use the isolated tools if needed. Submit the exact count; rationales are hypotheses, not scores. End by calling submit_candidates."),
-                        "count": needed, "already_proposed": [] if independent else [c.payload for c in accepted],
+                        "count": needed, "already_proposed": [] if independent else [({"id":c.id} if self.task.config["kind"] == "coloring" else c.payload) for c in accepted],
                         "history_summary": [r["summary"] for r in history_view["rows"]]}))
+                if self.task.config['kind'] == 'coloring' and self.config.get('context_mode') == 'plain':
+                    measured = [o for o in history if o['status'] == 'ok']
+                    selected = measured[-2:]
+                    if measured:
+                        selected.append(max(measured, key=lambda o:o['utility']))
+                    message = json.loads(turn.message)
+                    message['measured_methods'] = {o['candidate']['id']:o['candidate']['payload'] for o in selected}
+                    turn = replace(turn, message=canonical(message))
                 if self.config.get('history_mode') == 'compact':
                     turn = replace(turn, message=canonical(compact_message(json.loads(turn.message), self.state, context)))
                 write_json(turn_path, asdict(turn))
@@ -219,6 +252,24 @@ class PiResearchAgent:
         return accepted
 
     def _submission_rows(self, submission, artifacts, client):
+        if self.task.config['kind'] == 'coloring':
+            from .tasks.coloring import method_files
+            if set(submission) != {'candidates'} or not isinstance(submission['candidates'],list) or len(submission['candidates']) > 128:
+                raise ValueError('submit a candidates array of at most 128 method archives')
+            rows = []
+            root = client.config.artifact_root.resolve()
+            for index, row in enumerate(submission['candidates']):
+                if not isinstance(row,dict) or set(row) != {'artifact_path','rationale'} or not isinstance(row['rationale'],str) or len(row['rationale']) > 1000:
+                    raise ValueError('each method needs artifact_path and a rationale of at most 1000 characters')
+                matching = [a for a in artifacts if a.path_pointer == f'/candidates/{index}/artifact_path']
+                if len(matching) != 1:
+                    raise ValueError('method archive was not snapshotted')
+                artifact = matching[0]
+                path = (root/artifact.snapshot_path).resolve()
+                if not path.is_relative_to(root) or path.stat().st_size != artifact.size_bytes or file_sha256(path) != artifact.sha256:
+                    raise ValueError('method archive integrity mismatch')
+                rows.append({'payload':{'files':method_files(path.read_bytes())},'rationale':row['rationale']})
+            return rows
         if self.config.get('research_profile') != 'comprehensive':
             return list(submission['candidates'])
         matching = [a for a in artifacts if a.path_pointer == '/artifact_path']

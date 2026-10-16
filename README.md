@@ -10,7 +10,7 @@ for fixed-GP BO and **9634.68** for Simulated Annealing (lower is better). A str
 control reaches **8978.73** and remains in the supplement: this single development case does
 not establish general superiority over BO. [Results, curves, costs and limitations](reports/sequence/report.md).
 
-The separate [graph coloring comparison](reports/coloring/report.md) retains its guided/Pure Harness results (24 evaluations per method).
+Graph coloring now searches complete multi-file Python methods with the native sealed seven-graph evaluator. See the [migration and validation status](reports/coloring/report.md); earlier fixed-solver parameter curves do not describe this task.
 
 ![DNA comparison by actual evaluations](reports/sequence/comparison.png)
 
@@ -63,7 +63,6 @@ cp .env.example .env
 .venv/bin/python scripts/prepare_coloring.py
 .venv/bin/python scripts/doctor.py --config configs/coloring_local.json
 .venv/bin/python -m research_loop.cli run --config configs/coloring_local.json --output runs/coloring
-.venv/bin/python -m research_loop.cli holdout --output runs/coloring
 ```
 
 The local graph config explicitly uses macOS isolation. Linux configs use Gondolin; neither

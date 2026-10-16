@@ -4,6 +4,8 @@ Opt in with RESEARCH_TEST_PI=1. No paid service is contacted. Only model respons
 are scripted; tools, validation, workspaces, GP, evaluations and recovery are real.
 """
 import json
+import base64
+import zlib
 import os
 import shutil
 import sys
@@ -50,7 +52,7 @@ def test_same_pi_pipeline(kind, num_agents, context_mode, batch_size, comprehens
     elif kind == 'sequence':
         task_config = {'kind': kind, 'oracle': 'demo'}
     else:
-        task_config = {'kind': kind, 'max_steps': 20, 'seconds_per_graph': 1}
+        task_config = {'kind':kind,'data_mode':'fixture','execution':'macos' if sys.platform == 'darwin' else 'docker','seconds_per_graph':2}
     task = make_task(task_config)
     rng = np.random.default_rng(900)
     generated = set()
@@ -60,6 +62,8 @@ def test_same_pi_pipeline(kind, num_agents, context_mode, batch_size, comprehens
                       'get_trial_history', 'submit_candidates'}
     if plain:
         expected_tools = {'read', 'write', 'bash'}
+    if kind == 'coloring' and not plain:
+        expected_tools.add('get_method_source')
     if comprehensive:
         expected_tools |= {'query_surrogate','get_task_context','get_sequence_window','list_mutable_regions','validate_mutations','compile_candidate_panel','get_measured_history','search_literature','get_motif_matrix'}
 
@@ -103,6 +107,22 @@ def test_same_pi_pipeline(kind, num_agents, context_mode, batch_size, comprehens
                 stages = [('bash', {'command': "printf 'Measured history reviewed.\\n' > research_notes.md"}),
                           ('text', {'candidates': []}),  # Exercise task admission and repair without a tool.
                           ('text', {'candidates': turn['rows']})]
+            if kind == 'coloring':
+                packed = base64.b64encode(zlib.compress(json.dumps(turn['rows']).encode())).decode()
+                script = ("import base64,zlib,json,tarfile,io\nfrom pathlib import Path\n"
+                    + f"rows=json.loads(zlib.decompress(base64.b64decode('{packed}')))\n"
+                    + "for i,row in enumerate(rows):\n p=Path('candidates')/str(i);p.mkdir(parents=True,exist_ok=True)\n"
+                    + " with tarfile.open(p/'methods.tar','w') as archive:\n"
+                    + "  for name,source in row['payload']['files'].items():\n"
+                    + "   raw=source.encode();info=tarfile.TarInfo(name);info.size=len(raw);archive.addfile(info,io.BytesIO(raw))\n")
+                submission = {'candidates':[{'artifact_path':f'candidates/{i}/methods.tar','rationale':r['rationale']} for i,r in enumerate(turn['rows'])]}
+                staging = [('write',{'path':'make_methods.py','content':script}),
+                           ('bash',{'command':"python make_methods.py && printf 'Measured history reviewed.\\n' > research_notes.md"})]
+                stages = (staging+[('text',{'candidates':[]}),('text',submission)] if plain else
+                    [('inspect_task',{}),('validate_candidate',{'payload':turn['rows'][0]['payload']}),
+                     ('get_trial_history',{'kind':'all','limit':20}),
+                     ('get_method_source',{'candidate_id':message['history_summary'][0]['candidate_sha256'],'filename':'solver.py'})]
+                    + staging + [('submit_candidates',submission)])
             if comprehensive:
                 designs=[{'placements':[{'start':m['position'],'bases':m['base']} for m in r['payload']['mutations']],
                           'change_summary':'test chosen edits','rationale':r['rationale']} for r in turn['rows']]

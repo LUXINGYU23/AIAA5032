@@ -15,7 +15,7 @@ for kind in ('coloring', 'sequence', 'training'):
                  '&& rm -rf /var/lib/apt/lists/*\n'
                  'COPY requirements.lock /tmp/sequence-requirements.lock\n'
                  'RUN pip install --no-cache-dir -r /tmp/sequence-requirements.lock\n')
-    expected = common + extra + f'LABEL research.task="{kind}"\n'
+    expected = (common.replace('numpy==2.2.6','numpy==2.2.5') if kind == 'coloring' else common) + extra + f'LABEL research.task="{kind}"\n'
     target = Path(f'tasks/{kind}/resources/harness/image/Dockerfile')
     if args.check:
         if target.read_text() != expected:

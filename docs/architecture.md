@@ -32,7 +32,8 @@ stay in history but never become numeric GP targets.
 
 `state.json`, per-trial observations and `trajectory.csv` retain actual costs and best-so-far.
 `summary.json` contains the final development result. `holdout.json` is an idempotent separate
-readout and never enters researcher history. Official optimizers have their own metered worker
+readout and never enters researcher history. Native coloring instead uses all seven sealed
+graphs as optimization feedback and has no independent holdout. Official optimizers have their own metered worker
 inside the same evaluator image; native partial optimizer state cannot be safely resumed.
 
 Per-turn model requests and tool counts are enforced before dispatch. Campaign request/token
@@ -61,3 +62,16 @@ transport runs on the trusted host; credentials never enter the guest or shell e
 `make test-integration` runs actual Pi sessions against a local scripted model for all three tasks,
 including one/three guided instances, Pure Harness, batch resume and comprehensive DNA panels.
 No test contacts a paid model. DNA fixtures validate engineering behavior, not the official oracle.
+
+## Native coloring methods
+
+Coloring admits canonical maps of relative Python files from immutable archive snapshots.
+The archive reader never extracts untrusted paths; syntax and frozen AST features are computed
+without imports. Guided workspaces contain only task-owned public resources. Measured sources
+are content-addressed references in turn-bound context, retrieved through a digest-verified
+paged tool; history summaries do not duplicate large source trees. Pure Harness retains only
+basic Pi tools and uses the same archive/validation/evaluation boundary.
+
+The task-owned execution adapter launches one isolated process/container per graph and returns
+only candidate decisions. The upstream scorer runs separately with the anchor tables. The common
+runner still owns admission, selected batches, budget reservation, failures, GP updates and resume.

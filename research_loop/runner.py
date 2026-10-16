@@ -74,6 +74,8 @@ def validate_config(config):
             raise ValueError('invalid fixed acquisition tilt')
     elif 'proposal_samples' in config or 'tilt' in config:
         raise ValueError('proposal_samples and tilt require empirical_tilt')
+    if config.get('task',{}).get('kind') == 'coloring' and (config.get('proposal_samples',config.get('pool_size',8)) + agents - 1) // agents > 128:
+        raise ValueError('coloring supports at most 128 method archives per instance')
     GaussianProcess(**config.get('gp',{}))  # Validate before creating any state.
     if agent.get('history_mode', 'full') not in {'full', 'compact'}:
         raise ValueError('unknown history mode')

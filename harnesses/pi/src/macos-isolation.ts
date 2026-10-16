@@ -47,6 +47,7 @@ export class MacosIsolation {
     const quoted = (p: string) => JSON.stringify(p);
     const readRoots = ["/System", "/usr", "/bin", "/sbin", "/Library", "/dev",
       "/private/etc", ...this.roots().map(r => r[1]),
+      ...(process.env.RESEARCH_PYTHON_ENVIRONMENT ? [process.env.RESEARCH_PYTHON_ENVIRONMENT] : []),
       ...(process.env.RESEARCH_PYTHON_RUNTIME ? [process.env.RESEARCH_PYTHON_RUNTIME] : [])];
     return `(version 1) (deny default)
       (allow process-fork process-exec signal sysctl-read mach-lookup)

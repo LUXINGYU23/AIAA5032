@@ -5,10 +5,9 @@ import numpy as np
 import pytest
 
 from research_loop.contracts import Candidate
-from research_loop.runner import evaluate_holdout, run
+from research_loop.runner import run
 from research_loop.storage import read_json, write_json
 from research_loop.surrogate import GaussianProcess
-from research_loop.tasks.coloring import ColoringTask, solve_graph, validate_graph
 from research_loop.tasks.sequence import SequenceTask
 
 
@@ -101,24 +100,6 @@ def test_sequence_mask_and_canonical_identity():
     for mutations in [[{"position": 0, "base": "T"}], [edits[0], edits[0]], [{"position": 24, "base": "A"}]]:
         with pytest.raises(ValueError):
             task.admit({"mutations": mutations})
-
-
-def test_coloring_recounts_conflicts_and_keeps_color_budget():
-    graph = validate_graph({"n_vertices": 3, "target_k": 2, "edges": [[0, 1], [1, 2], [0, 2]]})
-    task = ColoringTask({"kind": "coloring"})
-    p = task.initial(np.random.default_rng(0))[0].payload
-    colors, _ = solve_graph(graph, p, 5, 100, 1.)
-    assert len(colors) == 3 and set(colors) <= {0, 1}
-    assert sum(colors[u] == colors[v] for u, v in graph["edges"]) == 1
-
-
-def test_holdout_is_separate_and_idempotent(tmp_path):
-    cfg = {**config(budget=4), "task": {"kind": "coloring", "max_steps": 5}}
-    run(cfg, tmp_path)
-    before = (tmp_path / "state.json").read_bytes()
-    first = evaluate_holdout(tmp_path)
-    assert evaluate_holdout(tmp_path) == first
-    assert (tmp_path / "state.json").read_bytes() == before
 
 
 def test_prediction_is_prequential_and_candidates_are_unique(tmp_path):

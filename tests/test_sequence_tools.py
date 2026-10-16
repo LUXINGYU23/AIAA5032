@@ -47,7 +47,7 @@ def test_panel_requires_verified_snapshot_and_measured_references(tmp_path):
              'comparison_candidate_ids': ['unmeasured']}]
     client = SimpleNamespace(config=SimpleNamespace(artifact_root=tmp_path))
     worker = PiResearchAgent({'research_profile': 'comprehensive'},
-                             None, {'observations': []}, lambda: None, tmp_path)
+                             SimpleNamespace(config={'kind':'sequence'}), {'observations': []}, lambda: None, tmp_path)
     def artifact():
         panel.write_text(json.dumps({'candidates': rows}))
         return SimpleNamespace(path_pointer='/artifact_path', snapshot_path='panel.json',

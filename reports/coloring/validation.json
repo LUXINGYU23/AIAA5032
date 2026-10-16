@@ -1,0 +1,57 @@
+{
+  "schema": "research-loop.coloring-validation.v1",
+  "date": "2026-10-16",
+  "runtime_source_sha256": "d5e40b17495bf2837e5a7ee85e850f01cc844a17f2ed537f3b96633509d83fbd",
+  "checks": {
+    "python_unit": "55 passed",
+    "macos_real_pi": "17 scenarios passed across all three tasks (local model fixture)",
+    "node": "72 passed",
+    "linux_coloring_real_pi": "5 scenarios passed, 1/3 guided Pi and Pure Harness, batch sizes 1/16, resume",
+    "linux_coloring_contract": "4 tests passed including real Docker isolation/scoring/failure paths",
+    "gondolin_image_smoke": "passed, including long checkout path",
+    "native_graphs": {
+      "task_identity": {
+        "kind": "coloring",
+        "contract": "method-directory-v1",
+        "config": {
+          "kind": "coloring",
+          "data_mode": "native",
+          "execution": "docker",
+          "seconds_per_graph": 45
+        },
+        "sealed_optimization": "9fc65716d64c0f11372d549e9d71594452531a67a689413084086b3a10aadf3c",
+        "public": "3792a5f64594d0626e12a781bcf183c7bd6207f8283ffcf3f14b746194fc4425",
+        "holdout": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "runtime": {
+          "backend": "docker",
+          "image_id": "sha256:0e864e79250387a065c23c0188a5662e4bb061eda106f97e3112aab74246ee40",
+          "architecture": "amd64"
+        },
+        "features": "signed-ast-log1p-l2-sha256-256-v1"
+      },
+      "native_reference": {
+        "utility": 0.0,
+        "graphs": 7,
+        "feasible": 7,
+        "invalid": 0,
+        "seconds": 164.64625898888335
+      },
+      "parallel_method": {
+        "utility": 0.0,
+        "graphs": 7,
+        "feasible": 7,
+        "invalid": 0
+      },
+      "wall_seconds": 169.7974942009896,
+      "paid_api_calls": 0
+    }
+  },
+  "limits": [
+    "No paid provider requests or 320-evaluation quality campaign in this migration.",
+    "Seven sealed graphs are optimization data, not independent holdout.",
+    "Source AST features are a course adaptation, not upstream model-based embedding.",
+    "macOS disallows evaluator subprocesses and does not match Linux CPU/memory/NumPy environment.",
+    "Linux image build reused cached official Gondolin helper binaries after a network fetch failure.",
+    "Public development selfchecks are separate from sealed evaluation budget."
+  ]
+}

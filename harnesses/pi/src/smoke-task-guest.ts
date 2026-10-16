@@ -19,15 +19,14 @@ async function main(): Promise<void> {
 	const command = parseTaskGuestCommand(process.argv.slice(2));
 	const cacheRoot = configureGuestCache(command.cacheDir);
 	requireQemu();
-	process.env.TMPDIR = join(cacheRoot, "runtime-overlays");
-	await Promise.all([
-		mkdir(join(cacheRoot, "build-tmp"), { recursive: true }),
-		mkdir(process.env.TMPDIR, { recursive: true }),
-	]);
+	await mkdir(join(cacheRoot, "build-tmp"), { recursive: true });
 	const recipe = await loadTaskGuestRecipe(command.taskId);
 	const guest = await resolveGuestRuntime(recipe.taskId, recipe.guestRuntime);
 	const { RealFSProvider, VM } = await import("@earendil-works/gondolin");
 	const workspace = await mkdtemp(join(cacheRoot, "build-tmp", `${recipe.taskId}-guest-smoke-`));
+	// Unix socket paths must fit sockaddr_un even when the checkout path is long.
+	const runtimeRoot = await mkdtemp("/tmp/research-guest-");
+	process.env.TMPDIR = runtimeRoot;
 	const smokePath = join(workspace, "smoke.sh");
 	let vm: VM | undefined;
 	try {
@@ -52,6 +51,7 @@ async function main(): Promise<void> {
 	} finally {
 		await vm?.close();
 		await rm(workspace, { recursive: true, force: true });
+		await rm(runtimeRoot, { recursive: true, force: true });
 	}
 }
 

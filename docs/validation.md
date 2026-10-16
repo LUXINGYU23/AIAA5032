@@ -1,3 +1,9 @@
+# Validation records
+
+The release-cleanup checks below describe the initial published revision. The subsequent
+native coloring contract supersedes its simplified solver and historical graph curves; see
+[the current graph migration validation](../reports/coloring/report.md).
+
 # Release review and validation · 2026-10-16
 
 The release retains three task adapters, one configurable research role and four method families:

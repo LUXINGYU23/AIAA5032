@@ -99,22 +99,59 @@ snapshot, not a distributable installation. Do not edit a snapshot during its ru
 
 ## Graph coloring
 
+The complete native method-directory task is migrated from the pinned source runtime,
+including the upstream baseline/helpers, alternative starting solver, research skill,
+synthetic interface test, public selfcheck and trusted conflict scorer. Algorithms may
+change every Python source file; there is no fixed TabuCol parameter contract.
+
 ```sh
 .venv/bin/python scripts/prepare_coloring.py
-.venv/bin/python -m research_loop.cli run --config configs/coloring_local.json --output runs/coloring
-.venv/bin/python -m research_loop.cli holdout --output runs/coloring
+# Linux evaluator: separate from the Gondolin researcher image.
+docker build -t research-coloring-evaluator:local tasks/coloring/resources/harness/image
+.venv/bin/python scripts/doctor.py --config configs/coloring/full.json
+.venv/bin/python -m research_loop.cli run --config configs/coloring/full.json --output runs/coloring-full
+.venv/bin/python -m research_loop.cli run --config configs/coloring/pure-harness.json --output runs/coloring-pure
 ```
 
-The downloader verifies public RSI-Exam revision `66f54935eaa576e27dae446f74c2ce17875c14da`.
-Development uses pub0–pub2, local holdout pub3–pub4. All five are public; this is not the official
-hidden benchmark. Candidates tune tenure, restart interval, perturbation and initialization of a
-fixed TabuCol solver. Every coloring is independently checked for legal colors and edge conflicts.
-Utility is negative mean conflict fraction under fixed time/step limits.
+Build the coloring Gondolin image using the common image instructions above before launching
+Linux Pi. `configs/data/coloring.lock.json` pins the three required native data/anchor files at RSI-Exam
+revision `66f54935eaa576e27dae446f74c2ce17875c14da`. Data stays under ignored `data/`.
+Five public graphs enter guided workspaces with `selfcheck.py`; **all seven sealed graphs
+are the iterative optimization set**, matching the requested original protocol. Their
+aggregate scores are feedback. They are not an independent holdout; the `holdout` command
+explicitly rejects this native protocol. Sealed graphs and anchor tables never enter Pi.
 
-Linux comparison configs `configs/coloring/full.json` and `pure-harness.json` use 3 guided Pi versus
-1 Pure Harness, with four initializations plus twenty sequential evaluations (24 total). They are
-separate from the 320-score DNA protocol. `configs/coloring_offline.json` is a small generated-graph,
-heuristic engineering smoke test only. Change `agent.num_agents` in a new config to vary instances.
+Each selected method runs in fresh per-graph containers with two cores, 12 GiB, no network,
+read-only source/input, dropped capabilities and 45-second deadlines. Trusted host code
+recounts conflicts and uses the exact upstream clipped floor/best-anchor formula, averaging
+over all seven graphs and rounding the aggregate to six decimals. Invalid individual
+outputs contribute zero; an entirely failed method or infrastructure failure consumes a
+slot but cannot become a GP target. Containers are forcibly removed, including descendants.
+The host never imports candidate code. Container startup is inside the conservative wall cap.
+
+Full uses three persistent Pi instances; Pure Harness uses one, basic tools, and no project
+instructions, skills, specialized tools or BO. It receives all score summaries plus exact
+source for the measured best and two most recent successful methods; guided Pi can page
+any measured method through its task tool. Both submit snapshotted `.tar` method archives
+and use **320 sealed evaluations in 20 batches**: four initializations + twelve in batch one,
+then nineteen batches of sixteen. The same four source methods initialize both runs. Public
+selfchecks are development work, not sealed evaluator calls; their costs are in Pi traces.
+One sealed evaluation covers seven graphs (320 evaluations = 2,240 graph executions).
+
+BO uses a frozen 256-dimensional signed AST source representation and the shared GP/qNEI
+selector. This source-only feature map is a documented course adaptation, not the original
+runtime's model-based multi-view representation. No hidden labels, rationale text or runtime
+outcomes enter features. Pure BO/offline sampling is explicitly a reference-engine seed
+family; Pi can perform unrestricted source edits within the method contract.
+
+`configs/coloring_local.json` uses macOS Seatbelt for an eight-evaluation development run.
+Its evaluator forbids subprocess creation and cannot enforce Linux CPU/memory cgroups;
+parallel candidate solvers require Linux Docker. The macOS Python/NumPy environment also
+need not match the pinned evaluator image, so it is not the benchmark reproduction target.
+`configs/coloring_offline.json` uses small synthetic graphs and no model calls, solely for
+engineering smoke tests. New contract/source identities reject resume of old parameter runs.
+
+See [source mapping](coloring-migration-manifest.json) and [validation status](../reports/coloring/report.md).
 
 ## Real WikiText training
 

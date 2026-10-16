@@ -1,0 +1,9 @@
+{
+  "revision": "66f54935eaa576e27dae446f74c2ce17875c14da",
+  "base_url": "https://huggingface.co/datasets/RSI-Exam/RSI-Exam/resolve/66f54935eaa576e27dae446f74c2ce17875c14da/johnson1991_leighton_graph_coloring/",
+  "files": {
+    "environment/data/visible.json": "588d3225cf3c92b22f44bcfa2a32dba35300cd3669335fff7ee3cecf02b147c8",
+    "tests/heldout/hidden_data.json": "1fa34978e95154f5850b5a2fe782fae37c5fb8494666c10ff350b1686b4b8c13",
+    "tests/heldout/hidden_anchors.json": "a97efe709891270068083be65a0b362b9ef8a5522f1356c4e3df7ed065bad2d4"
+  }
+}

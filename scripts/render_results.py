@@ -107,58 +107,8 @@ def render(root):
     print(f'Validated {sum(map(len, curves.values()))} measurements; wrote {root / "report.md"}')
 
 
-def render_coloring(root):
-    results = json.loads((root / 'results.json').read_text())
-    curves = {key: [] for key in results}
-    with (root / 'evaluations.csv').open() as handle:
-        for row in csv.DictReader(handle):
-            curves[row['group']].append(row)
-    names = {'full': 'Research agents + BO (3 Pi)', 'pure-harness': 'Pure Harness (1 Pi)'}
-    fig, ax = plt.subplots(figsize=(8, 4.8))
-    lines = ['# Graph coloring comparison', '',
-        'Each method uses 4 shared initializations + 20 sequential evaluations (24 total), '
-        'seed 7, DeepSeek Flash with reasoning off. This is separate from the batched DNA comparison.', '',
-        '| Method | Initial conflict fraction | Best conflict fraction ↓ | Local holdout ↓ | API requests |',
-        '|---|---:|---:|---:|---:|']
-    initial = None
-    for key, rows in curves.items():
-        if [int(r['trial']) for r in rows] != list(range(1, 25)):
-            raise ValueError('Expected 24 ordered graph evaluations')
-        current = [(r['candidate_id'], float(r['score'])) for r in rows[:4]]
-        if initial is not None and current != initial:
-            raise ValueError('Shared graph initialization differs')
-        initial = current
-        best = float('inf')
-        for row in rows:
-            best = min(best, float(row['score']))
-            if best != float(row['best_score']):
-                raise ValueError('Graph curve does not match actual measurements')
-        r = results[key]
-        if best != r['final']:
-            raise ValueError('Graph summary differs from actual measurements')
-        ax.step([int(v['trial']) for v in rows], [float(v['best_score']) for v in rows],
-                where='post', label=names[key], linewidth=2)
-        lines.append(f"| {names[key]} | {r['initial']:.8f} | {r['final']:.8f} | {r['holdout']:.8f} | {r['usage']['requests']} |")
-    ax.set(xlabel='Actual evaluations (initialization included)', ylabel='Best mean conflict fraction', xlim=(1,24))
-    ax.grid(alpha=.2); ax.legend(); fig.tight_layout()
-    for extension in ('png','pdf'):
-        fig.savefig(root / f'comparison.{extension}', dpi=180)
-    plt.close(fig)
-    lines += ['', '![Graph evaluation curves](comparison.png)', '',
-        'Three development and two holdout graphs are all public. The local holdout is not the '
-        'official hidden benchmark and is not fed back into search. Both solutions retain nonzero '
-        'conflicts. Agent count and API cost differ; this single seed does not isolate a causal '
-        'effect of task guidance. No graph-only BO run was performed.', '',
-        'Launch templates: `configs/coloring/{full,pure-harness}.json`. '
-        '[Recorded configs, costs and audits](results.json); [48 actual evaluations](evaluations.csv). '
-        'Regenerate with `make report`. See [task setup](../../docs/tasks.md).', '']
-    (root / 'report.md').write_text('\n'.join(lines))
-    print(f'Validated 48 graph measurements; wrote {root / "report.md"}')
-
-
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--task', choices=['sequence', 'coloring'], default='sequence')
     parser.add_argument('--directory', type=Path)
     args = parser.parse_args()
-    (render if args.task == 'sequence' else render_coloring)(args.directory or Path('reports') / args.task)
+    render(args.directory or Path('reports/sequence'))

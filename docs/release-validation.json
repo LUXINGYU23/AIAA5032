@@ -52,5 +52,7 @@
     "changes_since_integration_validation": "Whitespace normalization only in runtime source; README clone/figure links, environment ignore rules and CSV line endings updated. Numeric measurements unchanged.",
     "python_unit_passed": 53,
     "node_passed": 71
-  }
+  },
+  "scope": "Historical initial release 0a27994, before native coloring migration",
+  "current_coloring_validation": "reports/coloring/validation.json"
 }

@@ -1,0 +1,130 @@
+{
+  "schema": "research-loop.coloring-migration.v1",
+  "sources": {
+    "research-runtime": {
+      "repository": "https://github.com/LUXINGYU23/BGRSI",
+      "commit": "847e39a20cda9a3af67d4f974f5bce61327fbcab"
+    },
+    "rsi-exam": {
+      "repository": "https://huggingface.co/datasets/RSI-Exam/RSI-Exam",
+      "revision": "66f54935eaa576e27dae446f74c2ce17875c14da",
+      "case": "johnson1991_leighton_graph_coloring"
+    }
+  },
+  "files": [
+    {
+      "source_group": "research-runtime",
+      "source_file": "runtime/src/bgrsi/tasks/rsi_exam/resources/cases/johnson1991_leighton_graph_coloring/researcher/AGENTS.md",
+      "source_sha256": "5edb0d25c41a30296ed10d1b9c9904732450c0e75957dd49f3ccd5122ee2b1c5",
+      "destination": "tasks/coloring/AGENTS.md",
+      "destination_sha256": "12040711ec84646042e3d9d1c533f2312a2362d68e0d5004225027fcad75a710",
+      "adaptation": "Single research_agent role; common archive submission and measured-source tool."
+    },
+    {
+      "source_group": "research-runtime",
+      "source_file": "runtime/src/bgrsi/tasks/rsi_exam/resources/cases/johnson1991_leighton_graph_coloring/researcher/skills/research-coloring/SKILL.md",
+      "source_sha256": "4b8cd91a42e585515b7a40a3a9c5c0396c195696b09c92ce06a889f6958fbe51",
+      "destination": "tasks/coloring/skills/research-coloring/SKILL.md",
+      "destination_sha256": "938c97cab4d9cc5961750bfea17b0a9a633dcbcba70c539579f703c70e14a15d",
+      "adaptation": "Retain algorithm research guidance; use common research-method and controller-owned scoring."
+    },
+    {
+      "source_group": "research-runtime",
+      "source_file": "runtime/src/bgrsi/tasks/rsi_exam/resources/cases/johnson1991_leighton_graph_coloring/initial_solver.py",
+      "source_sha256": "a5cce8c0fa691bae1d68ab108d97283095d55e108247a7d875f288d7493e4e0f",
+      "destination": "tasks/coloring/workspace/initial_solver.py",
+      "destination_sha256": "a5cce8c0fa691bae1d68ab108d97283095d55e108247a7d875f288d7493e4e0f",
+      "adaptation": "Exact alternative starting solver."
+    },
+    {
+      "source_group": "research-runtime",
+      "source_file": "runtime/src/bgrsi/tasks/rsi_exam/resources/cases/johnson1991_leighton_graph_coloring/test_candidate.py",
+      "source_sha256": "b19b6e3f788b948d43301b32efd8eb5e759ee80d792a99aeada5af0e216a5886",
+      "destination": "tasks/coloring/tests/test_candidate.py",
+      "destination_sha256": "a875e244a5c85b25419179a0098ec3d6474838150c913d0df35da5bafd640233",
+      "adaptation": "Neutral RESEARCH_CANDIDATE_DIR environment name."
+    },
+    {
+      "source_group": "rsi-exam",
+      "source_file": "environment/methods/main/solver.py",
+      "source_sha256": "f50c271a368285fda1cc40ce78a434fc6b4eb59328cfa936e4a92ce8ec9fc89c",
+      "destination": "tasks/coloring/workspace/methods/main/solver.py",
+      "destination_sha256": "f50c271a368285fda1cc40ce78a434fc6b4eb59328cfa936e4a92ce8ec9fc89c",
+      "adaptation": "Exact public baseline."
+    },
+    {
+      "source_group": "rsi-exam",
+      "source_file": "environment/methods/main/gc_lib.py",
+      "source_sha256": "ea8226918c7cb15f8b365a244b882bc35f2b2fd332e16f439e79fa000a587b58",
+      "destination": "tasks/coloring/workspace/methods/main/gc_lib.py",
+      "destination_sha256": "ea8226918c7cb15f8b365a244b882bc35f2b2fd332e16f439e79fa000a587b58",
+      "adaptation": "Exact public helpers."
+    },
+    {
+      "source_group": "rsi-exam",
+      "source_file": "environment/selfcheck.py",
+      "source_sha256": "852422fc097e5af46cbafbe7a45eb6139a5ead82a58aacb24928e397f09f8542",
+      "destination": "tasks/coloring/workspace/selfcheck.py",
+      "destination_sha256": "852422fc097e5af46cbafbe7a45eb6139a5ead82a58aacb24928e397f09f8542",
+      "adaptation": "Exact public development selfcheck."
+    },
+    {
+      "source_group": "rsi-exam",
+      "source_file": "instruction.md",
+      "source_sha256": "64af09ba98dd6bd4dfd5d34724548ae616d6d98d46dec7b5f141b6766ae6c2f0",
+      "destination": "tasks/coloring/workspace/UPSTREAM.md",
+      "destination_sha256": "64af09ba98dd6bd4dfd5d34724548ae616d6d98d46dec7b5f141b6766ae6c2f0",
+      "adaptation": "Exact upstream task instructions; runtime protocol clarified in TASK.md."
+    },
+    {
+      "source_group": "rsi-exam",
+      "source_file": "tests/heldout/source_evaluate.py",
+      "source_sha256": "c0863b584fa9e3b6858c3eb40bd0d35b236052470caf328c2dfe6175d8bd10cb",
+      "destination": "tasks/coloring/evaluator/scoring.py",
+      "destination_sha256": "58556263bfd397df7f021246845051f3e9f69835690e7bbf68ae70bf158c0944",
+      "adaptation": "Preserve validation/normalization functions; anchors passed as trusted data, remove path/CLI wrapper."
+    },
+    {
+      "source_group": "rsi-exam",
+      "source_file": "tests/child_solve.py",
+      "source_sha256": "9f3962af9d0f12185db53015ebf3dc73463741dafece4912435c7f4fbc4db4ca",
+      "destination": "tasks/coloring/evaluator/child.py",
+      "destination_sha256": "90b58984b30f9f33f4f5229c33c2df49f2a10a882ffcbf2ce7eb519a7eb54f39",
+      "adaptation": "Preserve one-instance import/solve protocol; add output/file-descriptor limits. Parent owns sandbox/deadlines."
+    },
+    {
+      "source_group": "rsi-exam",
+      "source_file": "LICENSE",
+      "source_sha256": "6eb041a70715936dd5ec1603c79b5e189ab8437532e7f8d6128fb6fad675b116",
+      "destination": "tasks/coloring/UPSTREAM_LICENSE",
+      "destination_sha256": "6eb041a70715936dd5ec1603c79b5e189ab8437532e7f8d6128fb6fad675b116",
+      "adaptation": "Exact MIT license notice."
+    },
+    {
+      "source_group": "research-runtime",
+      "source_file": "runtime/src/bgrsi/tasks/rsi_exam/programs.py",
+      "source_sha256": "e4c4b029242e38b404a325e7efc4f689bcbe56a7c88f29a245ac13b7edccee81",
+      "destination": "research_loop/tasks/coloring.py",
+      "destination_sha256": "711656456f6acece33faa64bf516abf0702820fc330419535c7bea89e365c057",
+      "adaptation": "Safe method archive admission and metadata-independent source identity; adapt to shared Task and frozen AST features."
+    },
+    {
+      "source_group": "research-runtime",
+      "source_file": "runtime/src/bgrsi/tasks/rsi_exam/case_specs/graph_coloring.py",
+      "source_sha256": "04a80eb804638c9345d59b07d2c535f65dcdcb143ec2e10e60ab968152c97cba",
+      "destination": "research_loop/tasks/coloring_execution.py",
+      "destination_sha256": "dcd33fd795a6cac0dc61272bc7aaf24a0efb13fdbe2f2d7c1443c44aef4ef831",
+      "adaptation": "Task limits (2 CPUs, 12 GiB, 45 seconds per graph); isolated Docker execution with trusted scoring and no role services."
+    }
+  ],
+  "intentional_adaptations": [
+    "Only configurable research_agent instances; no policy or guide roles.",
+    "Existing common runner owns batches, budget and recovery.",
+    "Source-only signed AST features replace upstream model-based representation; no LLM in task modules.",
+    "All seven sealed graphs are optimization feedback by explicit user choice; no independent holdout.",
+    "Five public graphs/native selfcheck are development resources; public work is separate from 320 sealed method evaluations.",
+    "A wholly failed method consumes budget and is excluded from GP targets; individual failed graphs retain native zero contributions.",
+    "Docker startup is included in the conservative per-graph wall deadline.",
+    "macOS developer backend disallows subprocesses and is not resource-equivalent to Linux."
+  ]
+}

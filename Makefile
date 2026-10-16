@@ -29,4 +29,3 @@ images:
 
 report:
 	$(PYTHON) scripts/render_results.py
-	$(PYTHON) scripts/render_results.py --task coloring
