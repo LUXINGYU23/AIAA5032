@@ -16,6 +16,8 @@ def main():
     campaign.add_argument("--stop-after", type=int)
     campaign.add_argument("--disable-token-limit", action="store_true",
                           help="Disable the campaign's cumulative token threshold; keep counting usage")
+    campaign.add_argument("--evaluation-workers", type=int,
+                          help="Concurrent isolated coloring evaluations; persisted across resume")
     campaign.add_argument("--method", choices=METHODS)
     campaign.add_argument("--seed", type=int)
     campaign.add_argument("--budget", type=int)
@@ -32,7 +34,7 @@ def main():
         if getattr(args, key) is not None:
             config[key] = getattr(args, key)
     state = run(config, args.output, resume=args.resume, stop_after=args.stop_after,
-                disable_token_limit=args.disable_token_limit)
+                disable_token_limit=args.disable_token_limit, evaluation_workers=args.evaluation_workers)
     print(json.dumps({"status": state["status"], "output": str(args.output.resolve())}))
     if state["status"] not in {"completed", "paused"}:
         raise SystemExit(2)

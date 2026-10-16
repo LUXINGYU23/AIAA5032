@@ -29,7 +29,7 @@ def campaign(group):
         else:
             r['selection'] = 'agent'
         rounds.append(r)
-    return {'status': 'completed', 'pending': None, 'config': config,
+    return {'status': 'completed', 'pending': {}, 'config': config,
             'observations': observations, 'initial': [o['candidate'] for o in observations[:4]],
             'rounds': rounds, 'source': {'sha256': 'fixture'}, 'task': {}, 'identity': 'fixture',
             'seconds': 320., 'gp_seconds': 0., 'agent_usage': {}}

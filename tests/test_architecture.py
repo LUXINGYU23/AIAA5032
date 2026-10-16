@@ -2,6 +2,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
+from threading import Barrier, Lock
 
 import numpy as np
 import pytest
@@ -9,7 +10,7 @@ import pytest
 from research_loop.pi_agent import PiResearchAgent
 from research_loop.harness.client import HarnessError
 from research_loop.runner import run, validate_config
-from research_loop.storage import write_json
+from research_loop.storage import read_json, write_json
 from research_loop.tasks.sequence import SequenceTask
 from research_loop.tasks.training_reference import render_trainer
 
@@ -28,7 +29,7 @@ class Result:
     (True, 2, 'request budget exhausted'),
 ])
 def test_token_override_bypasses_only_total_token_threshold(tmp_path, monkeypatch, disabled, requests, error):
-    state = {'config': {}, 'token_limit_disabled': disabled,
+    state = {'config': {}, 'observations': [], 'token_limit_disabled': disabled,
              'agent_usage': {'requests': requests, 'total_tokens': 10}}
     worker = PiResearchAgent({'max_total_tokens': 10, 'max_requests': 2}, None, state, lambda: None, tmp_path)
     def client(_):
@@ -48,6 +49,7 @@ def test_one_role_with_variable_isolated_instances(tmp_path, monkeypatch):
     calls = []
     rng = np.random.default_rng(190)
     generated = {o["candidate"]["id"] for o in state["observations"]}
+    barrier, generation_lock = Barrier(3), Lock()
 
     def client(instance):
         root = tmp_path / "pi" / instance
@@ -56,12 +58,14 @@ def test_one_role_with_variable_isolated_instances(tmp_path, monkeypatch):
         def run_turn(turn, submission_validator):
             message = json.loads(turn.message)
             calls.append(message)
+            barrier.wait(timeout=5)
             rows = []
-            while len(rows) < message['count']:
-                candidate = task.sample(rng)
-                if candidate.id not in generated:
-                    rows.append({'payload':candidate.payload,'rationale':'test hypothesis'})
-                    generated.add(candidate.id)
+            with generation_lock:
+                while len(rows) < message['count']:
+                    candidate = task.sample(rng)
+                    if candidate.id not in generated:
+                        rows.append({'payload':candidate.payload,'rationale':'test hypothesis'})
+                        generated.add(candidate.id)
             submission = {"candidates": rows}
             validation = submission_validator(SimpleNamespace(submission=submission, artifacts=()))
             assert not validation.errors
@@ -72,12 +76,47 @@ def test_one_role_with_variable_isolated_instances(tmp_path, monkeypatch):
     excluded = {o["candidate"]["id"] for o in state["observations"]}
     pool = worker.propose(8, excluded)
     assert len(pool) == len({c.id for c in pool}) == 8
-    assert [m["count"] for m in calls] == [3, 3, 2]
+    assert sorted(m["count"] for m in calls) == [2, 3, 3]
     assert {m["role"] for m in calls} == {"research_agent"}
     assert len({m["instance"] for m in calls}) == 3
-    assert [len(m["already_proposed"]) for m in calls] == [0, 3, 6]
+    assert [len(m["already_proposed"]) for m in calls] == [0, 0, 0]
+    assert {len(m['history_summary']) for m in calls} == {4}
     assert [c.id for c in worker.propose(8, excluded)] == [c.id for c in pool]
     assert len(calls) == 3  # Completed instance batches are recovered without model replay.
+
+
+def test_concurrent_proposals_repair_collisions_before_admission(tmp_path,monkeypatch):
+    task=SequenceTask({'kind':'sequence','oracle':'demo'})
+    initial=task.initial(np.random.default_rng(0))
+    history=[{'candidate':c.record(),'utility':-1.,'status':'ok','seconds':0.,'metrics':{}} for c in initial]
+    state={'identity':'test','config':{},'observations':history,
+           'agent_usage':{'requests':0,'total_tokens':0,'seconds':0.}}
+    worker=PiResearchAgent({'num_agents':3},task,state,lambda:write_json(tmp_path/'checkpoint.json',state),tmp_path)
+    rng=np.random.default_rng(19);excluded={c.id for c in initial};unique=[]
+    while len(unique)<12:
+        c=task.sample(rng)
+        if c.id not in excluded:
+            unique.append(c);excluded.add(c.id)
+    barrier=Barrier(3);repairs=[]
+    def client(name):
+        root=tmp_path/'pi'/name
+        write_json(root/'sessions'/name/'session-binding.json',{})
+        def turn(request,submission_validator):
+            number=int(name[-3:])-1;needed=json.loads(request.message)['count']
+            rows=[{'payload':c.payload,'rationale':'test'} for c in [unique[0],*unique[1+number*3:3+number*3]][:needed]]
+            barrier.wait(timeout=5)
+            submission={'candidates':rows}
+            answer=submission_validator(SimpleNamespace(submission=submission,artifacts=()))
+            if answer.errors:
+                repairs.append(name);rows[0]={'payload':unique[9+number].payload,'rationale':'repaired duplicate'}
+                assert not submission_validator(SimpleNamespace(submission=submission,artifacts=())).errors
+            return Result(submission,{'providerCalls':1})
+        return SimpleNamespace(config=SimpleNamespace(artifact_root=root),execution_state='ready',run_turn=turn)
+    monkeypatch.setattr(worker,'_client',client)
+    pool=worker.propose(8,{c.id for c in initial})
+    assert len(pool)==len({c.id for c in pool})==8
+    assert len(repairs)==2
+    assert read_json(tmp_path/'checkpoint.json')['agent_usage']['requests']==3
 
 
 @pytest.mark.parametrize("number", [0, 9, 1.5, True])

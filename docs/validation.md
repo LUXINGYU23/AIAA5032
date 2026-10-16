@@ -1,5 +1,29 @@
 # Validation records
 
+## Concurrent scheduling validation (2026-10-16)
+
+The concurrent Pi adapter and coloring evaluator passed **85 Python tests on macOS**,
+including all 17 real Pi runtime scenarios against a local model fixture. Three-instance
+scenarios synchronize their first model calls with a barrier, so serial execution cannot
+pass. Coloring batch scenarios use 16 evaluator workers and resume a partially committed
+batch. Unit tests also cover overlapping evaluations, out-of-order completion, concurrent
+proposal collisions, failure charging, adoption of durable receipts and reconstruction of
+a missing batch posterior without repeating evaluator calls.
+
+On H20/Linux, **67 unit tests passed, one platform-specific test skipped**, and all
+**five actual Gondolin/Pi coloring scenarios passed**, including 16-worker Docker evaluation.
+These engineering checks use local model responses and explicit fixture graphs; they do
+not spend paid API calls or establish native coloring quality. The runtime source hash is
+`c55e437a5490e17cdc0fe58aa8e295efa3e8865461b2cb122cc2ebbd60d080bf`.
+
+The running native comparison was switched at safe checkpoints retaining Full's first
+32 observations and Pure Harness's first 65 observations byte-for-byte as records. Config,
+initial candidates, RNG, campaign identity and previously sealed selections were preserved.
+Only three host runtime files changed; task source features, scoring, data and per-graph
+resource caps remained identical. The one-time source/execution amendments are retained in
+the run ledger and must accompany the final report. Older scalar-pending snapshots require
+an explicit audited operational conversion; the runtime does not silently migrate them.
+
 The release-cleanup checks below describe the initial published revision. The subsequent
 native coloring contract supersedes its simplified solver and historical graph curves; see
 [the current graph migration validation](../reports/coloring/report.md).

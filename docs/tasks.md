@@ -109,8 +109,8 @@ change every Python source file; there is no fixed TabuCol parameter contract.
 # Linux evaluator: separate from the Gondolin researcher image.
 docker build -t research-coloring-evaluator:local tasks/coloring/resources/harness/image
 .venv/bin/python scripts/doctor.py --config configs/coloring/full.json
-.venv/bin/python -m research_loop.cli run --config configs/coloring/full.json --output runs/coloring/full --disable-token-limit
-.venv/bin/python -m research_loop.cli run --config configs/coloring/pure-harness.json --output runs/coloring/pure-harness --disable-token-limit
+.venv/bin/python -m research_loop.cli run --config configs/coloring/full.json --output runs/coloring/full --disable-token-limit --evaluation-workers 16
+.venv/bin/python -m research_loop.cli run --config configs/coloring/pure-harness.json --output runs/coloring/pure-harness --disable-token-limit --evaluation-workers 16
 ```
 
 Build the coloring Gondolin image using the common image instructions above before launching
@@ -132,6 +132,13 @@ The host never imports candidate code. Container startup is inside the conservat
 Both groups use DeepSeek Flash, thinking off, and seed 7. Equal sealed-evaluation budgets
 do not equalize Pi/API or public-development compute. The campaigns may run concurrently
 if the server has sufficient spare CPU and memory; GPUs are not used by this task.
+The three Full Pi instances propose concurrently. `--evaluation-workers 16` evaluates up
+to 16 selected methods concurrently inside a sealed batch; Pure Harness uses the same
+evaluation concurrency. Each method still runs its seven graphs sequentially. Two groups
+can therefore use up to 64 CPU cores and 384 GiB of combined evaluator memory limits.
+Provide sufficient spare resources rather than changing each graph's resource cap. BO
+receives the new observations only after the whole batch completes. Worker count persists
+on resume; the same flag can explicitly change it while retaining the evaluation ledger.
 
 After **both** campaigns complete, export only curated measurements and costs:
 

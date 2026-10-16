@@ -17,7 +17,7 @@ def require(condition, message):
 
 def audit(state, group):
     config, observations = state['config'], state['observations']
-    require(state['status'] == 'completed' and state['pending'] is None,
+    require(state['status'] == 'completed' and not state['pending'],
             f'{group}: campaign is not complete')
     require(config['budget'] == len(observations) == 320 and config['batch_size'] == 16,
             f'{group}: expected 320 charged evaluations in batches of 16')
@@ -99,6 +99,8 @@ def audit(state, group):
                'token_limit_disabled': state.get('token_limit_disabled', False),
                'budget_changes': state.get('budget_changes', []),
                'source_amendments': state.get('source_amendments', []),
+               'evaluation_workers': state.get('evaluation_workers', 1),
+               'execution_changes': state.get('execution_changes', []),
                'batches_audited': len(batches),
                'recorded_graph_executions': sum(len(o['metrics']['execution']) for o in valid),
                'recorded_graph_timeouts': sum(r['timed_out'] for o in valid for r in o['metrics']['execution'])}
@@ -228,6 +230,12 @@ def render(root):
                   'the campaigns. Token usage remains fully counted. `budget_changes` and '
                   '`source_amendments` in results.json retain the operational changes; the '
                   '320-evaluation limit, candidates, selector and evaluator were preserved.', '']
+    if any(r.get('evaluation_workers',1)>1 for r in results.values()):
+        lines += ['Evaluation concurrency was enabled during the campaigns. `execution_changes` '
+                  'records its exact evaluation boundary; previous scores were retained. Subsequent '
+                  'Pi instances propose concurrently and each selected batch runs up to the recorded '
+                  'number of independent evaluator workers. Per-graph resource caps and the '
+                  'batch-end GP update rule remain the same.', '']
     (root/'report.md').write_text('\n'.join(lines))
 
 

@@ -5,6 +5,8 @@ import csv
 import json
 import math
 import time
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -99,18 +101,20 @@ def validate_config(config):
         raise ValueError("plain Pi requires agent_only, one instance and a pool equal to batch_size")
 
 
-def run(config, output, *, resume=False, stop_after=None, disable_token_limit=False):
+def run(config, output, *, resume=False, stop_after=None, disable_token_limit=False, evaluation_workers=None):
     validate_config(config)
     output = Path(output).resolve()
     with run_lock(output):
         if config.get('method') == 'official':
+            if evaluation_workers is not None:
+                raise ValueError('official optimizers own their evaluation scheduling')
             if disable_token_limit:
                 raise ValueError('official optimizers do not use model token limits')
             if stop_after is not None:
                 raise ValueError('official optimizers use the hard evaluation budget; partial pause is unsupported')
             return _run_reference(config, output, resume=resume)
         return _run(config, output, resume=resume, stop_after=stop_after,
-                    disable_token_limit=disable_token_limit)
+                    disable_token_limit=disable_token_limit, evaluation_workers=evaluation_workers)
 
 
 def _run_reference(config, output, *, resume):
@@ -212,7 +216,30 @@ def _run_reference(config, output, *, resume):
     return state
 
 
-def _run(config, output, *, resume, stop_after, disable_token_limit):
+def _evaluate(task, candidate, workdir, prediction, annotations):
+    workdir.mkdir(parents=True,exist_ok=True)
+    started = time.monotonic()
+    started_at = datetime.now(timezone.utc).isoformat()
+    try:
+        utility, metrics = task.evaluate(candidate, workdir)
+        if not math.isfinite(utility):
+            raise ValueError('evaluation returned nonfinite utility')
+        observation = Observation(candidate.record(),'ok',float(utility),metrics)
+    except Exception as exc:
+        observation = Observation(candidate.record(),'failed',None,error=f'{type(exc).__name__}: {exc}')
+    observation.seconds = time.monotonic()-started
+    record = observation.record()
+    record.update(started_at=started_at,finished_at=datetime.now(timezone.utc).isoformat())
+    if annotations:
+        record['research_annotations'] = annotations
+    if prediction is not None and observation.status == 'ok':
+        record['prediction_before_evaluation'] = prediction
+        record['prediction_error'] = observation.utility-prediction['mean']
+    write_json(workdir/'observation.json',record)
+    return record
+
+
+def _run(config, output, *, resume, stop_after, disable_token_limit, evaluation_workers):
     task = make_task(config["task"])
     source = source_identity()
     identity = digest({"config": config, "task": task.identity(), "schema": 1})
@@ -232,9 +259,19 @@ def _run(config, output, *, resume, stop_after, disable_token_limit):
             raise ValueError("cannot resume a nonexistent run")
         state = {"identity": identity, "config": config, "task": task.identity(), "source": source,
                  "observations": [], "rounds": [], "initial": [c.record() for c in task.initial(rng)],
-                 "agent_traces": [], "pending": None, "status": "running", "seconds": 0.,
+                 "agent_traces": [], "pending": {}, "status": "running", "seconds": 0.,
                  "agent_usage": {"requests": 0, "total_tokens": 0, "prompt_tokens": 0,
                                  "completion_tokens": 0, "seconds": 0.}, "gp_seconds": 0.}
+    workers = state.get('evaluation_workers', 1) if evaluation_workers is None else evaluation_workers
+    if type(workers) is not int or not 1 <= workers <= config.get('batch_size', 1):
+        raise ValueError('evaluation_workers must be between 1 and batch_size')
+    if workers > 1 and config['task']['kind'] != 'coloring':
+        raise ValueError('parallel evaluation requires the isolated coloring task')
+    if workers != state.get('evaluation_workers', 1):
+        state.setdefault('execution_changes', []).append({
+            'change': 'evaluation_workers', 'before': state.get('evaluation_workers', 1),
+            'after': workers, 'evaluations': len(state['observations'])})
+    state['evaluation_workers'] = workers
     started = time.monotonic()
     if disable_token_limit and not state.get('token_limit_disabled', False):
         state['token_limit_disabled'] = True
@@ -252,17 +289,23 @@ def _run(config, output, *, resume, stop_after, disable_token_limit):
         state["seconds"] = prior_seconds + time.monotonic() - started
         write_json(path, state)
 
-    if state["pending"] is not None:
-        pending = state["pending"]
-        result_path = output / "trials" / f'{pending["index"]:04d}' / "observation.json"
+    if len(state['observations'])+len(state['pending']) > config['budget']:
+        raise ValueError('reserved evaluations exceed the campaign budget')
+    for key in sorted(state['pending'], key=int):
+        pending = state['pending'][key]
+        if pending['index'] != len(state['observations']):
+            raise ValueError('noncontiguous evaluation reservations')
+        result_path = output/'trials'/f"{pending['index']:04d}"/'observation.json'
         if result_path.exists():
             observation = read_json(result_path)
+            if observation['candidate']['id'] != pending['candidate']['id']:
+                raise ValueError('evaluation receipt does not match reservation')
         else:
-            observation = Observation(pending["candidate"], "interrupted", None,
-                                      error="unknown evaluation outcome; budget charged, no automatic repeat").record()
+            observation = Observation(pending['candidate'], 'interrupted', None,
+                error='unknown evaluation outcome; budget charged, no automatic repeat').record()
             write_json(result_path, observation)
-        state["observations"].append(observation)
-        state["pending"] = None
+        state['observations'].append(observation)
+    state['pending'] = {}
     save()
     method = config.get("method", "agent_bo")
     batch_size = config.get("batch_size", 1)
@@ -279,30 +322,82 @@ def _run(config, output, *, resume, stop_after, disable_token_limit):
         gp.fit(state["observations"])
         return gp
 
+    def finish_batch():
+        if method == 'agent_only' or len(state['observations']) < 4:
+            return
+        if not any(o['status'] == 'ok' for o in state['observations'][:4]):
+            return
+        record = state['rounds'][-1] if state['rounds'] else None
+        if record is not None and (len(state['observations']) != record['batch_end'] or 'gp_after' in record):
+            return
+        if record is None and 'gp' in state:
+            return
+        gp_started = time.monotonic()
+        fitted_gp()
+        state['gp'] = gp.state()
+        if record is not None:
+            record['gp_after'] = gp.state()
+            probe = [Candidate(c['payload'], c['features'], c['rationale']) for c in record['candidates']]
+            record['predictions_after'] = gp.rank(probe)
+        state['gp_seconds'] += time.monotonic()-gp_started
+        save()
+
+    def evaluate_batch(rows, predictions, annotations):
+        next_index = len(state['observations'])
+        end = next_index+len(rows)
+        row_by_index = dict(zip(range(next_index, end), rows))
+        active = {}
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            while next_index < end or active:
+                while next_index < end and len(active) < workers:
+                    if state['seconds'] >= config.get('wall_seconds',3600):
+                        next_index = end
+                        break
+                    row = row_by_index[next_index]
+                    candidate = task.admit(row['payload'], row['rationale'])
+                    state['pending'][str(next_index)] = {'index':next_index,'candidate':candidate.record()}
+                    save()  # A durable reservation always precedes dispatch.
+                    future = executor.submit(_evaluate, task, candidate,
+                        output/'trials'/f'{next_index:04d}', predictions.get(candidate.id),
+                        annotations.get(candidate.id))
+                    active[future] = next_index
+                    next_index += 1
+                if not active:
+                    break
+                done, _ = wait(active, return_when=FIRST_COMPLETED)
+                for future in done:
+                    completed_index = active.pop(future)
+                    future.result()  # The worker persisted its receipt before completing.
+                    state['pending'][str(completed_index)]['result_ready'] = True
+                while str(len(state['observations'])) in state['pending']:
+                    index = len(state['observations'])
+                    if not state['pending'][str(index)].get('result_ready'):
+                        break
+                    result_path = output/'trials'/f'{index:04d}'/'observation.json'
+                    observation = read_json(result_path)
+                    if observation['candidate']['id'] != state['pending'][str(index)]['candidate']['id']:
+                        raise ValueError('evaluation receipt does not match reservation')
+                    state['observations'].append(observation)
+                    del state['pending'][str(index)]
+                    print(json.dumps({'trial': index+1, 'status':observation['status'],
+                                      'utility':observation['utility'], 'method':method}),flush=True)
+                save()
+        finish_batch()
+
+    finish_batch()  # A crash may have persisted the last receipt before the batch posterior.
     try:
         while len(state["observations"]) < limit:
             if state["seconds"] >= config.get("wall_seconds", 3600):
                 state["status"] = "wall_budget_exhausted"
                 break
             index = len(state["observations"])
-            if index < 4:
-                row = state["initial"][index]
-                chosen = task.admit(row["payload"], row["rationale"])
-                prediction = None
-            else:
+            if index >= 4:
                 if method != "agent_only" and not any(o["status"] == "ok" for o in state["observations"][:4]):
                     state["status"] = "initialization_failed"
                     state["error"] = "no valid initial evaluation; GP cannot be initialized"
                     break
                 excluded = {o["candidate"]["id"] for o in state["observations"]}
-                # Reuse a sealed decision after a clean pause before evaluator dispatch.
-                if state["rounds"] and state["rounds"][-1]["trial_index"] <= index < state["rounds"][-1].get("batch_end", state["rounds"][-1]["trial_index"] + 1):
-                    round_record = state["rounds"][-1]
-                    selected_id = round_record.get("selected_ids", [round_record["selected"]])[index-round_record["trial_index"]]
-                    row = next(c for c in round_record["candidates"] if c["id"] == selected_id)
-                    chosen = task.admit(row["payload"], row["rationale"])
-                    prediction = next((p for p in round_record["predictions"] if p["id"] == chosen.id), None)
-                else:
+                if not (state['rounds'] and state['rounds'][-1]['trial_index'] <= index < state['rounds'][-1]['batch_end']):
                     count = min(batch_size - index % batch_size, config.get("budget", 12) - index)
                     parent = None
                     if method == "bo":
@@ -335,62 +430,35 @@ def _run(config, output, *, resume, stop_after, disable_token_limit):
                         else:
                             selected_ids, acquisition = gp.select_batch(pool, count, seed=config.get("seed", 0) + index,
                                                                         mc_samples=config.get("mc_samples", 512))
-                        chosen = next(c for c in pool if c.id == selected_ids[0])
-                    elif method == "agent_only":
-                        chosen = pool[0]
                     else:
-                        chosen = next(c for c in pool if c.id == rankings[0]["id"])
-                    if acquisition is None:
-                        selected_ids = [c.id for c in pool[:count]] if method == "agent_only" else [chosen.id]
-                    prediction = next((p for p in rankings if p["id"] == chosen.id), None)
+                        selected_ids = ([c.id for c in pool[:count]] if method == 'agent_only'
+                                        else [rankings[0]['id']])
                     if method != "agent_only":
                         state["gp_seconds"] += time.monotonic() - gp_started
                     state["rounds"].append({"trial_index": index, "history_size": index,
                         "candidates": [c.record() for c in pool], "predictions": rankings,
-                        "selected": chosen.id, **({"gp_before": gp.state()} if method != "agent_only" else {"selection": "agent"})})
+                        "selected": selected_ids[0], **({"gp_before": gp.state()} if method != "agent_only" else {"selection": "agent"})})
                     if occurrences is not None:
                         state['rounds'][-1]['proposal_occurrences'] = occurrences
-                    if batch_size > 1:
-                        state["rounds"][-1].update({"selected_ids": selected_ids, "batch_end": index + count,
-                                                  "acquisition": acquisition, "parent_id": None if parent is None else parent["id"]})
+                    state['rounds'][-1].update({'selected_ids':selected_ids,'batch_end':index+count,
+                        'acquisition':acquisition,'parent_id':None if parent is None else parent['id']})
                     save()
-            workdir = output / "trials" / f"{index:04d}"
-            workdir.mkdir(parents=True, exist_ok=True)
-            state["pending"] = {"index": index, "candidate": chosen.record()}
-            save()  # Reserve one evaluation before dispatch, including failure/timeout.
-            evaluation_started = time.monotonic()
-            try:
-                utility, metrics = task.evaluate(chosen, workdir)
-                if not math.isfinite(utility):
-                    raise ValueError("evaluation returned nonfinite utility")
-                observation = Observation(chosen.record(), "ok", float(utility), metrics)
-            except Exception as exc:
-                observation = Observation(chosen.record(), "failed", None,
-                                          error=f"{type(exc).__name__}: {exc}")
-            observation.seconds = time.monotonic() - evaluation_started
-            record = observation.record()
-            if index >= 4 and state['rounds'][-1].get('proposal_occurrences'):
-                record['research_annotations'] = [(json.loads(c['rationale']) if config.get('agent',{}).get('research_profile') == 'comprehensive' else {'rationale':c['rationale']}) for c in state['rounds'][-1]['proposal_occurrences'] if c['id'] == chosen.id]
-            if prediction is not None and observation.status == "ok":
-                record["prediction_before_evaluation"] = prediction
-                record["prediction_error"] = observation.utility - prediction["mean"]
-            write_json(workdir / "observation.json", record)
-            state["observations"].append(record)
-            state["pending"] = None
-            batch_finished = index < 4 or index + 1 == state["rounds"][-1].get("batch_end", index + 1)
-            if method != "agent_only" and batch_finished and len(state["observations"]) >= 4 and any(o["status"] == "ok" for o in state["observations"][:4]):
-                gp_started = time.monotonic()
-                fitted_gp()
-                state["gp_seconds"] += time.monotonic() - gp_started
-                state["gp"] = gp.state()
-                if index >= 4:
-                    state["rounds"][-1]["gp_after"] = gp.state()
-                    probe = [Candidate(c["payload"], c["features"], c["rationale"])
-                             for c in state["rounds"][-1]["candidates"]]
-                    state["rounds"][-1]["predictions_after"] = gp.rank(probe)
-            save()
-            print(json.dumps({"trial": index + 1, "status": observation.status,
-                              "utility": observation.utility, "method": method}), flush=True)
+            if index < 4:
+                rows = state['initial'][index:min(4,limit)]
+                predictions, annotations = {}, {}
+            else:
+                record = state['rounds'][-1]
+                end = min(record['batch_end'],limit)
+                by_id = {c['id']:c for c in record['candidates']}
+                selected = record['selected_ids'][index-record['trial_index']:end-record['trial_index']]
+                rows = [by_id[key] for key in selected]
+                predictions = {p['id']:p for p in record['predictions']}
+                annotations = {}
+                for c in record.get('proposal_occurrences',[]):
+                    note = (json.loads(c['rationale']) if config.get('agent',{}).get('research_profile') == 'comprehensive'
+                            else {'rationale':c['rationale']})
+                    annotations.setdefault(c['id'],[]).append(note)
+            evaluate_batch(rows,predictions,annotations)
         if len(state["observations"]) >= config.get("budget", 12):
             state["status"] = "completed"
         elif len(state["observations"]) >= limit:
@@ -425,6 +493,7 @@ def export_run(output, state):
                "agent_usage": state["agent_usage"], "gp_seconds": state["gp_seconds"],
                "wall_seconds": state["seconds"], "error": state.get("error")}
     summary['token_limit_disabled'] = state.get('token_limit_disabled', False)
+    summary['evaluation_workers'] = state.get('evaluation_workers', 1)
     write_json(output / "summary.json", summary)
     with (output / "trajectory.csv").open("w", newline="") as f:
         writer = csv.writer(f)

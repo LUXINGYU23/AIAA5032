@@ -58,6 +58,8 @@ def test_same_pi_pipeline(kind, num_agents, context_mode, batch_size, comprehens
     generated = set()
     turns = {}
     requests = []
+    fixture_lock = threading.Lock()
+    first_turn_barrier = threading.Barrier(num_agents)
     expected_tools = {'read', 'write', 'bash', 'inspect_task', 'validate_candidate',
                       'get_trial_history', 'submit_candidates'}
     if plain:
@@ -73,70 +75,73 @@ def test_same_pi_pipeline(kind, num_agents, context_mode, batch_size, comprehens
 
         def do_POST(self):
             body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
-            requests.append(body)
-            messages = []
-            for text in strings(body.get('input', [])):
-                try:
-                    value, _ = json.JSONDecoder().raw_decode(text)
-                except (ValueError, json.JSONDecodeError):
-                    continue
-                if isinstance(value, dict) and value.get('role') == 'research_agent' and 'count' in value:
-                    messages.append(value)
-            assert messages, 'Pi provider request must contain the shared research prompt'
-            message = messages[-1]
-            key = (message['instance'], message.get('observed_cut',len(message['history_summary'])))
-            if key not in turns:
-                excluded = generated | {o['candidate_sha256'] for o in message['history_summary']}
-                rows = []
-                while len(rows) < message['count']:
-                    c = task.sample(rng)
-                    if c.id not in excluded:
-                        rows.append({'payload': c.payload, 'rationale': 'Controlled fixture hypothesis'})
-                        excluded.add(c.id)
-                        generated.add(c.id)
-                turns[key] = {'rows': rows, 'stage': 0}
-            turn = turns[key]
-            stages = [
-                ('inspect_task', {}),
-                ('validate_candidate', {'payload': turn['rows'][0]['payload']}),
-                ('get_trial_history', {'kind': 'all', 'limit': 20}),
-                ('bash', {'command': "printf 'Measured history reviewed.\n' > research_notes.md"}),
-                ('submit_candidates', {'candidates': turn['rows']}),
-            ]
-            if plain:
-                stages = [('bash', {'command': "printf 'Measured history reviewed.\\n' > research_notes.md"}),
-                          ('text', {'candidates': []}),  # Exercise task admission and repair without a tool.
-                          ('text', {'candidates': turn['rows']})]
-            if kind == 'coloring':
-                packed = base64.b64encode(zlib.compress(json.dumps(turn['rows']).encode())).decode()
-                script = ("import base64,zlib,json,tarfile,io\nfrom pathlib import Path\n"
-                    + f"rows=json.loads(zlib.decompress(base64.b64decode('{packed}')))\n"
-                    + "for i,row in enumerate(rows):\n p=Path('candidates')/str(i);p.mkdir(parents=True,exist_ok=True)\n"
-                    + " with tarfile.open(p/'methods.tar','w') as archive:\n"
-                    + "  for name,source in row['payload']['files'].items():\n"
-                    + "   raw=source.encode();info=tarfile.TarInfo(name);info.size=len(raw);archive.addfile(info,io.BytesIO(raw))\n")
-                submission = {'candidates':[{'artifact_path':f'candidates/{i}/methods.tar','rationale':r['rationale']} for i,r in enumerate(turn['rows'])]}
-                staging = [('write',{'path':'make_methods.py','content':script}),
-                           ('bash',{'command':"python make_methods.py && printf 'Measured history reviewed.\\n' > research_notes.md"})]
-                stages = (staging+[('text',{'candidates':[]}),('text',submission)] if plain else
-                    [('inspect_task',{}),('validate_candidate',{'payload':turn['rows'][0]['payload']}),
-                     ('get_trial_history',{'kind':'all','limit':20}),
-                     ('get_method_source',{'candidate_id':message['history_summary'][0]['candidate_sha256'],'filename':'solver.py'})]
-                    + staging + [('submit_candidates',submission)])
-            if comprehensive:
-                designs=[{'placements':[{'start':m['position'],'bases':m['base']} for m in r['payload']['mutations']],
-                          'change_summary':'test chosen edits','rationale':r['rationale']} for r in turn['rows']]
-                stages=[('get_task_context',{}),('get_measured_history',{}),
-                        ('write',{'path':'designs.json','content':json.dumps({'designs':designs})}),
-                        ('compile_candidate_panel',{'designs_path':'designs.json'}),
-                        ('query_surrogate',{'snapshot_id':message['surrogate_snapshot_id'],'candidates_path':'candidates.json'}),
-                        ('bash',{'command':"printf 'Measured history reviewed.\\n' > research_notes.md"}),
-                        ('submit_candidates',{'artifact_path':'candidates.json'})]
-            stage = turn['stage']
-            assert stage < len(stages), 'unexpected retry: inspect persisted Pi artifacts'
-            turn['stage'] += 1
-            name, args = stages[stage]
-            index = len(requests)
+            with fixture_lock:
+                requests.append(body)
+                messages = []
+                for text in strings(body.get('input', [])):
+                    try:
+                        value, _ = json.JSONDecoder().raw_decode(text)
+                    except (ValueError, json.JSONDecodeError):
+                        continue
+                    if isinstance(value, dict) and value.get('role') == 'research_agent' and 'count' in value:
+                        messages.append(value)
+                assert messages, 'Pi provider request must contain the shared research prompt'
+                message = messages[-1]
+                key = (message['instance'], message.get('observed_cut',len(message['history_summary'])))
+                if key not in turns:
+                    excluded = generated | {o['candidate_sha256'] for o in message['history_summary']}
+                    rows = []
+                    while len(rows) < message['count']:
+                        c = task.sample(rng)
+                        if c.id not in excluded:
+                            rows.append({'payload': c.payload, 'rationale': 'Controlled fixture hypothesis'})
+                            excluded.add(c.id)
+                            generated.add(c.id)
+                    turns[key] = {'rows': rows, 'stage': 0}
+                turn = turns[key]
+                stages = [
+                    ('inspect_task', {}),
+                    ('validate_candidate', {'payload': turn['rows'][0]['payload']}),
+                    ('get_trial_history', {'kind': 'all', 'limit': 20}),
+                    ('bash', {'command': "printf 'Measured history reviewed.\n' > research_notes.md"}),
+                    ('submit_candidates', {'candidates': turn['rows']}),
+                ]
+                if plain:
+                    stages = [('bash', {'command': "printf 'Measured history reviewed.\\n' > research_notes.md"}),
+                              ('text', {'candidates': []}),  # Exercise task admission and repair without a tool.
+                              ('text', {'candidates': turn['rows']})]
+                if kind == 'coloring':
+                    packed = base64.b64encode(zlib.compress(json.dumps(turn['rows']).encode())).decode()
+                    script = ("import base64,zlib,json,tarfile,io\nfrom pathlib import Path\n"
+                        + f"rows=json.loads(zlib.decompress(base64.b64decode('{packed}')))\n"
+                        + "for i,row in enumerate(rows):\n p=Path('candidates')/str(i);p.mkdir(parents=True,exist_ok=True)\n"
+                        + " with tarfile.open(p/'methods.tar','w') as archive:\n"
+                        + "  for name,source in row['payload']['files'].items():\n"
+                        + "   raw=source.encode();info=tarfile.TarInfo(name);info.size=len(raw);archive.addfile(info,io.BytesIO(raw))\n")
+                    submission = {'candidates':[{'artifact_path':f'candidates/{i}/methods.tar','rationale':r['rationale']} for i,r in enumerate(turn['rows'])]}
+                    staging = [('write',{'path':'make_methods.py','content':script}),
+                               ('bash',{'command':"python make_methods.py && printf 'Measured history reviewed.\\n' > research_notes.md"})]
+                    stages = (staging+[('text',{'candidates':[]}),('text',submission)] if plain else
+                        [('inspect_task',{}),('validate_candidate',{'payload':turn['rows'][0]['payload']}),
+                         ('get_trial_history',{'kind':'all','limit':20}),
+                         ('get_method_source',{'candidate_id':message['history_summary'][0]['candidate_sha256'],'filename':'solver.py'})]
+                        + staging + [('submit_candidates',submission)])
+                if comprehensive:
+                    designs=[{'placements':[{'start':m['position'],'bases':m['base']} for m in r['payload']['mutations']],
+                              'change_summary':'test chosen edits','rationale':r['rationale']} for r in turn['rows']]
+                    stages=[('get_task_context',{}),('get_measured_history',{}),
+                            ('write',{'path':'designs.json','content':json.dumps({'designs':designs})}),
+                            ('compile_candidate_panel',{'designs_path':'designs.json'}),
+                            ('query_surrogate',{'snapshot_id':message['surrogate_snapshot_id'],'candidates_path':'candidates.json'}),
+                            ('bash',{'command':"printf 'Measured history reviewed.\\n' > research_notes.md"}),
+                            ('submit_candidates',{'artifact_path':'candidates.json'})]
+                stage = turn['stage']
+                assert stage < len(stages), 'unexpected retry: inspect persisted Pi artifacts'
+                turn['stage'] += 1
+                name, args = stages[stage]
+                index = len(requests)
+            if stage == 0 and key[1] == 4:
+                first_turn_barrier.wait(timeout=30)
             item = {'type': 'function_call', 'id': f'fc_{index}', 'call_id': f'call_{index}',
                     'name': name, 'arguments': json.dumps(args), 'status': 'completed'}
             events = [
@@ -189,7 +194,8 @@ def test_same_pi_pipeline(kind, num_agents, context_mode, batch_size, comprehens
     output = tmp_path / 'run'
     try:
         # Real sessions must also survive a process/controller restart between rounds.
-        paused = run(config, output, stop_after=5)
+        paused = run(config, output, stop_after=5,
+                     evaluation_workers=16 if kind == 'coloring' and batch_size > 1 else 1)
         assert paused['status'] == 'paused', paused.get('error')
         state = run(config, output, resume=True)
         assert state['status'] == 'completed', state.get('error')

@@ -7,6 +7,8 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from threading import RLock
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -29,6 +31,7 @@ class PiResearchAgent:
         self.output = Path(output)
         self.root = Path(__file__).resolve().parents[1]
         self.clients = {}
+        self.lock = RLock()
         self.writer = ArtifactWriter(self.output / "pi-artifacts")
         self.state.setdefault("pi", {"instances": {}, "turns": []})
 
@@ -127,130 +130,181 @@ class PiResearchAgent:
         if (not self.state.get('token_limit_disabled', False)
                 and self.state["agent_usage"]["total_tokens"] >= self.config.get("max_total_tokens", 1000000)):
             raise HarnessError("campaign model token stopping threshold reached")
-        accepted = []
-        independent = self.state["config"].get("batch_acquisition") == "empirical_tilt"
-        agents = self.config.get("num_agents", 1)
+        independent = self.state['config'].get('batch_acquisition') == 'empirical_tilt'
+        agents = self.config.get('num_agents',1)
         if type(agents) is not int or not 1 <= agents <= count:
-            raise HarnessError("num_agents must be between 1 and pool_size")
+            raise HarnessError('num_agents must be between 1 and pool_size')
+        round_id = str(len(self.state['observations']))
+        panels,claims = {},{}
         for instance in range(agents):
-            instance_id = f"research_agent_{instance + 1:03d}"
-            client = self._client(instance_id)
-            needed = count // agents + (1 if instance < count % agents else 0)
-            history = self.state["observations"]
-            history_view = {"schema": "research_loop.trial-history-view.v1", "runId": self.state["identity"],
-                "scopeId": "default", "contextId": self.task.config["kind"], "observedCut": len(history),
-                "rows": [{"trialKey": f"trial-{i:04d}", "kind": "valid" if o["status"] == "ok" else "nonvalid",
-                          "summary": {"score": o["utility"], "result_status": o["status"],
-                                      "candidate_sha256": o["candidate"]["id"], "round_index": i,
-                                      "payload": o["candidate"]["payload"]},
-                          "detail": {"candidate": o["candidate"], "utility": o["utility"],
-                                     "status": o["status"], "seconds": o["seconds"],
-                                     "metrics": {k: v for k, v in o["metrics"].items() if k not in ("graphs", "per_instance")}}}
-                         for i, o in enumerate(history)]}
-            context = research_context(self.task, self.state, [] if independent else accepted, instance) if self.config.get('research_profile') == 'comprehensive' else None
-            if self.task.config['kind'] == 'coloring':
-                methods = []
-                for row, observation in zip(history_view['rows'], history):
-                    candidate = observation['candidate']
-                    reference = self.writer.write_json(candidate['payload']['files'])
-                    row['summary']['payload'] = {'file_names': list(candidate['payload']['files'])}
-                    row['detail']['candidate'] = {k:v for k,v in candidate.items() if k not in ('payload','features')}
-                    methods.append({'candidate_id': candidate['id'], 'source': asdict(reference)})
-                context = {'observed_cut':len(history), 'methods': methods}
-            if context is not None:
-                history_view['research_context'] = context
-            view = None if self.config.get("context_mode") == "plain" else self.writer.write_json(history_view)
-            instance_state = self.state["pi"]["instances"].setdefault(instance_id, {"history_cursor": 0, "completed": {}})
-            round_id = str(len(history))
-            if round_id in instance_state["completed"]:
-                saved = instance_state["completed"][round_id]
-                accepted.extend(self.task.admit(r["payload"], r["rationale"]) for r in saved)
-                continue
-            attempt = instance_state.setdefault("attempts", {}).get(round_id, 0)
-            turn_path = self.output / "pi" / instance_id / f"round-{round_id}-attempt-{attempt}.json"
-            if turn_path.exists():
-                saved = read_json(turn_path)
-                saved["history_view"] = view
-                turn = HarnessTurn(**saved)
-            else:
-                plain_instructions = ('Choose the next new candidates to evaluate. Return only a JSON object of the form '
-                    '{"candidates":[{"payload":{...},"rationale":"..."}]}, '
-                    f'with exactly {needed} candidates and no Markdown.')
-                if self.task.config['kind'] == 'coloring':
-                    plain_instructions = ('Write each complete method into a directory and package its Python files as an uncompressed tar. '
-                        'Return only {"candidates":[{"artifact_path":"candidates/0/methods.tar","rationale":"..."}]} '
-                        f'with exactly {needed} candidates. Paths are relative to your workspace. No Markdown.')
-                binding = read_json(client.config.artifact_root / "sessions" / instance_id / "session-binding.json")
-                turn = HarnessTurn(profile_id=instance_id, delivery_id=f"round-{round_id}-attempt-{attempt}",
-                    turn_attempt_id=f"round-{round_id}-{instance_id}-attempt-{attempt}", round_index=len(history)-4,
-                    history_from_seq=instance_state["history_cursor"], history_to_seq=len(history),
-                    history_digest=digest(history), history_view=view,
-                    basis_continuation_sha256=digest(binding),
-                    message=canonical({"role": "research_agent", "instance": instance_id, "task": self.task.describe(),
-                        "instructions": (plain_instructions if self.config.get("context_mode") == "plain" else
-                            "Read task.json, task skills and measured history. Use the isolated tools if needed. Submit the exact count; rationales are hypotheses, not scores. End by calling submit_candidates."),
-                        "count": needed, "already_proposed": [] if independent else [({"id":c.id} if self.task.config["kind"] == "coloring" else c.payload) for c in accepted],
-                        "history_summary": [r["summary"] for r in history_view["rows"]]}))
-                if self.task.config['kind'] == 'coloring' and self.config.get('context_mode') == 'plain':
-                    measured = [o for o in history if o['status'] == 'ok']
-                    selected = measured[-2:]
-                    if measured:
-                        selected.append(max(measured, key=lambda o:o['utility']))
-                    message = json.loads(turn.message)
-                    message['measured_methods'] = {o['candidate']['id']:o['candidate']['payload'] for o in selected}
-                    turn = replace(turn, message=canonical(message))
-                if self.config.get('history_mode') == 'compact':
-                    turn = replace(turn, message=canonical(compact_message(json.loads(turn.message), self.state, context)))
-                write_json(turn_path, asdict(turn))
+            name = f'research_agent_{instance+1:03d}'
+            state = self.state['pi']['instances'].setdefault(name,{'history_cursor':0,'completed':{}})
+            state.setdefault('attempts',{})
+            if round_id in state['completed']:
+                panels[instance] = [self.task.admit(r['payload'],r['rationale']) for r in state['completed'][round_id]]
+                claims[instance] = {c.id for c in panels[instance]}
+        # Create the common immutable workspace seed before starting isolated workers.
+        for instance in range(agents):
+            if instance not in panels:
+                self._client(f'research_agent_{instance+1:03d}')
+        # Reconcile stopped writers before admitting fresh concurrent proposals.
+        for instance in range(agents):
+            if instance not in panels:
+                recovered = self._propose_instance(count,excluded,instance,claims,independent,recover_only=True)
+                if recovered is not None:
+                    panels[instance] = recovered
+        started = time.monotonic()
+        errors = []
+        try:
+            with ThreadPoolExecutor(max_workers=agents) as executor:
+                active = {executor.submit(self._propose_instance,count,excluded,i,claims,independent):i
+                          for i in range(agents) if i not in panels}
+                for future in as_completed(active):
+                    try:
+                        panels[active[future]] = future.result()
+                    except Exception as exc:
+                        errors.append(exc)
+            if errors:
+                raise errors[0]
+            candidates = [candidate for i in range(agents) for candidate in panels[i]]
+            if not independent and len({c.id for c in candidates}) != len(candidates):
+                raise HarnessError('parallel proposal panels overlap')
+            return candidates
+        finally:
+            with self.lock:
+                self.state['agent_usage']['wall_seconds'] = self.state['agent_usage'].get('wall_seconds',0.)+time.monotonic()-started
+                self._update_token_usage()
+                self.save()
 
-            def validate(request):
-                try:
-                    rows = self._submission_rows(request.submission, request.artifacts, client)
-                    if len(rows) != needed:
-                        raise ValueError(f"submit exactly {needed} candidates")
-                    candidates = [self.task.admit(r["payload"], r["rationale"]) for r in rows]
-                    ids = [c.id for c in candidates]
-                    seen = excluded | (set() if independent else {c.id for c in accepted})
+    def _propose_instance(self,count,excluded,instance,claims,independent,*,recover_only=False):
+        instance_id = f"research_agent_{instance + 1:03d}"
+        client = self._client(instance_id)
+        agents = self.config.get("num_agents",1)
+        needed = count // agents + (1 if instance < count % agents else 0)
+        history = self.state["observations"]
+        history_view = {"schema": "research_loop.trial-history-view.v1", "runId": self.state["identity"],
+            "scopeId": "default", "contextId": self.task.config["kind"], "observedCut": len(history),
+            "rows": [{"trialKey": f"trial-{i:04d}", "kind": "valid" if o["status"] == "ok" else "nonvalid",
+                      "summary": {"score": o["utility"], "result_status": o["status"],
+                                  "candidate_sha256": o["candidate"]["id"], "round_index": i,
+                                  "payload": o["candidate"]["payload"]},
+                      "detail": {"candidate": o["candidate"], "utility": o["utility"],
+                                 "status": o["status"], "seconds": o["seconds"],
+                                 "metrics": {k: v for k, v in o["metrics"].items() if k not in ("graphs", "per_instance")}}}
+                     for i, o in enumerate(history)]}
+        context = research_context(self.task, self.state, [], instance) if self.config.get('research_profile') == 'comprehensive' else None
+        if self.task.config['kind'] == 'coloring':
+            methods = []
+            for row, observation in zip(history_view['rows'], history):
+                candidate = observation['candidate']
+                reference = self.writer.write_json(candidate['payload']['files'])
+                row['summary']['payload'] = {'file_names': list(candidate['payload']['files'])}
+                row['detail']['candidate'] = {k:v for k,v in candidate.items() if k not in ('payload','features')}
+                methods.append({'candidate_id': candidate['id'], 'source': asdict(reference)})
+            context = {'observed_cut':len(history), 'methods': methods}
+        if context is not None:
+            history_view['research_context'] = context
+        view = None if self.config.get("context_mode") == "plain" else self.writer.write_json(history_view)
+        instance_state = self.state["pi"]["instances"].setdefault(instance_id, {"history_cursor": 0, "completed": {}})
+        round_id = str(len(history))
+        attempt = instance_state.setdefault("attempts", {}).get(round_id, 0)
+        turn_path = self.output / "pi" / instance_id / f"round-{round_id}-attempt-{attempt}.json"
+        if turn_path.exists():
+            saved = read_json(turn_path)
+            saved["history_view"] = view
+            turn = HarnessTurn(**saved)
+        else:
+            plain_instructions = ('Choose the next new candidates to evaluate. Return only a JSON object of the form '
+                '{"candidates":[{"payload":{...},"rationale":"..."}]}, '
+                f'with exactly {needed} candidates and no Markdown.')
+            if self.task.config['kind'] == 'coloring':
+                plain_instructions = ('Write each complete method into a directory and package its Python files as an uncompressed tar. '
+                    'Return only {"candidates":[{"artifact_path":"candidates/0/methods.tar","rationale":"..."}]} '
+                    f'with exactly {needed} candidates. Paths are relative to your workspace. No Markdown.')
+            binding = read_json(client.config.artifact_root / "sessions" / instance_id / "session-binding.json")
+            turn = HarnessTurn(profile_id=instance_id, delivery_id=f"round-{round_id}-attempt-{attempt}",
+                turn_attempt_id=f"round-{round_id}-{instance_id}-attempt-{attempt}", round_index=len(history)-4,
+                history_from_seq=instance_state["history_cursor"], history_to_seq=len(history),
+                history_digest=digest(history), history_view=view,
+                basis_continuation_sha256=digest(binding),
+                message=canonical({"role": "research_agent", "instance": instance_id, "task": self.task.describe(),
+                    "instructions": (plain_instructions if self.config.get("context_mode") == "plain" else
+                        "Read task.json, task skills and measured history. Use the isolated tools if needed. Submit the exact count; rationales are hypotheses, not scores. End by calling submit_candidates."),
+                    "count": needed, "already_proposed": [],
+                    "history_summary": [r["summary"] for r in history_view["rows"]]}))
+            if self.task.config['kind'] == 'coloring' and self.config.get('context_mode') == 'plain':
+                measured = [o for o in history if o['status'] == 'ok']
+                selected = measured[-2:]
+                if measured:
+                    selected.append(max(measured, key=lambda o:o['utility']))
+                message = json.loads(turn.message)
+                message['measured_methods'] = {o['candidate']['id']:o['candidate']['payload'] for o in selected}
+                turn = replace(turn, message=canonical(message))
+            if self.config.get('history_mode') == 'compact':
+                turn = replace(turn, message=canonical(compact_message(json.loads(turn.message), self.state, context)))
+            write_json(turn_path, asdict(turn))
+
+        input_path = client.config.artifact_root/'sessions'/instance_id/'turns'/turn.turn_attempt_id/'input.json'
+        if recover_only and not input_path.exists():
+            return None
+
+        def validate(request):
+            try:
+                rows = self._submission_rows(request.submission, request.artifacts, client)
+                if len(rows) != needed:
+                    raise ValueError(f"submit exactly {needed} candidates")
+                candidates = [self.task.admit(r["payload"], r["rationale"]) for r in rows]
+                ids = [c.id for c in candidates]
+                with self.lock:
+                    seen = excluded | (set() if independent else set().union(
+                        *(ids for owner,ids in claims.items() if owner != instance)))
                     duplicate_indices = []
-                    for i, candidate_id in enumerate(ids):
+                    for i,candidate_id in enumerate(ids):
                         if candidate_id in seen:
                             duplicate_indices.append(i)
                         seen.add(candidate_id)
                     if duplicate_indices:
                         raise ValueError(f"replace candidates at zero-based indices {duplicate_indices}: duplicates or previously measured")
+                    claims[instance] = set(ids)
                     return HarnessSubmissionValidation()
-                except (KeyError, ValueError, TypeError) as exc:
-                    return HarnessSubmissionValidation("retry", (HarnessSubmissionError(
-                        "/candidates", "invalid_candidate", str(exc), "Repair this batch and resubmit."),))
+            except (KeyError, ValueError, TypeError) as exc:
+                return HarnessSubmissionValidation("retry", (HarnessSubmissionError(
+                    "/candidates", "invalid_candidate", str(exc), "Repair this batch and resubmit."),))
 
-            started = time.monotonic()
-            try:
-                if client.execution_state == "reconcile_only":
-                    result = self._recover(client, turn)
-                else:
-                    result = client.run_turn(turn, submission_validator=validate)
-            except HarnessError:
-                input_path = client.config.artifact_root / "sessions" / instance_id / "turns" / turn.turn_attempt_id / "input.json"
-                if not input_path.exists():
-                    raise
+        started = time.monotonic()
+        try:
+            if recover_only or client.execution_state == "reconcile_only":
                 result = self._recover(client, turn)
-            finally:
-                self.state["agent_usage"]["seconds"] += time.monotonic() - started
-            self.state["pi"]["turns"].append(asdict(result))
-            self.state["agent_usage"]["requests"] += result.usage["providerCalls"]
-            instance_state["history_cursor"] = len(history)
+            else:
+                result = client.run_turn(turn, submission_validator=validate)
+        except HarnessError:
+            input_path = client.config.artifact_root / "sessions" / instance_id / "turns" / turn.turn_attempt_id / "input.json"
+            if not input_path.exists():
+                raise
+            result = self._recover(client, turn)
+        finally:
+            with self.lock:
+                self.state['agent_usage']['seconds'] += time.monotonic()-started
+        with self.lock:
+            self.state['pi']['turns'].append(asdict(result))
+            self.state['agent_usage']['requests'] += result.usage['providerCalls']
+            instance_state['history_cursor'] = len(history)
             self._update_token_usage()
-            if result.submission_status != "accepted":
-                instance_state["attempts"][round_id] = attempt + 1
+            if result.submission_status != 'accepted':
+                instance_state['attempts'][round_id] = attempt+1
                 self.save()
-                if attempt < 2:
-                    return self.propose(count, excluded)
-                raise HarnessError("Pi did not produce an accepted candidate batch")
-            rows = self._submission_rows(result.submission, result.submitted_artifacts, client)
-            accepted.extend(self.task.admit(r["payload"], r["rationale"]) for r in rows)
-            instance_state["completed"][round_id] = rows
-            self.save()
-        return accepted
+            else:
+                rows = self._submission_rows(result.submission,result.submitted_artifacts,client)
+                candidates = [self.task.admit(r['payload'],r['rationale']) for r in rows]
+                claims[instance] = {c.id for c in candidates}
+                instance_state['completed'][round_id] = rows
+                self.save()
+                return candidates
+        if recover_only:
+            return None
+        if attempt < 2:
+            return self._propose_instance(count,excluded,instance,claims,independent)
+        raise HarnessError('Pi did not produce an accepted candidate batch')
 
     def _submission_rows(self, submission, artifacts, client):
         if self.task.config['kind'] == 'coloring':
@@ -323,7 +377,9 @@ class PiResearchAgent:
     def _update_token_usage(self):
         inputs = outputs = 0
         for path in (self.output / "pi").glob("*/sessions/*/turns/*/provider_index.jsonl"):
-            for line in path.read_text().splitlines():
+            for line in path.read_bytes().splitlines(keepends=True):
+                if not line.endswith(b'\n'):
+                    continue
                 row = json.loads(line)
                 usage = row.get("settlement", {}).get("usage", {})
                 inputs += int(usage.get("input_tokens", 0))

@@ -65,7 +65,7 @@ def test_unknown_inflight_evaluation_is_charged_not_repeated(tmp_path):
     cfg = config()
     state = run(cfg, tmp_path, stop_after=4)
     candidate = SequenceTask(cfg["task"]).sample(np.random.default_rng(999))
-    state["pending"] = {"index": 4, "candidate": candidate.record()}
+    state["pending"] = {'4': {"index": 4, "candidate": candidate.record()}}
     write_json(tmp_path / "state.json", state)
     resumed = run(cfg, tmp_path, resume=True)
     assert resumed["observations"][4]["status"] == "interrupted"

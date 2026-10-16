@@ -7,9 +7,12 @@ calls an LLM. `surrogate.py` owns GP mathematics and acquisition; only valid mea
 
 `ResearchAgent` dispatches Pi proposals or the explicitly selected offline heuristic. BO uses
 bounded sampling without Pi. `PiResearchAgent` allocates the requested count across
-`agent.num_agents` persistent isolated instances of the single `research_agent` role. Standard
-task mode shares drafts to avoid repeats; the final empirical-tilt method keeps drafts private
-and preserves cross-instance occurrence frequencies. No role-authoring or instruction mutation exists.
+`agent.num_agents` persistent isolated instances of the single `research_agent` role. Instances
+propose concurrently against the same frozen measured history. Drafts remain private; standard
+admission atomically reserves candidate identities and asks a colliding worker to repair its panel.
+The empirical-tilt method permits cross-instance repeats and preserves their frequencies.
+Panels merge in instance order. Accepted panels survive another worker's failure; stopped turns
+are reconciled before new concurrent work begins. No role-authoring or instruction mutation exists.
 
 The Node sidecar owns the real Pi SDK, provider transport, sessions, tools, immutable resource
 bindings, artifact snapshots, usage receipts and process cleanup. The strict Python/Node JSONL
@@ -20,7 +23,7 @@ are read from hash-verified snapshots rather than mutable researcher files.
 ## State and recovery
 
 `state.json` stores config/data identity, source hashes, RNG state, initialization, observations,
-pending reservation, sealed rounds, GP state, Pi state and usage. Files use fsync + atomic rename;
+indexed pending reservations, sealed rounds, GP state, Pi state and usage. Files use fsync + atomic rename;
 an advisory lock excludes concurrent campaign writers. Source/config/data/resource drift rejects
 resume. Accepted Pi batches and committed receipts survive controller restart.
 
@@ -28,7 +31,16 @@ A selected batch is sealed before evaluation. Each evaluation slot is durably re
 execution. Recovery adopts a committed observation, or charges an unknown in-flight outcome as
 `interrupted`; it never silently repeats a possibly completed expensive evaluation. A sealed batch
 continues with its remaining IDs without fresh proposals or within-batch feedback. Failed results
-stay in history but never become numeric GP targets.
+stay in history but never become numeric GP targets. Each worker persists its observation receipt
+before reporting completion. The controller commits receipts in the sealed candidate order,
+regardless of completion order, and updates the GP only after the entire batch commits. Recovery
+also completes a missing batch posterior if the last receipt survived a controller crash.
+
+`--evaluation-workers N` enables concurrent isolated coloring evaluations, bounded by batch size;
+other tasks currently use one evaluation worker. The setting persists across resume and is recorded
+in `execution_changes`. A slot is reserved only when dispatched, not for unlaunched selected methods.
+Initial observations, pending reservations and future dispatches together cannot exceed the budget.
+Per-graph CPU, memory, network and wall limits remain enforced separately for every candidate.
 
 `state.json`, per-trial observations and `trajectory.csv` retain actual costs and best-so-far.
 `summary.json` contains the final development result. `holdout.json` is an idempotent separate

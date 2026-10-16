@@ -86,6 +86,9 @@ remains runnable but is not part of the published DNA result comparison.
 72 proposal occurrences, a pool capped at 48 and 16 actual evaluations per batch. The first four
 initialization evaluations are included in the total 320. Full and Pure Harness use the same
 host admission and evaluator; Pure Harness has one Pi, basic tools and measured history only.
+Pi instances now propose concurrently from the same measured history. Linux coloring supports
+`--evaluation-workers 16` for concurrent evaluations within each sealed batch; BO updates after
+the entire batch finishes. These execution settings and any authorized changes are recorded.
 
 ```sh
 .venv/bin/python -m research_loop.cli run --config configs/coloring_local.json --output runs/recovery --stop-after 5
