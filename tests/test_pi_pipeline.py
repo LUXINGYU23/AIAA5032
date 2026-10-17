@@ -87,6 +87,10 @@ def test_same_pi_pipeline(kind, num_agents, context_mode, batch_size, comprehens
                         messages.append(value)
                 assert messages, 'Pi provider request must contain the shared research prompt'
                 message = messages[-1]
+                if kind == 'coloring':
+                    assert all(set(row['payload']) == {'file_names'} for row in message['history_summary'])
+                    if plain:
+                        assert len(message['measured_methods']) <= 3
                 key = (message['instance'], message.get('observed_cut',len(message['history_summary'])))
                 if key not in turns:
                     excluded = generated | {o['candidate_sha256'] for o in message['history_summary']}
@@ -203,13 +207,13 @@ def test_same_pi_pipeline(kind, num_agents, context_mode, batch_size, comprehens
         assert all(o['status'] == 'ok' for o in state['observations'])
         assert len(state['pi']['instances']) == num_agents
         for r in state['rounds']:
-            expected_count = len(r.get('selected_ids', [r['selected']])) if plain else pool_size
+            expected_count = len(r['selected_ids']) if plain else pool_size
             assert len(r['candidates']) == len({c['id'] for c in r['candidates']}) == expected_count
             if plain:
                 assert 'gp_before' not in r and 'gp_after' not in r and r['predictions'] == []
-                assert r['selected'] == r['candidates'][0]['id']
+                assert r['selected_ids'] == [c['id'] for c in r['candidates']]
             else:
-                assert len(r['gp_after']['training_ids']) == len(r['gp_before']['training_ids']) + len(r.get('selected_ids', [r['selected']]))
+                assert len(r['gp_after']['training_ids']) == len(r['gp_before']['training_ids']) + len(r['selected_ids'])
         for request in requests:
             assert {t['name'] for t in request['tools']} == expected_tools
             if comprehensive:

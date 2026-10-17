@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Any, Literal
 
+from research_loop.contracts import file_digest
 from research_loop.harness.records import ArtifactRef
 
 _SHA256_PATTERN = re.compile(r"[a-f0-9]{64}")
@@ -21,14 +22,6 @@ HARNESS_SCHEMA = "research_loop.harness.v2"
 def canonical_sha256(value: Any) -> str:
     encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
-
-
-def file_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def directory_sha256(path: Path, *, include_symlinks: bool = False) -> str:
@@ -44,7 +37,7 @@ def directory_sha256(path: Path, *, include_symlinks: bool = False) -> str:
                 elif entry.is_file(follow_symlinks=False):
                     files.append({
                         "path": entry_path.relative_to(root).as_posix(),
-                        "sha256": file_sha256(entry_path),
+                        "sha256": file_digest(entry_path),
                     })
                 elif include_symlinks and entry.is_symlink():
                     files.append({"path": entry_path.relative_to(root).as_posix(),
@@ -560,7 +553,6 @@ __all__ = [
     "HarnessTurnResult",
     "canonical_sha256",
     "directory_sha256",
-    "file_sha256",
     "parse_tool_call_budgets",
     "profile_sha256",
 ]

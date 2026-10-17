@@ -19,7 +19,8 @@ from research_loop.preparation.constants import (
     UPSTREAM_COMMIT,
     UPSTREAM_URL,
 )
-from research_loop.preparation.digests import canonical_json_sha256, file_digest
+from research_loop.contracts import file_digest
+from research_loop.preparation.digests import canonical_json_sha256
 from research_loop.preparation.source import prepare_source_checkout
 
 TASK_ROOT = Path(__file__).resolve().parents[2] / "tasks" / "sequence"

@@ -182,7 +182,8 @@ def render(root):
     ax.legend(loc='best')
     fig.tight_layout()
     for extension in ('png', 'pdf'):
-        fig.savefig(root/f'comparison.{extension}', dpi=180, bbox_inches='tight')
+        fig.savefig(root/f'comparison.{extension}', dpi=180, bbox_inches='tight',
+                        metadata={'CreationDate': None, 'ModDate': None} if extension == 'pdf' else None)
     plt.close(fig)
     full, pure = results['full'], results['pure-harness']
     difference = full['best_score']-pure['best_score']
@@ -220,6 +221,9 @@ def render(root):
         'come from controller checkpoints and can exclude maintenance intervals; they are not a precise '
         'end-to-end timing comparison.', '',
         '## Audit and reproduction', '',
+        'The [README comparison](../../README.md#rsi-exam-reference) places these optimization scores '
+        'beside official final held-out scores, with a dated source and explicit protocol differences. '
+        'It is not an official ranking.', '',
         'The export verifies completion, all 320 ledger entries, shared source/data/initial candidates, '
         'all 20 batch decisions, and the exact valid-only GP training history before and after every '
         'batch. Failed evaluations remain on the horizontal axis and never enter the GP. '

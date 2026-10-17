@@ -12,17 +12,9 @@ from pathlib import Path
 
 import numpy as np
 
-from ..contracts import Candidate, digest
+from ..contracts import Candidate, digest, file_digest
 
 BENCHMARK_REVISION = "a6d8b040a4fa80b18266ee5416c904d01f842428"
-
-
-def file_sha256(path):
-    h = hashlib.sha256()
-    with Path(path).open("rb") as f:
-        for block in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(block)
-    return h.hexdigest()
 
 
 class SequenceTask:
@@ -51,7 +43,7 @@ class SequenceTask:
             def load(field):
                 info = m[field]
                 path = root / info["path"]
-                if file_sha256(path) != info.get("file_sha256", info.get("sha256")):
+                if file_digest(path) != info.get("file_sha256", info.get("sha256")):
                     raise ValueError(f"{field} artifact digest mismatch")
                 return json.loads(path.read_text())
 
@@ -63,7 +55,7 @@ class SequenceTask:
             self.positions = positions[index] if isinstance(positions[0], list) else positions
             info = m["model_artifact"]
             self.artifact = (root / info["path"]).resolve()
-            if file_sha256(self.artifact) != info.get("file_sha256", info.get("sha256")):
+            if file_digest(self.artifact) != info.get("file_sha256", info.get("sha256")):
                 raise ValueError("model artifact digest mismatch")
             expected = (196608, 256) if self.case.startswith("enformer") else (200, 200)
             if (len(self.start), len(self.positions)) != expected:

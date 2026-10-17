@@ -53,5 +53,6 @@
     "macOS disallows evaluator subprocesses and does not match Linux CPU/memory/NumPy environment.",
     "Linux image build reused cached official Gondolin helper binaries after a network fetch failure.",
     "Public development selfchecks are separate from sealed evaluation budget."
-  ]
+  ],
+  "scope": "Native contract migration checks at the recorded source revision; completed campaign evidence is in results.json and provenance.json. Current release checks are in docs/release-validation.json."
 }

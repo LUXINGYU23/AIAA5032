@@ -22,17 +22,13 @@ def admit(payload, bases):
 
 
 def execute(context, action, params):
-    if 'payload_json' in context:
-        snapshot_id = context['snapshot_id']
-        decoded = json.loads(context['payload_json'])
-        if digest(decoded) != snapshot_id or decoded['observed_cut'] != context['observed_cut']:
-            raise ValueError('posterior snapshot integrity mismatch')
-        context = {**decoded, 'snapshot_id':snapshot_id}
-    if context['schema'] != 'research_loop.sequence-research.v1' or params['snapshot_id'] != context['snapshot_id']:
-        raise ValueError('stale or invalid posterior snapshot')
-    body = {k:v for k,v in context.items() if k != 'snapshot_id'}
-    if digest(body) != context['snapshot_id']:
+    snapshot_id = context['snapshot_id']
+    decoded = json.loads(context['payload_json'])
+    if digest(decoded) != snapshot_id or decoded['observed_cut'] != context['observed_cut']:
         raise ValueError('posterior snapshot integrity mismatch')
+    context = decoded
+    if context['schema'] != 'research_loop.sequence-research.v1' or params['snapshot_id'] != snapshot_id:
+        raise ValueError('stale or invalid posterior snapshot')
     bases = {int(p):b for p,b in context['task']['editable_bases'].items()}
     gp = GaussianProcess.from_snapshot(context['posterior'])
     excluded = set(context['excluded_ids'])
@@ -42,7 +38,7 @@ def execute(context, action, params):
             raise ValueError('query expects 1 to 64 candidates')
         candidates = [admit(p,bases) for p in payloads]
         rankings = {r['id']:r for r in gp.rank(candidates)}
-        return {'snapshot_id':context['snapshot_id'], 'predictions':[
+        return {'snapshot_id':snapshot_id, 'predictions':[
             {**rankings[c.id], 'already_measured_or_proposed':c.id in excluded} for c in candidates],
                 'note':'Fixed GP predictions only; no real evaluation.'}
     raise ValueError('unknown research action')

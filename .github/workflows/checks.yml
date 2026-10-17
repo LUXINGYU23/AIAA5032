@@ -10,7 +10,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -e '.[test,plots]'
       - run: python -m pytest -q
-      - run: python scripts/render_results.py
+      - run: make report PYTHON=python
   pi:
     strategy:
       matrix:

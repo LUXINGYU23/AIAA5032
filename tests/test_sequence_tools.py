@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from research_loop.harness.protocol import file_sha256
+from research_loop.contracts import file_digest
 from research_loop.pi_agent import PiResearchAgent
 from research_loop.proposal_context import compact_message, research_context
 from research_loop.runner import run, validate_config
@@ -51,7 +51,7 @@ def test_panel_requires_verified_snapshot_and_measured_references(tmp_path):
     def artifact():
         panel.write_text(json.dumps({'candidates': rows}))
         return SimpleNamespace(path_pointer='/artifact_path', snapshot_path='panel.json',
-                               size_bytes=panel.stat().st_size, sha256=file_sha256(panel))
+                               size_bytes=panel.stat().st_size, sha256=file_digest(panel))
     receipt = artifact()
     with pytest.raises(ValueError, match='measured'):
         worker._submission_rows({'artifact_path': 'draft.json'}, [receipt], client)

@@ -21,6 +21,8 @@ Both groups consumed **320 charged sealed method evaluations**, including four f
 
 ## Audit and reproduction
 
+The [README comparison](../../README.md#rsi-exam-reference) places these optimization scores beside official final held-out scores, with a dated source and explicit protocol differences. It is not an official ranking.
+
 The export verifies completion, all 320 ledger entries, shared source/data/initial candidates, all 20 batch decisions, and the exact valid-only GP training history before and after every batch. Failed evaluations remain on the horizontal axis and never enter the GP. [Batch audit](batches.csv), [all measurements](evaluations.csv), [configuration and costs](results.json), and [input hashes](provenance.json) are retained. Raw model transcripts, workspaces, graphs, credentials and caches are not published.
 
 See [task setup](../../docs/tasks.md#graph-coloring). Run the two checked-in coloring configs in separate output directories on Linux. Export completed directories named `full` and `pure-harness` with:

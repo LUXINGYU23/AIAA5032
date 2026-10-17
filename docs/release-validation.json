@@ -1,58 +1,53 @@
 {
-  "date": "2026-10-16",
-  "platform": "macOS arm64",
-  "runtime_source_sha256": "82df0fc7eb5febc68908ff1bb89a6034f740ac4cd220cd1832d9240d00fa8834",
+  "date": "2026-10-17",
+  "scope": "Current complexity cleanup and published-report verification",
+  "baseline_commit": "cdc911a6325dc2f15090def0c45162bad32ce053",
+  "runtime_source_sha256": "e0ea6e5d5ad8f6406c72ce36c1b93d885da5b00075ce3146439a6592c0c9fc39",
+  "platform": "Darwin arm64",
   "tests": {
-    "python_unit": 53,
-    "pi_integration": 17,
-    "node": 71,
-    "paid_api_requests": 0,
-    "clean_source_install": true,
-    "unit_without_compiled_sidecar": true
-  },
-  "data_preparation": {
-    "public_coloring": "downloaded, digest verified, 4 real evaluations match published initialization",
-    "wikitext": "downloaded all 3 pinned shards, verified hashes and extracted distinct real splits",
-    "wikitext_manifest_sha256": "c2450cf9b60034e70151a7d3ac9265ca013d7655fce8052642192d7e4578d232"
+    "python_unit": 69,
+    "pi_integration_local_model": 17,
+    "node": 72,
+    "paid_api_requests": 0
   },
   "behavior_comparison": {
-    "methods": 4,
-    "evaluations_per_method": 32,
-    "identical": [
+    "selection_paths": [
+      "bo",
+      "agent-only",
+      "qnei",
+      "tilt"
+    ],
+    "evaluations_per_path": 32,
+    "unchanged": [
       "candidate_ids",
       "utilities",
-      "round_gp_states",
-      "predictions",
-      "acquisition"
+      "statuses",
+      "GP snapshots",
+      "pool predictions",
+      "acquisition decisions"
+    ],
+    "removed_redundant_state_fields": [
+      "rounds[].selected",
+      "backward_sequences"
     ]
   },
   "published_measurements": {
     "sequence": 3520,
-    "coloring": 48,
-    "renderer_checks_passed": true
+    "coloring": 640,
+    "measurement_and_provenance_bytes_unchanged": true,
+    "renderer_checks_passed": true,
+    "pdf_rerender_byte_stable": true
   },
   "versions": {
     "python": "3.12.14",
     "numpy": "2.5.4",
     "pytest": "9.1.1",
-    "torch": "2.14.1",
-    "pyarrow": "24.0.0",
-    "pandas": "2.3.3",
-    "matplotlib": "3.11.2",
-    "pnpm": "11.25.0"
+    "node": "v24.19.0"
   },
   "not_executed": [
-    "fresh Linux VM and GPU oracle image rebuild",
-    "new paid 320-evaluation campaigns",
+    "new paid model/oracle experiments",
+    "fresh Linux/GPU validation of this cleanup",
+    "empty-cache image builds",
     "CUDA training rerun"
-  ],
-  "publication": {
-    "repository": "LUXINGYU23/AIAA5032",
-    "runtime_source_sha256": "2ddd3e372760b5af2731a2939aedd8ce7ea63f7203ce2e977660e32b81aff1c5",
-    "changes_since_integration_validation": "Whitespace normalization only in runtime source; README clone/figure links, environment ignore rules and CSV line endings updated. Numeric measurements unchanged.",
-    "python_unit_passed": 53,
-    "node_passed": 71
-  },
-  "scope": "Historical initial release 0a27994, before native coloring migration",
-  "current_coloring_validation": "reports/coloring/validation.json"
+  ]
 }

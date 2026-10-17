@@ -77,11 +77,6 @@ class HarnessClient:
     def start(self) -> None:
         if self._process is not None:
             raise HarnessError("harness client is already started")
-        self._start_process()
-
-
-
-    def _start_process(self) -> None:
         if not self._api_key:
             raise HarnessError("harness client is closed")
         self._responses = queue.Queue()
@@ -332,13 +327,6 @@ class HarnessClient:
         self._process = None
         self._schema = None
         self.execution_state = None
-
-    def __enter__(self) -> "HarnessClient":
-        self.start()
-        return self
-
-    def __exit__(self, _type, _value, _traceback) -> None:
-        self.close()
 
     def _request(
         self,

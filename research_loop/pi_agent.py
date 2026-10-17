@@ -12,14 +12,14 @@ from threading import RLock
 from dataclasses import asdict, replace
 from pathlib import Path
 
-from .contracts import canonical, digest
+from .contracts import canonical, digest, file_digest
 from .harness.artifacts import ArtifactWriter
 from .harness.client import HarnessClient, HarnessError
 from .harness.pi import PiHarnessConfig
 from .harness.pi_guest import load_pi_guest_runtime
 from .harness.protocol import (HarnessLimits, HarnessProfile, HarnessSubmissionContract,
     HarnessSubmissionValidation, HarnessSubmissionError, HarnessToolExtension,
-    HarnessTurn, HarnessArtifactRule, directory_sha256, file_sha256)
+    HarnessTurn, HarnessArtifactRule, directory_sha256)
 from .proposal_context import compact_message, research_context
 from .storage import read_json, write_json
 from .tasks.base import Task
@@ -56,7 +56,7 @@ class PiResearchAgent:
             profiles = [package/'skills'/name for name in ('biopython','experimental-design','scientific-critical-thinking','statsmodels')]
         instructions = self.root / "tasks/common/plain.txt" if plain else package / ("comprehensive/AGENTS.md" if config.get("research_profile") == "comprehensive" else "AGENTS.md")
         profile = HarnessProfile(instance_id, instructions, tuple(profiles),
-                                 file_sha256(instructions), tuple(directory_sha256(p) for p in profiles))
+                                 file_digest(instructions), tuple(directory_sha256(p) for p in profiles))
         extension = package / "tools/task.mjs"
         research_tools = config.get('research_profile') == 'comprehensive'
         schema = {"type": "object", "additionalProperties": False, "properties": {"candidates": {
@@ -77,11 +77,11 @@ class PiResearchAgent:
         contract = HarnessSubmissionContract("course_candidates", "submit_candidates", schema,
             artifact_rules=artifact_rules,
             max_validation_attempts=4)
-        extensions = () if plain else (HarnessToolExtension(extension, file_sha256(extension),
+        extensions = () if plain else (HarnessToolExtension(extension, file_digest(extension),
                                                            ("inspect_task", "validate_candidate", *(("get_method_source",) if kind == "coloring" else ()))),)
         if research_tools:
             research_extension = package / 'tools/comprehensive.mjs'
-            extensions += (HarnessToolExtension(research_extension, file_sha256(research_extension),
+            extensions += (HarnessToolExtension(research_extension, file_digest(research_extension),
                                                ('query_surrogate','get_task_context','get_sequence_window','list_mutable_regions','validate_mutations','compile_candidate_panel','get_measured_history','search_literature','get_motif_matrix')),)
         worker = PiHarnessConfig(
             artifact_root=self.output / "pi" / instance_id, profile=profile,
@@ -181,7 +181,15 @@ class PiResearchAgent:
         client = self._client(instance_id)
         agents = self.config.get("num_agents",1)
         needed = count // agents + (1 if instance < count % agents else 0)
+        plain = self.config.get("context_mode") == "plain"
         history = self.state["observations"]
+        instance_state = self.state["pi"]["instances"][instance_id]
+        round_id = str(len(history))
+        attempt = instance_state["attempts"].get(round_id, 0)
+        attempt_id = f"round-{round_id}-{instance_id}-attempt-{attempt}"
+        input_path = client.config.artifact_root/'sessions'/instance_id/'turns'/attempt_id/'input.json'
+        if recover_only and not input_path.exists():
+            return None
         history_view = {"schema": "research_loop.trial-history-view.v1", "runId": self.state["identity"],
             "scopeId": "default", "contextId": self.task.config["kind"], "observedCut": len(history),
             "rows": [{"trialKey": f"trial-{i:04d}", "kind": "valid" if o["status"] == "ok" else "nonvalid",
@@ -197,17 +205,16 @@ class PiResearchAgent:
             methods = []
             for row, observation in zip(history_view['rows'], history):
                 candidate = observation['candidate']
-                reference = self.writer.write_json(candidate['payload']['files'])
                 row['summary']['payload'] = {'file_names': list(candidate['payload']['files'])}
                 row['detail']['candidate'] = {k:v for k,v in candidate.items() if k not in ('payload','features')}
-                methods.append({'candidate_id': candidate['id'], 'source': asdict(reference)})
-            context = {'observed_cut':len(history), 'methods': methods}
+                if not plain:
+                    reference = self.writer.write_json(candidate['payload']['files'])
+                    methods.append({'candidate_id': candidate['id'], 'source': asdict(reference)})
+            if not plain:
+                context = {'observed_cut':len(history), 'methods': methods}
         if context is not None:
             history_view['research_context'] = context
-        view = None if self.config.get("context_mode") == "plain" else self.writer.write_json(history_view)
-        instance_state = self.state["pi"]["instances"].setdefault(instance_id, {"history_cursor": 0, "completed": {}})
-        round_id = str(len(history))
-        attempt = instance_state.setdefault("attempts", {}).get(round_id, 0)
+        view = None if plain else self.writer.write_json(history_view)
         turn_path = self.output / "pi" / instance_id / f"round-{round_id}-attempt-{attempt}.json"
         if turn_path.exists():
             saved = read_json(turn_path)
@@ -223,16 +230,16 @@ class PiResearchAgent:
                     f'with exactly {needed} candidates. Paths are relative to your workspace. No Markdown.')
             binding = read_json(client.config.artifact_root / "sessions" / instance_id / "session-binding.json")
             turn = HarnessTurn(profile_id=instance_id, delivery_id=f"round-{round_id}-attempt-{attempt}",
-                turn_attempt_id=f"round-{round_id}-{instance_id}-attempt-{attempt}", round_index=len(history)-4,
+                turn_attempt_id=attempt_id, round_index=len(history)-4,
                 history_from_seq=instance_state["history_cursor"], history_to_seq=len(history),
                 history_digest=digest(history), history_view=view,
                 basis_continuation_sha256=digest(binding),
                 message=canonical({"role": "research_agent", "instance": instance_id, "task": self.task.describe(),
-                    "instructions": (plain_instructions if self.config.get("context_mode") == "plain" else
+                    "instructions": (plain_instructions if plain else
                         "Read task.json, task skills and measured history. Use the isolated tools if needed. Submit the exact count; rationales are hypotheses, not scores. End by calling submit_candidates."),
                     "count": needed, "already_proposed": [],
                     "history_summary": [r["summary"] for r in history_view["rows"]]}))
-            if self.task.config['kind'] == 'coloring' and self.config.get('context_mode') == 'plain':
+            if self.task.config['kind'] == 'coloring' and plain:
                 measured = [o for o in history if o['status'] == 'ok']
                 selected = measured[-2:]
                 if measured:
@@ -243,10 +250,6 @@ class PiResearchAgent:
             if self.config.get('history_mode') == 'compact':
                 turn = replace(turn, message=canonical(compact_message(json.loads(turn.message), self.state, context)))
             write_json(turn_path, asdict(turn))
-
-        input_path = client.config.artifact_root/'sessions'/instance_id/'turns'/turn.turn_attempt_id/'input.json'
-        if recover_only and not input_path.exists():
-            return None
 
         def validate(request):
             try:
@@ -278,7 +281,6 @@ class PiResearchAgent:
             else:
                 result = client.run_turn(turn, submission_validator=validate)
         except HarnessError:
-            input_path = client.config.artifact_root / "sessions" / instance_id / "turns" / turn.turn_attempt_id / "input.json"
             if not input_path.exists():
                 raise
             result = self._recover(client, turn)
@@ -321,7 +323,7 @@ class PiResearchAgent:
                     raise ValueError('method archive was not snapshotted')
                 artifact = matching[0]
                 path = (root/artifact.snapshot_path).resolve()
-                if not path.is_relative_to(root) or path.stat().st_size != artifact.size_bytes or file_sha256(path) != artifact.sha256:
+                if not path.is_relative_to(root) or path.stat().st_size != artifact.size_bytes or file_digest(path) != artifact.sha256:
                     raise ValueError('method archive integrity mismatch')
                 rows.append({'payload':{'files':method_files(path.read_bytes())},'rationale':row['rationale']})
             return rows
@@ -333,7 +335,7 @@ class PiResearchAgent:
         artifact = matching[0]
         root = client.config.artifact_root.resolve()
         path = (root / artifact.snapshot_path).resolve()
-        if not path.is_relative_to(root) or path.stat().st_size != artifact.size_bytes or file_sha256(path) != artifact.sha256:
+        if not path.is_relative_to(root) or path.stat().st_size != artifact.size_bytes or file_digest(path) != artifact.sha256:
             raise ValueError('candidate panel integrity mismatch')
         def strict_pairs(pairs):
             result = {}

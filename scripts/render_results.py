@@ -47,7 +47,8 @@ def render(root):
         ax.legend(fontsize=8, loc='upper center', bbox_to_anchor=(.5, -.15), ncol=3)
         fig.tight_layout()
         for extension in ('png', 'pdf'):
-            fig.savefig(root / f'{filename}.{extension}', dpi=180, bbox_inches='tight')
+            fig.savefig(root / f'{filename}.{extension}', dpi=180, bbox_inches='tight',
+                        metadata={'CreationDate': None, 'ModDate': None} if extension == 'pdf' else None)
         plt.close(fig)
     full, bo, strong, sa = (results[key]['best_energy'] for key in
                             ('full', 'bo', 'bo-grid', 'official-simulated-annealing'))

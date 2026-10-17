@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from ..contracts import Candidate
-from .sequence import file_sha256
+from ..contracts import file_digest
 
 
 class TrainingTask:
@@ -20,7 +20,7 @@ class TrainingTask:
     def __init__(self, config):
         self.config = dict(config)
         self.paths = {split: Path(config[f"{split}_path"]).resolve() for split in ("train", "validation", "holdout")}
-        self.hashes = {k: file_sha256(v) for k, v in self.paths.items()}
+        self.hashes = {k: file_digest(v) for k, v in self.paths.items()}
         if len(set(self.hashes.values())) != 3:
             raise ValueError("training, validation and holdout data must be distinct")
         block = config.get("block_size", 32)

@@ -42,7 +42,7 @@ def test_agent_only_never_fits_gp_and_resumes(tmp_path, monkeypatch):
     state = run(cfg, tmp_path, resume=True)
     assert state['status'] == 'completed'
     assert 'gp' not in state and state['gp_seconds'] == 0
-    assert all(r['selected'] == r['candidates'][0]['id'] for r in state['rounds'])
+    assert all(r['selected_ids'] == [r['candidates'][0]['id']] for r in state['rounds'])
     assert all('prediction_before_evaluation' not in o for o in state['observations'])
 
 

@@ -18,8 +18,6 @@ def load_env(path=".env"):
 
 
 class ResearchAgent:
-    role = "research_agent"
-
     def __init__(self, config, task, state, save, output):
         self.config, self.task, self.state, self.save = config, task, state, save
         self.output = output

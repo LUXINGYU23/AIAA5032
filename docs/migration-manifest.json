@@ -219,7 +219,8 @@
       "source_group": "discovery-models",
       "source_commit": "8e9c1fa12b9092cd764481ee88cab8a7c7e864b3",
       "source_path": "tasks/nucleobench/core/digests.py",
-      "source_sha256": "ba7429b4944435f8e6b8069513b2569e913d45e8e08cc2437b9c911f18fd778b"
+      "source_sha256": "ba7429b4944435f8e6b8069513b2569e913d45e8e08cc2437b9c911f18fd778b",
+      "adaptation": "Upstream canonical JSON hashing remains here; shared file hashing is consolidated in research_loop/contracts.py."
     },
     {
       "destination": "research_loop/preparation/source.py",

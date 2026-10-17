@@ -9,23 +9,21 @@ import numpy as np
 from research_loop.contracts import canonical,digest
 from research_loop.provenance import source_identity
 from research_loop.runner import run
+from research_loop.storage import read_json
 from research_loop.tasks import make_task
 
 
-def read(path):return json.loads(path.read_text())
-
-
 def audit(root):
-    state=read(root/'state.json');cfg=state['config'];obs=state['observations'];task=make_task(cfg['task'])
+    state=read_json(root/'state.json');cfg=state['config'];obs=state['observations'];task=make_task(cfg['task'])
     assert state['status']=='completed' and len(obs)==cfg['budget']==320
     assert state['source']['sha256']==source_identity()['sha256'] and state['task']==task.identity()
     assert task.manifest['model_init_args']['run_sanity_checks'] is False
-    assert state['pending'] is None and len({o['candidate']['id'] for o in obs})==320
+    assert state['pending']=={} and len({o['candidate']['id'] for o in obs})==320
     assert [c.id for c in task.initial(np.random.default_rng(cfg['seed']))]==[o['candidate']['id'] for o in obs[:4]]
     for i,o in enumerate(obs):
         assert o['status']=='ok' and o['utility']==-o['metrics']['energy'] and o['metrics']['oracle']=='official'
         assert task.admit(o['candidate']['payload']).id==o['candidate']['id']
-        assert o==read(root/'trials'/f'{i:04d}'/'observation.json')
+        assert o==read_json(root/'trials'/f'{i:04d}'/'observation.json')
     assert len(state['rounds'])==20 and [len(r['selected_ids']) for r in state['rounds']]==[12]+[16]*19
     numerical_checks=0;agreement=0
     for r in state['rounds']:
@@ -95,7 +93,7 @@ def audit(root):
         assert r['selected_ids']==[keys[i] for i in np.argsort(draws)[::-1][:len(r['selected_ids'])]]
     contexts=panels=0
     for path in (root/'pi').glob('*/round-*-attempt-*.json'):
-        turn=read(path);ref=turn['history_view'];raw=Path(unquote(urlparse(ref['uri']).path)).read_bytes()
+        turn=read_json(path);ref=turn['history_view'];raw=Path(unquote(urlparse(ref['uri']).path)).read_bytes()
         assert hashlib.sha256(raw).hexdigest()==ref['sha256']
         bound=json.loads(raw)['research_context'];data=json.loads(bound['payload_json']);cut=turn['history_to_seq']
         assert digest(data)==bound['snapshot_id'] and data['history_digest']==digest(obs[:cut])

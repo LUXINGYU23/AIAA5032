@@ -138,7 +138,7 @@ def _run_reference(config, output, *, resume):
              'initial': [c.record() for c in initial], 'observations': [], 'rounds': [], 'agent_traces': [],
              'pending': None, 'status': 'running', 'seconds': 0., 'gp_seconds': 0.,
              'agent_usage': dict(requests=0, total_tokens=0, prompt_tokens=0, completion_tokens=0, seconds=0.),
-             'reference_events': [], 'backward_sequences': 0}
+             'reference_events': []}
     started = time.monotonic()
 
     def save():
@@ -236,7 +236,6 @@ def _evaluate(task, candidate, workdir, prediction, annotations):
         record['prediction_before_evaluation'] = prediction
         record['prediction_error'] = observation.utility-prediction['mean']
     write_json(workdir/'observation.json',record)
-    return record
 
 
 def _run(config, output, *, resume, stop_after, disable_token_limit, evaluation_workers):
@@ -345,7 +344,7 @@ def _run(config, output, *, resume, stop_after, disable_token_limit, evaluation_
     def evaluate_batch(rows, predictions, annotations):
         next_index = len(state['observations'])
         end = next_index+len(rows)
-        row_by_index = dict(zip(range(next_index, end), rows))
+        first_index = next_index
         active = {}
         with ThreadPoolExecutor(max_workers=workers) as executor:
             while next_index < end or active:
@@ -353,7 +352,7 @@ def _run(config, output, *, resume, stop_after, disable_token_limit, evaluation_
                     if state['seconds'] >= config.get('wall_seconds',3600):
                         next_index = end
                         break
-                    row = row_by_index[next_index]
+                    row = rows[next_index-first_index]
                     candidate = task.admit(row['payload'], row['rationale'])
                     state['pending'][str(next_index)] = {'index':next_index,'candidate':candidate.record()}
                     save()  # A durable reservation always precedes dispatch.
@@ -437,7 +436,7 @@ def _run(config, output, *, resume, stop_after, disable_token_limit, evaluation_
                         state["gp_seconds"] += time.monotonic() - gp_started
                     state["rounds"].append({"trial_index": index, "history_size": index,
                         "candidates": [c.record() for c in pool], "predictions": rankings,
-                        "selected": selected_ids[0], **({"gp_before": gp.state()} if method != "agent_only" else {"selection": "agent"})})
+                        **({"gp_before": gp.state()} if method != "agent_only" else {"selection": "agent"})})
                     if occurrences is not None:
                         state['rounds'][-1]['proposal_occurrences'] = occurrences
                     state['rounds'][-1].update({'selected_ids':selected_ids,'batch_end':index+count,

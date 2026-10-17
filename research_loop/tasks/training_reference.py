@@ -8,8 +8,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from ..contracts import digest
-from .sequence import file_sha256
+from ..contracts import digest, file_digest
 from .training import TrainingTask
 
 
@@ -42,7 +41,7 @@ class ReferenceTrainingTask(TrainingTask):
             files = sorted(p for p in root.rglob("*") if p.is_file())
             if not files or not (root / "data/shard_06542.parquet").is_file():
                 raise ValueError(f"{label} cache needs prepared data/shard_06542.parquet and tokenizer")
-            self.hashes[label] = {str(p.relative_to(root)): file_sha256(p) for p in files}
+            self.hashes[label] = {str(p.relative_to(root)): file_digest(p) for p in files}
         if self.hashes["development"]["data/shard_06542.parquet"] in self.hashes["holdout"].values():
             raise ValueError("holdout validation shard must differ from every development shard")
         dev_shards = {v for k, v in self.hashes["development"].items() if k.startswith("data/")}
@@ -58,7 +57,7 @@ class ReferenceTrainingTask(TrainingTask):
     def identity(self):
         return {"kind": "training", "backend": "reference_cuda", "config": self.config,
                 "data_sha256": self.hashes, "image_id": self.image_id,
-                "reference_sha256": {p.name: file_sha256(p) for p in self.reference.glob("*.py")},
+                "reference_sha256": {p.name: file_digest(p) for p in self.reference.glob("*.py")},
                 "architecture": "fixed_reference_gpt_depth8"}
 
     def describe(self):
